@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
   "currentRound": 13,
-  "updatedAt": "2026-11-29T15:59:40.365390+03:00",
+  "updatedAt": "2026-11-29T22:45:33.097557+03:00",
   "standings": [
     {
       "rank": 1,
@@ -501,6 +501,130 @@
     },
     {
       "rank": 5,
+      "clubId": "basaksehir",
+      "clubName": "Başakşehir",
+      "shortName": "BFK",
+      "logo": "https://highlightly.net/soccer/images/teams/480748.png",
+      "overall": {
+        "played": 13,
+        "won": 7,
+        "drawn": 2,
+        "lost": 4,
+        "goalsFor": 28,
+        "goalsAgainst": 20,
+        "goalDifference": 8,
+        "points": 23
+      },
+      "home": {
+        "played": 7,
+        "won": 5,
+        "drawn": 1,
+        "lost": 1,
+        "goalsFor": 20,
+        "goalsAgainst": 9,
+        "goalDifference": 11,
+        "points": 16
+      },
+      "away": {
+        "played": 6,
+        "won": 2,
+        "drawn": 1,
+        "lost": 3,
+        "goalsFor": 8,
+        "goalsAgainst": 11,
+        "goalDifference": -3,
+        "points": 7
+      },
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ],
+      "recentMatches": [
+        {
+          "matchId": "hl-eyupspor-basaksehir-r13",
+          "result": "W",
+          "opponentClubId": "eyupspor",
+          "opponentName": "Eyüpspor",
+          "score": "1-5",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-basaksehir-corumspor-r12",
+          "result": "W",
+          "opponentClubId": "corumspor",
+          "opponentName": "Çorum FK",
+          "score": "4-2",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-goztepe-basaksehir-r11",
+          "result": "W",
+          "opponentClubId": "goztepe",
+          "opponentName": "Göztepe",
+          "score": "1-2",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-basaksehir-samsunspor-r10",
+          "result": "W",
+          "opponentClubId": "samsunspor",
+          "opponentName": "Samsunspor",
+          "score": "5-2",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-besiktas-basaksehir-r9",
+          "result": "L",
+          "opponentClubId": "besiktas",
+          "opponentName": "Beşiktaş",
+          "score": "2-0",
+          "isHome": false
+        }
+      ],
+      "seasonTrends": [
+        {
+          "season": "2023",
+          "rank": 4,
+          "points": 61,
+          "goalsFor": 57,
+          "goalsAgainst": 43,
+          "ppg": 1.61,
+          "xgDiff": 1.1
+        },
+        {
+          "season": "2024",
+          "rank": 5,
+          "points": 54,
+          "goalsFor": 60,
+          "goalsAgainst": 54,
+          "ppg": 1.54,
+          "xgDiff": 0.5
+        },
+        {
+          "season": "2025",
+          "rank": 5,
+          "points": 57,
+          "goalsFor": 58,
+          "goalsAgainst": 35,
+          "ppg": 1.68,
+          "xgDiff": 1.8
+        },
+        {
+          "season": "2026 (13H)",
+          "rank": 5,
+          "points": 23,
+          "goalsFor": 28,
+          "goalsAgainst": 20,
+          "ppg": 1.77,
+          "xgDiff": 1.2
+        }
+      ]
+    },
+    {
+      "rank": 6,
       "clubId": "kasimpasa",
       "clubName": "Kasımpaşa",
       "shortName": "KAS",
@@ -614,7 +738,7 @@
         },
         {
           "season": "2026 (13H)",
-          "rank": 5,
+          "rank": 6,
           "points": 23,
           "goalsFor": 21,
           "goalsAgainst": 15,
@@ -624,268 +748,20 @@
       ]
     },
     {
-      "rank": 6,
-      "clubId": "fenerbahce",
-      "clubName": "Fenerbahçe",
-      "shortName": "FB",
-      "logo": "https://highlightly.net/soccer/images/teams/520745.png",
-      "overall": {
-        "played": 12,
-        "won": 6,
-        "drawn": 2,
-        "lost": 4,
-        "goalsFor": 31,
-        "goalsAgainst": 12,
-        "goalDifference": 19,
-        "points": 20
-      },
-      "home": {
-        "played": 5,
-        "won": 3,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 17,
-        "goalsAgainst": 6,
-        "goalDifference": 11,
-        "points": 9
-      },
-      "away": {
-        "played": 7,
-        "won": 3,
-        "drawn": 2,
-        "lost": 2,
-        "goalsFor": 14,
-        "goalsAgainst": 6,
-        "goalDifference": 8,
-        "points": 11
-      },
-      "form": [
-        "D",
-        "W",
-        "L",
-        "L",
-        "W"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-kocaelispor-fenerbahce-r12",
-          "result": "D",
-          "opponentClubId": "kocaelispor",
-          "opponentName": "Kocaelispor FK",
-          "score": "2-2",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-corumspor-fenerbahce-r11",
-          "result": "W",
-          "opponentClubId": "corumspor",
-          "opponentName": "Çorum FK",
-          "score": "0-5",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fenerbahce-goztepe-r10",
-          "result": "L",
-          "opponentClubId": "goztepe",
-          "opponentName": "Göztepe",
-          "score": "1-2",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-galatasaray-fenerbahce-r9",
-          "result": "L",
-          "opponentClubId": "galatasaray",
-          "opponentName": "Galatasaray",
-          "score": "2-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fenerbahce-alanyaspor-r8",
-          "result": "W",
-          "opponentClubId": "alanyaspor",
-          "opponentName": "Alanyaspor",
-          "score": "3-0",
-          "isHome": true
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 2,
-          "points": 99,
-          "goalsFor": 99,
-          "goalsAgainst": 31,
-          "ppg": 2.61,
-          "xgDiff": 5.4
-        },
-        {
-          "season": "2024",
-          "rank": 2,
-          "points": 81,
-          "goalsFor": 88,
-          "goalsAgainst": 38,
-          "ppg": 2.31,
-          "xgDiff": 4.0
-        },
-        {
-          "season": "2025",
-          "rank": 2,
-          "points": 74,
-          "goalsFor": 77,
-          "goalsAgainst": 37,
-          "ppg": 2.18,
-          "xgDiff": 3.2
-        },
-        {
-          "season": "2026 (12H)",
-          "rank": 6,
-          "points": 20,
-          "goalsFor": 31,
-          "goalsAgainst": 12,
-          "ppg": 1.67,
-          "xgDiff": 2.9
-        }
-      ]
-    },
-    {
       "rank": 7,
-      "clubId": "basaksehir",
-      "clubName": "Başakşehir",
-      "shortName": "BFK",
-      "logo": "https://highlightly.net/soccer/images/teams/480748.png",
-      "overall": {
-        "played": 12,
-        "won": 6,
-        "drawn": 2,
-        "lost": 4,
-        "goalsFor": 23,
-        "goalsAgainst": 19,
-        "goalDifference": 4,
-        "points": 20
-      },
-      "home": {
-        "played": 7,
-        "won": 5,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 20,
-        "goalsAgainst": 9,
-        "goalDifference": 11,
-        "points": 16
-      },
-      "away": {
-        "played": 5,
-        "won": 1,
-        "drawn": 1,
-        "lost": 3,
-        "goalsFor": 3,
-        "goalsAgainst": 10,
-        "goalDifference": -7,
-        "points": 4
-      },
-      "form": [
-        "W",
-        "W",
-        "W",
-        "L",
-        "W"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-basaksehir-corumspor-r12",
-          "result": "W",
-          "opponentClubId": "corumspor",
-          "opponentName": "Çorum FK",
-          "score": "4-2",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-goztepe-basaksehir-r11",
-          "result": "W",
-          "opponentClubId": "goztepe",
-          "opponentName": "Göztepe",
-          "score": "1-2",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-basaksehir-samsunspor-r10",
-          "result": "W",
-          "opponentClubId": "samsunspor",
-          "opponentName": "Samsunspor",
-          "score": "5-2",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-besiktas-basaksehir-r9",
-          "result": "L",
-          "opponentClubId": "besiktas",
-          "opponentName": "Beşiktaş",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-basaksehir-gaziantep-fk-r8",
-          "result": "W",
-          "opponentClubId": "gaziantep-fk",
-          "opponentName": "Gaziantep FK",
-          "score": "2-1",
-          "isHome": true
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 4,
-          "points": 61,
-          "goalsFor": 57,
-          "goalsAgainst": 43,
-          "ppg": 1.61,
-          "xgDiff": 1.1
-        },
-        {
-          "season": "2024",
-          "rank": 5,
-          "points": 54,
-          "goalsFor": 60,
-          "goalsAgainst": 54,
-          "ppg": 1.54,
-          "xgDiff": 0.5
-        },
-        {
-          "season": "2025",
-          "rank": 5,
-          "points": 57,
-          "goalsFor": 58,
-          "goalsAgainst": 35,
-          "ppg": 1.68,
-          "xgDiff": 1.8
-        },
-        {
-          "season": "2026 (12H)",
-          "rank": 7,
-          "points": 20,
-          "goalsFor": 23,
-          "goalsAgainst": 19,
-          "ppg": 1.67,
-          "xgDiff": 0.6
-        }
-      ]
-    },
-    {
-      "rank": 8,
       "clubId": "kocaelispor",
       "clubName": "Kocaelispor FK",
       "shortName": "KOC",
       "logo": "https://highlightly.net/soccer/images/teams/6307545.png",
       "overall": {
-        "played": 12,
-        "won": 6,
+        "played": 13,
+        "won": 7,
         "drawn": 2,
         "lost": 4,
-        "goalsFor": 15,
+        "goalsFor": 16,
         "goalsAgainst": 11,
-        "goalDifference": 4,
-        "points": 20
+        "goalDifference": 5,
+        "points": 23
       },
       "home": {
         "played": 6,
@@ -898,14 +774,14 @@
         "points": 11
       },
       "away": {
-        "played": 6,
-        "won": 3,
+        "played": 7,
+        "won": 4,
         "drawn": 0,
         "lost": 3,
-        "goalsFor": 7,
+        "goalsFor": 8,
         "goalsAgainst": 7,
-        "goalDifference": 0,
-        "points": 9
+        "goalDifference": 1,
+        "points": 12
       },
       "form": [
         "W",
@@ -985,13 +861,137 @@
           "xgDiff": -1.0
         },
         {
+          "season": "2026 (13H)",
+          "rank": 7,
+          "points": 23,
+          "goalsFor": 16,
+          "goalsAgainst": 11,
+          "ppg": 1.77,
+          "xgDiff": 0.8
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "clubId": "fenerbahce",
+      "clubName": "Fenerbahçe",
+      "shortName": "FB",
+      "logo": "https://highlightly.net/soccer/images/teams/520745.png",
+      "overall": {
+        "played": 12,
+        "won": 6,
+        "drawn": 2,
+        "lost": 4,
+        "goalsFor": 31,
+        "goalsAgainst": 12,
+        "goalDifference": 19,
+        "points": 20
+      },
+      "home": {
+        "played": 5,
+        "won": 3,
+        "drawn": 0,
+        "lost": 2,
+        "goalsFor": 17,
+        "goalsAgainst": 6,
+        "goalDifference": 11,
+        "points": 9
+      },
+      "away": {
+        "played": 7,
+        "won": 3,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 14,
+        "goalsAgainst": 6,
+        "goalDifference": 8,
+        "points": 11
+      },
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "L"
+      ],
+      "recentMatches": [
+        {
+          "matchId": "hl-fenerbahce-erzurumspor-r13",
+          "result": "W",
+          "opponentClubId": "erzurumspor",
+          "opponentName": "Erzurumspor FK",
+          "score": "3-0",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-kocaelispor-fenerbahce-r12",
+          "result": "D",
+          "opponentClubId": "kocaelispor",
+          "opponentName": "Kocaelispor FK",
+          "score": "2-2",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-corumspor-fenerbahce-r11",
+          "result": "W",
+          "opponentClubId": "corumspor",
+          "opponentName": "Çorum FK",
+          "score": "0-5",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-fenerbahce-goztepe-r10",
+          "result": "L",
+          "opponentClubId": "goztepe",
+          "opponentName": "Göztepe",
+          "score": "1-2",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-galatasaray-fenerbahce-r9",
+          "result": "L",
+          "opponentClubId": "galatasaray",
+          "opponentName": "Galatasaray",
+          "score": "2-1",
+          "isHome": false
+        }
+      ],
+      "seasonTrends": [
+        {
+          "season": "2023",
+          "rank": 2,
+          "points": 99,
+          "goalsFor": 99,
+          "goalsAgainst": 31,
+          "ppg": 2.61,
+          "xgDiff": 5.4
+        },
+        {
+          "season": "2024",
+          "rank": 2,
+          "points": 81,
+          "goalsFor": 88,
+          "goalsAgainst": 38,
+          "ppg": 2.31,
+          "xgDiff": 4.0
+        },
+        {
+          "season": "2025",
+          "rank": 2,
+          "points": 74,
+          "goalsFor": 77,
+          "goalsAgainst": 37,
+          "ppg": 2.18,
+          "xgDiff": 3.2
+        },
+        {
           "season": "2026 (12H)",
           "rank": 8,
           "points": 20,
-          "goalsFor": 15,
-          "goalsAgainst": 11,
+          "goalsFor": 31,
+          "goalsAgainst": 12,
           "ppg": 1.67,
-          "xgDiff": 0.6
+          "xgDiff": 2.9
         }
       ]
     },
@@ -1250,23 +1250,23 @@
       "shortName": "ÇOR",
       "logo": "https://highlightly.net/soccer/images/teams/5398677.png",
       "overall": {
-        "played": 12,
+        "played": 13,
         "won": 5,
         "drawn": 1,
-        "lost": 6,
+        "lost": 7,
         "goalsFor": 23,
-        "goalsAgainst": 25,
-        "goalDifference": -2,
+        "goalsAgainst": 26,
+        "goalDifference": -3,
         "points": 16
       },
       "home": {
-        "played": 5,
+        "played": 6,
         "won": 2,
         "drawn": 0,
-        "lost": 3,
+        "lost": 4,
         "goalsFor": 6,
-        "goalsAgainst": 9,
-        "goalDifference": -3,
+        "goalsAgainst": 10,
+        "goalDifference": -4,
         "points": 6
       },
       "away": {
@@ -1357,13 +1357,13 @@
           "xgDiff": 1.1
         },
         {
-          "season": "2026 (12H)",
+          "season": "2026 (13H)",
           "rank": 11,
           "points": 16,
           "goalsFor": 23,
-          "goalsAgainst": 25,
-          "ppg": 1.33,
-          "xgDiff": -0.3
+          "goalsAgainst": 26,
+          "ppg": 1.23,
+          "xgDiff": -0.4
         }
       ]
     },
@@ -1407,10 +1407,18 @@
         "L",
         "L",
         "L",
-        "W",
+        "L",
         "W"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-fenerbahce-erzurumspor-r13",
+          "result": "L",
+          "opponentClubId": "fenerbahce",
+          "opponentName": "Fenerbahçe",
+          "score": "3-0",
+          "isHome": false
+        },
         {
           "matchId": "hl-erzurumspor-goztepe-r12",
           "result": "L",
@@ -1442,14 +1450,6 @@
           "opponentName": "Gaziantep FK",
           "score": "1-3",
           "isHome": false
-        },
-        {
-          "matchId": "hl-erzurumspor-eyupspor-r8",
-          "result": "W",
-          "opponentClubId": "eyupspor",
-          "opponentName": "Eyüpspor",
-          "score": "2-0",
-          "isHome": true
         }
       ],
       "seasonTrends": [
@@ -2118,23 +2118,23 @@
       "shortName": "EYP",
       "logo": "https://highlightly.net/soccer/images/teams/3054172.png",
       "overall": {
-        "played": 12,
+        "played": 13,
         "won": 1,
         "drawn": 0,
-        "lost": 11,
-        "goalsFor": 3,
-        "goalsAgainst": 31,
-        "goalDifference": -28,
+        "lost": 12,
+        "goalsFor": 4,
+        "goalsAgainst": 36,
+        "goalDifference": -32,
         "points": 3
       },
       "home": {
-        "played": 6,
+        "played": 7,
         "won": 1,
         "drawn": 0,
-        "lost": 5,
-        "goalsFor": 2,
-        "goalsAgainst": 11,
-        "goalDifference": -9,
+        "lost": 6,
+        "goalsFor": 3,
+        "goalsAgainst": 16,
+        "goalDifference": -13,
         "points": 3
       },
       "away": {
@@ -2155,6 +2155,14 @@
         "L"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-eyupspor-basaksehir-r13",
+          "result": "L",
+          "opponentClubId": "basaksehir",
+          "opponentName": "Başakşehir",
+          "score": "1-5",
+          "isHome": true
+        },
         {
           "matchId": "hl-trabzonspor-eyupspor-r12",
           "result": "L",
@@ -2186,14 +2194,6 @@
           "opponentName": "Kasımpaşa",
           "score": "0-1",
           "isHome": true
-        },
-        {
-          "matchId": "hl-erzurumspor-eyupspor-r8",
-          "result": "L",
-          "opponentClubId": "erzurumspor",
-          "opponentName": "Erzurumspor FK",
-          "score": "2-0",
-          "isHome": false
         }
       ],
       "seasonTrends": [
@@ -2225,13 +2225,13 @@
           "xgDiff": -1.2
         },
         {
-          "season": "2026 (12H)",
+          "season": "2026 (13H)",
           "rank": 18,
           "points": 3,
-          "goalsFor": 3,
-          "goalsAgainst": 31,
-          "ppg": 0.25,
-          "xgDiff": -4.2
+          "goalsFor": 4,
+          "goalsAgainst": 36,
+          "ppg": 0.23,
+          "xgDiff": -4.8
         }
       ]
     }
