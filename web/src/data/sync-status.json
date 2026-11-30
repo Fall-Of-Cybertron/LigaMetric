@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "29.11.2026 22:45 TSİ",
-  "lastSyncedIso": "2026-11-29T22:45:33.097557+03:00",
+  "lastSyncedAt": "30.11.2026 17:54 TSİ",
+  "lastSyncedIso": "2026-11-30T17:54:28.910849+03:00",
   "season": "2026/27",
   "currentRound": 13,
   "totalFinishedMatches": 115,
@@ -10,7 +10,7 @@
   "highlightsCount": 103,
   "clubsWithRealSquads": 18,
   "totalPlayersCount": 511,
-  "bronzeFilesCount": 1240,
+  "bronzeFilesCount": 1244,
   "upcomingKickoffs": [
     {
       "id": 1348394115,
@@ -2155,6 +2155,14 @@
       "detailedMatches": 11
     },
     {
+      "clubId": "fenerbahce",
+      "clubName": "Fenerbahçe",
+      "squadCount": 27,
+      "hasRealSquad": true,
+      "playedMatches": 13,
+      "detailedMatches": 12
+    },
+    {
       "clubId": "basaksehir",
       "clubName": "Başakşehir",
       "squadCount": 28,
@@ -2177,14 +2185,6 @@
       "hasRealSquad": true,
       "playedMatches": 13,
       "detailedMatches": 13
-    },
-    {
-      "clubId": "fenerbahce",
-      "clubName": "Fenerbahçe",
-      "squadCount": 27,
-      "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 12
     },
     {
       "clubId": "rizespor",
@@ -2211,20 +2211,20 @@
       "detailedMatches": 13
     },
     {
-      "clubId": "erzurumspor",
-      "clubName": "Erzurumspor FK",
-      "squadCount": 28,
-      "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 12
-    },
-    {
       "clubId": "genclerbirligi",
       "clubName": "Gençlerbirliği",
       "squadCount": 35,
       "hasRealSquad": true,
       "playedMatches": 13,
       "detailedMatches": 13
+    },
+    {
+      "clubId": "erzurumspor",
+      "clubName": "Erzurumspor FK",
+      "squadCount": 28,
+      "hasRealSquad": true,
+      "playedMatches": 13,
+      "detailedMatches": 12
     },
     {
       "clubId": "alanyaspor",

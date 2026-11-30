@@ -317974,7 +317974,7 @@
     "foot": "Sol",
     "height": 190,
     "birthDate": "2005-11-30",
-    "age": 20,
+    "age": 21,
     "citizenship": "Türkiye",
     "contractExpiry": "2028-06-30",
     "currentMarketValueEur": 250000,
@@ -333362,18 +333362,21 @@
     "shirtNumber": 77,
     "clubId": "amed",
     "clubName": "Amed SK",
-    "positionMain": "Forvet",
+    "positionMain": "Sağ Kanat",
     "positionGroup": "FW",
-    "positionSecondary": [],
-    "foot": "—",
-    "height": 0,
-    "birthDate": "—",
-    "age": 0,
-    "citizenship": "—",
-    "contractExpiry": "—",
-    "currentMarketValueEur": 0,
-    "peakMarketValueEur": 0,
-    "injuryRisk": "Düşük",
+    "positionSecondary": [
+      "Sol Kanat",
+      "Sol Bek"
+    ],
+    "foot": "Sol",
+    "height": 183,
+    "birthDate": "2003-06-28",
+    "age": 23,
+    "citizenship": "Almanya, Türkiye",
+    "contractExpiry": "2027-06-30",
+    "currentMarketValueEur": 100000,
+    "peakMarketValueEur": 100000,
+    "injuryRisk": "Kritik",
     "gamesPlayed": 0,
     "minutesPlayed": 0,
     "goals": 0,
@@ -333388,30 +333391,308 @@
     "passAccuracy": 80.5,
     "keyPassesPer90": 0.7,
     "progressiveActionsPer90": 3.6,
-    "marketValueHistory": [],
-    "transfers": [],
+    "marketValueHistory": [
+      {
+        "recordedDate": "2024-12-16",
+        "value": 50000,
+        "clubId": "",
+        "club": "Wuppertaler SV",
+        "age": 21
+      },
+      {
+        "recordedDate": "2025-06-23",
+        "value": 50000,
+        "clubId": "",
+        "club": "Wuppertaler SV",
+        "age": 21
+      },
+      {
+        "recordedDate": "2025-12-17",
+        "value": 100000,
+        "clubId": "genclerbirligi",
+        "club": "Genclerbirligi Ankara",
+        "age": 22
+      },
+      {
+        "recordedDate": "2026-06-01",
+        "value": 100000,
+        "clubId": "amed",
+        "club": "Amed SK",
+        "age": 22
+      }
+    ],
+    "transfers": [
+      {
+        "season": "26/27",
+        "transferDate": "2026-09-04",
+        "fromClubId": "genclerbirligi",
+        "from": "Genclerbirligi",
+        "toClubId": "amed",
+        "to": "Amed SK",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 100000,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "25/26",
+        "transferDate": "2026-06-30",
+        "fromClubId": "amed",
+        "from": "Amed SK",
+        "toClubId": "genclerbirligi",
+        "to": "Genclerbirligi",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 100000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "25/26",
+        "transferDate": "2026-02-06",
+        "fromClubId": "genclerbirligi",
+        "from": "Genclerbirligi",
+        "toClubId": "amed",
+        "to": "Amed SK",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 100000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "25/26",
+        "transferDate": "2025-08-06",
+        "fromClubId": "",
+        "from": "Wuppertaler SV",
+        "toClubId": "genclerbirligi",
+        "to": "Genclerbirligi",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 50000,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "24/25",
+        "transferDate": "2024-07-01",
+        "fromClubId": "",
+        "from": "SV Schermbeck",
+        "toClubId": "",
+        "to": "Wuppertaler SV",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "23/24",
+        "transferDate": "2023-08-10",
+        "fromClubId": "",
+        "from": "SC Paderborn II",
+        "toClubId": "",
+        "to": "SV Schermbeck",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "22/23",
+        "transferDate": "2022-07-23",
+        "fromClubId": "",
+        "from": "Sprockhövel",
+        "toClubId": "",
+        "to": "SC Paderborn II",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "21/22",
+        "transferDate": "2022-01-01",
+        "fromClubId": "",
+        "from": "Sprockhövel U19",
+        "toClubId": "",
+        "to": "Sprockhövel",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "21/22",
+        "transferDate": "2021-07-01",
+        "fromClubId": "",
+        "from": "Wanne-Eick. U19",
+        "toClubId": "",
+        "to": "Sprockhövel U19",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "20/21",
+        "transferDate": "2020-07-01",
+        "fromClubId": "",
+        "from": "Wuppertal U17",
+        "toClubId": "",
+        "to": "Wanne-Eick. U19",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "19/20",
+        "transferDate": "2019-07-01",
+        "fromClubId": "",
+        "from": "Wattensch. Yth.",
+        "toClubId": "",
+        "to": "Wuppertal U17",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      }
+    ],
     "rumours": [],
     "perClub": [
       {
-        "clubId": "amed",
-        "clubName": "Amed SK",
+        "clubId": "genclerbirligi",
+        "clubName": "Genclerbirligi Ankara",
         "competition": "Süper Lig",
-        "seasonRange": "2026/27",
-        "games": 0,
-        "minutes": 0,
+        "seasonRange": "25/26",
+        "games": 6,
+        "minutes": 99,
         "goals": 0,
         "assists": 0,
-        "avgRating": 7.05
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Wuppertaler SV",
+        "competition": "Regionalliga West",
+        "seasonRange": "24/25",
+        "games": 12,
+        "minutes": 843,
+        "goals": 1,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SV Schermbeck",
+        "competition": "Oberliga Westfalen",
+        "seasonRange": "23/24",
+        "games": 28,
+        "minutes": 1745,
+        "goals": 4,
+        "assists": 7,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SC Paderborn 07 II",
+        "competition": "Oberliga Westfalen",
+        "seasonRange": "22/23",
+        "games": 24,
+        "minutes": 899,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "TSG Sprockhövel",
+        "competition": "Oberliga Westfalen - Finals",
+        "seasonRange": "21/22",
+        "games": 10,
+        "minutes": 822,
+        "goals": 8,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "TSG Sprockhövel",
+        "competition": "Oberliga Westfalen",
+        "seasonRange": "21/22",
+        "games": 8,
+        "minutes": 720,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Wuppertaler SV U17",
+        "competition": "B-Junioren Bundesliga West (- 23/24)",
+        "seasonRange": "19/20",
+        "games": 8,
+        "minutes": 235,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "genclerbirligi",
+        "clubName": "Genclerbirligi Ankara",
+        "competition": "Türkiye Kupasi",
+        "seasonRange": "25/26",
+        "games": 4,
+        "minutes": 198,
+        "goals": 2,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Wuppertaler SV",
+        "competition": "Landespokal Niederrhein",
+        "seasonRange": "24/25",
+        "games": 3,
+        "minutes": 247,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
       }
     ],
     "injuries": {
       "anatomyRegions": {
         "head": {
-          "count": 0,
-          "totalDays": 0,
-          "missedGames": 0,
-          "heatLevel": 0,
-          "records": []
+          "count": 3,
+          "totalDays": 320,
+          "missedGames": 23,
+          "heatLevel": 3,
+          "records": [
+            {
+              "reason": "Çapraz bağ yırtığı",
+              "fromDate": "2026-02-24",
+              "toDate": "2026-09-01",
+              "days": 190,
+              "missedGames": 14,
+              "clubId": "amed",
+              "clubName": "Amed SK"
+            },
+            {
+              "reason": "Sindezmoz bağ yırtığı",
+              "fromDate": "2025-03-20",
+              "toDate": "2025-06-30",
+              "days": 103,
+              "missedGames": 7,
+              "clubId": "amed",
+              "clubName": "Amed SK"
+            },
+            {
+              "reason": "Bağ yırtığı",
+              "fromDate": "2024-08-18",
+              "toDate": "2024-09-13",
+              "days": 27,
+              "missedGames": 2,
+              "clubId": "amed",
+              "clubName": "Amed SK"
+            }
+          ]
         },
         "shoulder": {
           "count": 0,
@@ -333491,7 +333772,18 @@
           "records": []
         }
       },
-      "systemicRecords": []
+      "systemicRecords": [
+        {
+          "reason": "Kondisyon eksikliği",
+          "category": "Kondisyon",
+          "fromDate": "2026-09-01",
+          "toDate": "2026-11-08",
+          "days": 69,
+          "missedGames": 8,
+          "clubId": "amed",
+          "clubName": "Amed SK"
+        }
+      ]
     }
   },
   {
@@ -336404,23 +336696,23 @@
   },
   {
     "id": "hl-214445",
-    "name": "B. Petković",
-    "fullName": "B. Petković",
+    "name": "B. Petkovic",
+    "fullName": "Bruno Petkovic",
     "shirtNumber": 9,
     "clubId": "kocaelispor",
     "clubName": "Kocaelispor FK",
-    "positionMain": "Forvet",
+    "positionMain": "Santrafor",
     "positionGroup": "FW",
     "positionSecondary": [],
-    "foot": "—",
-    "height": 0,
-    "birthDate": "—",
-    "age": 0,
-    "citizenship": "—",
-    "contractExpiry": "—",
-    "currentMarketValueEur": 0,
-    "peakMarketValueEur": 0,
-    "injuryRisk": "Düşük",
+    "foot": "Sağ",
+    "height": 193,
+    "birthDate": "1994-09-16",
+    "age": 32,
+    "citizenship": "Hırvatistan",
+    "contractExpiry": "2027-06-30",
+    "currentMarketValueEur": 1200000,
+    "peakMarketValueEur": 13500000,
+    "injuryRisk": "Kritik",
     "gamesPlayed": 0,
     "minutesPlayed": 0,
     "goals": 0,
@@ -336435,20 +336727,1093 @@
     "passAccuracy": 80.5,
     "keyPassesPer90": 0.7,
     "progressiveActionsPer90": 3.6,
-    "marketValueHistory": [],
-    "transfers": [],
-    "rumours": [],
+    "marketValueHistory": [
+      {
+        "recordedDate": "2013-01-24",
+        "value": 50000,
+        "clubId": "",
+        "club": "Catania Primavera",
+        "age": 18
+      },
+      {
+        "recordedDate": "2013-06-04",
+        "value": 200000,
+        "clubId": "",
+        "club": "Catania Primavera",
+        "age": 18
+      },
+      {
+        "recordedDate": "2014-01-07",
+        "value": 400000,
+        "clubId": "",
+        "club": "Calcio Catania",
+        "age": 19
+      },
+      {
+        "recordedDate": "2014-07-01",
+        "value": 400000,
+        "clubId": "",
+        "club": "Calcio Catania",
+        "age": 19
+      },
+      {
+        "recordedDate": "2015-06-22",
+        "value": 375000,
+        "clubId": "",
+        "club": "AC Reggiana 1919",
+        "age": 20
+      },
+      {
+        "recordedDate": "2015-12-28",
+        "value": 350000,
+        "clubId": "",
+        "club": "Virtus Entella",
+        "age": 21
+      },
+      {
+        "recordedDate": "2016-06-13",
+        "value": 1200000,
+        "clubId": "",
+        "club": "Trapani Calcio",
+        "age": 21
+      },
+      {
+        "recordedDate": "2016-12-19",
+        "value": 1200000,
+        "clubId": "",
+        "club": "Trapani Calcio",
+        "age": 22
+      },
+      {
+        "recordedDate": "2017-06-08",
+        "value": 1200000,
+        "clubId": "",
+        "club": "Bologna FC 1909",
+        "age": 22
+      },
+      {
+        "recordedDate": "2017-12-29",
+        "value": 1200000,
+        "clubId": "",
+        "club": "Bologna FC 1909",
+        "age": 23
+      },
+      {
+        "recordedDate": "2018-06-07",
+        "value": 1000000,
+        "clubId": "",
+        "club": "Hellas Verona",
+        "age": 23
+      },
+      {
+        "recordedDate": "2018-09-25",
+        "value": 850000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 24
+      },
+      {
+        "recordedDate": "2019-03-11",
+        "value": 3000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 24
+      },
+      {
+        "recordedDate": "2019-09-16",
+        "value": 8000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 25
+      },
+      {
+        "recordedDate": "2019-12-27",
+        "value": 13500000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 25
+      },
+      {
+        "recordedDate": "2020-04-08",
+        "value": 11000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 25
+      },
+      {
+        "recordedDate": "2020-07-27",
+        "value": 11000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 25
+      },
+      {
+        "recordedDate": "2020-12-28",
+        "value": 11000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 26
+      },
+      {
+        "recordedDate": "2021-05-28",
+        "value": 12000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 26
+      },
+      {
+        "recordedDate": "2021-12-30",
+        "value": 9000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 27
+      },
+      {
+        "recordedDate": "2022-03-22",
+        "value": 7000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 27
+      },
+      {
+        "recordedDate": "2022-06-06",
+        "value": 6000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 27
+      },
+      {
+        "recordedDate": "2022-11-08",
+        "value": 6000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 28
+      },
+      {
+        "recordedDate": "2023-06-06",
+        "value": 5000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 28
+      },
+      {
+        "recordedDate": "2023-12-18",
+        "value": 5000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 29
+      },
+      {
+        "recordedDate": "2024-06-04",
+        "value": 5000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 29
+      },
+      {
+        "recordedDate": "2024-12-23",
+        "value": 4000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 30
+      },
+      {
+        "recordedDate": "2025-03-31",
+        "value": 3500000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 30
+      },
+      {
+        "recordedDate": "2025-06-09",
+        "value": 3000000,
+        "clubId": "",
+        "club": "GNK Dinamo Zagreb",
+        "age": 30
+      },
+      {
+        "recordedDate": "2025-10-01",
+        "value": 2800000,
+        "clubId": "kocaelispor",
+        "club": "Kocaelispor",
+        "age": 31
+      },
+      {
+        "recordedDate": "2025-12-17",
+        "value": 2500000,
+        "clubId": "kocaelispor",
+        "club": "Kocaelispor",
+        "age": 31
+      },
+      {
+        "recordedDate": "2026-03-05",
+        "value": 2000000,
+        "clubId": "kocaelispor",
+        "club": "Kocaelispor",
+        "age": 31
+      },
+      {
+        "recordedDate": "2026-05-21",
+        "value": 1500000,
+        "clubId": "kocaelispor",
+        "club": "Kocaelispor",
+        "age": 31
+      },
+      {
+        "recordedDate": "2026-09-30",
+        "value": 1200000,
+        "clubId": "kocaelispor",
+        "club": "Kocaelispor",
+        "age": 32
+      }
+    ],
+    "transfers": [
+      {
+        "season": "25/26",
+        "transferDate": "2025-07-16",
+        "fromClubId": "dinamo-zagreb",
+        "from": "Dinamo Zagreb",
+        "toClubId": "kocaelispor",
+        "to": "Kocaelispor",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 3000000,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "18/19",
+        "transferDate": "2019-01-21",
+        "fromClubId": "",
+        "from": "Bologna",
+        "toClubId": "dinamo-zagreb",
+        "to": "Dinamo Zagreb",
+        "fee": "€1.00M",
+        "feeEur": 1000000,
+        "marketValue": 850000,
+        "type": "Bonservis"
+      },
+      {
+        "season": "18/19",
+        "transferDate": "2019-01-20",
+        "fromClubId": "dinamo-zagreb",
+        "from": "Dinamo Zagreb",
+        "toClubId": "",
+        "to": "Bologna",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 850000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "18/19",
+        "transferDate": "2018-08-10",
+        "fromClubId": "",
+        "from": "Bologna",
+        "toClubId": "dinamo-zagreb",
+        "to": "Dinamo Zagreb",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 1000000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "17/18",
+        "transferDate": "2018-06-30",
+        "fromClubId": "",
+        "from": "Hellas Verona",
+        "toClubId": "",
+        "to": "Bologna",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 1000000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "17/18",
+        "transferDate": "2018-01-11",
+        "fromClubId": "",
+        "from": "Bologna",
+        "toClubId": "",
+        "to": "Hellas Verona",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 1200000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "16/17",
+        "transferDate": "2017-01-12",
+        "fromClubId": "",
+        "from": "Trapani",
+        "toClubId": "",
+        "to": "Bologna",
+        "fee": "€1.30M",
+        "feeEur": 1300000,
+        "marketValue": 1200000,
+        "type": "Bonservis"
+      },
+      {
+        "season": "16/17",
+        "transferDate": "2016-07-01",
+        "fromClubId": "",
+        "from": "Catania",
+        "toClubId": "",
+        "to": "Trapani",
+        "fee": "€600.00K",
+        "feeEur": 600000,
+        "marketValue": 1200000,
+        "type": "Bonservis"
+      },
+      {
+        "season": "15/16",
+        "transferDate": "2016-06-30",
+        "fromClubId": "",
+        "from": "Trapani",
+        "toClubId": "",
+        "to": "Catania",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 1200000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "15/16",
+        "transferDate": "2016-02-01",
+        "fromClubId": "",
+        "from": "Catania",
+        "toClubId": "",
+        "to": "Trapani",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 350000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "15/16",
+        "transferDate": "2016-01-31",
+        "fromClubId": "",
+        "from": "Virtus Entella",
+        "toClubId": "",
+        "to": "Catania",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 350000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "15/16",
+        "transferDate": "2015-08-31",
+        "fromClubId": "",
+        "from": "Catania",
+        "toClubId": "",
+        "to": "Virtus Entella",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 375000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "14/15",
+        "transferDate": "2015-06-30",
+        "fromClubId": "",
+        "from": "Reggiana",
+        "toClubId": "",
+        "to": "Catania",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 375000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "14/15",
+        "transferDate": "2015-01-30",
+        "fromClubId": "",
+        "from": "Catania",
+        "toClubId": "",
+        "to": "Reggiana",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 400000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "14/15",
+        "transferDate": "2015-01-29",
+        "fromClubId": "",
+        "from": "Varese",
+        "toClubId": "",
+        "to": "Catania",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 400000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "14/15",
+        "transferDate": "2014-09-01",
+        "fromClubId": "",
+        "from": "Catania",
+        "toClubId": "",
+        "to": "Varese",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 400000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "13/14",
+        "transferDate": "2013-07-01",
+        "fromClubId": "",
+        "from": "Catania U19",
+        "toClubId": "",
+        "to": "Catania",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 200000,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "12/13",
+        "transferDate": "2012-08-27",
+        "fromClubId": "",
+        "from": "Dragovoljac U19",
+        "toClubId": "",
+        "to": "Catania U19",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "11/12",
+        "transferDate": "2011-08-12",
+        "fromClubId": "",
+        "from": "HASK ZG U17",
+        "toClubId": "",
+        "to": "Dragovoljac U19",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "09/10",
+        "transferDate": "2010-02-19",
+        "fromClubId": "",
+        "from": "NK Zagreb U17",
+        "toClubId": "",
+        "to": "HASK ZG U17",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "09/10",
+        "transferDate": "2009-09-04",
+        "fromClubId": "",
+        "from": "D. Zagreb Yth.",
+        "toClubId": "",
+        "to": "NK Zagreb U17",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "07/08",
+        "transferDate": "2007-08-29",
+        "fromClubId": "",
+        "from": "Neret. Metkovic",
+        "toClubId": "",
+        "to": "D. Zagreb Yth.",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      }
+    ],
+    "rumours": [
+      {
+        "clubId": "",
+        "club": "Omonia Nicosia",
+        "rumourDate": "2026-07-09",
+        "transferProbability": 0,
+        "source": "Transfermarkt"
+      }
+    ],
     "perClub": [
       {
         "clubId": "kocaelispor",
-        "clubName": "Kocaelispor FK",
+        "clubName": "Kocaelispor",
         "competition": "Süper Lig",
-        "seasonRange": "2026/27",
-        "games": 0,
-        "minutes": 0,
+        "seasonRange": "25/26",
+        "games": 18,
+        "minutes": 1338,
+        "goals": 7,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "SuperSport HNL",
+        "seasonRange": "24/25",
+        "games": 20,
+        "minutes": 869,
+        "goals": 4,
+        "assists": 4,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "SuperSport HNL",
+        "seasonRange": "23/24",
+        "games": 27,
+        "minutes": 2237,
+        "goals": 11,
+        "assists": 5,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "SuperSport HNL",
+        "seasonRange": "22/23",
+        "games": 28,
+        "minutes": 1647,
+        "goals": 10,
+        "assists": 7,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "SuperSport HNL",
+        "seasonRange": "21/22",
+        "games": 30,
+        "minutes": 1971,
+        "goals": 7,
+        "assists": 5,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "SuperSport HNL",
+        "seasonRange": "20/21",
+        "games": 25,
+        "minutes": 1663,
+        "goals": 9,
+        "assists": 9,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "SuperSport HNL",
+        "seasonRange": "19/20",
+        "games": 25,
+        "minutes": 1762,
+        "goals": 7,
+        "assists": 9,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "SuperSport HNL",
+        "seasonRange": "18/19",
+        "games": 25,
+        "minutes": 1368,
+        "goals": 9,
+        "assists": 6,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Hellas Verona",
+        "competition": "Serie A",
+        "seasonRange": "17/18",
+        "games": 16,
+        "minutes": 923,
+        "goals": 0,
+        "assists": 2,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Bologna FC 1909",
+        "competition": "Serie A",
+        "seasonRange": "17/18",
+        "games": 9,
+        "minutes": 326,
+        "goals": 0,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Bologna FC 1909",
+        "competition": "Serie A",
+        "seasonRange": "16/17",
+        "games": 12,
+        "minutes": 521,
         "goals": 0,
         "assists": 0,
-        "avgRating": 7.05
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "FC Trapani 1905",
+        "competition": "Serie B",
+        "seasonRange": "16/17",
+        "games": 17,
+        "minutes": 1132,
+        "goals": 3,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "FC Trapani 1905",
+        "competition": "Serie B Play-off",
+        "seasonRange": "15/16",
+        "games": 3,
+        "minutes": 254,
+        "goals": 0,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "FC Trapani 1905",
+        "competition": "Serie B",
+        "seasonRange": "15/16",
+        "games": 18,
+        "minutes": 1436,
+        "goals": 7,
+        "assists": 7,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Virtus Entella",
+        "competition": "Serie B",
+        "seasonRange": "15/16",
+        "games": 13,
+        "minutes": 398,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "AC Reggiana 1919",
+        "competition": "Play-off Serie C",
+        "seasonRange": "14/15",
+        "games": 3,
+        "minutes": 116,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "AC Reggiana 1919",
+        "competition": "Serie C - Girone B",
+        "seasonRange": "14/15",
+        "games": 15,
+        "minutes": 606,
+        "goals": 4,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Varese Calcio",
+        "competition": "Serie B",
+        "seasonRange": "14/15",
+        "games": 8,
+        "minutes": 323,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Catania FC",
+        "competition": "Serie A",
+        "seasonRange": "13/14",
+        "games": 4,
+        "minutes": 188,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Catania Primavera",
+        "competition": "Campionato Primavera Girone C",
+        "seasonRange": "13/14",
+        "games": 7,
+        "minutes": 593,
+        "goals": 2,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Catania Primavera",
+        "competition": "Campionato Primavera Fase Finale",
+        "seasonRange": "12/13",
+        "games": 1,
+        "minutes": 90,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Catania FC",
+        "competition": "Serie A",
+        "seasonRange": "12/13",
+        "games": 1,
+        "minutes": 1,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Catania Primavera",
+        "competition": "Campionato Primavera Girone C",
+        "seasonRange": "12/13",
+        "games": 10,
+        "minutes": 879,
+        "goals": 3,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "kocaelispor",
+        "clubName": "Kocaelispor",
+        "competition": "Türkiye Kupasi",
+        "seasonRange": "25/26",
+        "games": 2,
+        "minutes": 161,
+        "goals": 0,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "Hrvatski nogometni kup",
+        "seasonRange": "24/25",
+        "games": 1,
+        "minutes": 11,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "Hrvatski nogometni kup",
+        "seasonRange": "23/24",
+        "games": 3,
+        "minutes": 266,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "SuperSport Super Cup",
+        "seasonRange": "23/24",
+        "games": 1,
+        "minutes": 67,
+        "goals": 0,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "Hrvatski nogometni kup",
+        "seasonRange": "22/23",
+        "games": 2,
+        "minutes": 196,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "SuperSport Super Cup",
+        "seasonRange": "22/23",
+        "games": 1,
+        "minutes": 90,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "Hrvatski nogometni kup",
+        "seasonRange": "21/22",
+        "games": 1,
+        "minutes": 90,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "Hrvatski nogometni kup",
+        "seasonRange": "20/21",
+        "games": 4,
+        "minutes": 278,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "Hrvatski nogometni kup",
+        "seasonRange": "19/20",
+        "games": 2,
+        "minutes": 150,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "SuperSport Super Cup",
+        "seasonRange": "19/20",
+        "games": 1,
+        "minutes": 25,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "Hrvatski nogometni kup",
+        "seasonRange": "18/19",
+        "games": 5,
+        "minutes": 323,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Bologna FC 1909",
+        "competition": "Italy Cup",
+        "seasonRange": "17/18",
+        "games": 1,
+        "minutes": 45,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Varese Calcio",
+        "competition": "Italy Cup",
+        "seasonRange": "14/15",
+        "games": 1,
+        "minutes": 59,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Catania Primavera",
+        "competition": "Coppa Italia Primavera",
+        "seasonRange": "13/14",
+        "games": 1,
+        "minutes": 120,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Champions League",
+        "seasonRange": "24/25",
+        "games": 3,
+        "minutes": 193,
+        "goals": 2,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Champions League Qualifying",
+        "seasonRange": "24/25",
+        "games": 2,
+        "minutes": 143,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Conference League",
+        "seasonRange": "23/24",
+        "games": 7,
+        "minutes": 608,
+        "goals": 7,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Europa League Qualifying",
+        "seasonRange": "23/24",
+        "games": 2,
+        "minutes": 180,
+        "goals": 0,
+        "assists": 2,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Champions League Qualifying",
+        "seasonRange": "23/24",
+        "games": 4,
+        "minutes": 328,
+        "goals": 0,
+        "assists": 2,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Champions League",
+        "seasonRange": "22/23",
+        "games": 6,
+        "minutes": 495,
+        "goals": 1,
+        "assists": 2,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Champions League Qualifying",
+        "seasonRange": "22/23",
+        "games": 6,
+        "minutes": 395,
+        "goals": 3,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Europa League",
+        "seasonRange": "21/22",
+        "games": 7,
+        "minutes": 526,
+        "goals": 3,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Champions League Qualifying",
+        "seasonRange": "21/22",
+        "games": 7,
+        "minutes": 600,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Europa League",
+        "seasonRange": "20/21",
+        "games": 10,
+        "minutes": 744,
+        "goals": 4,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Europa League Qualifying",
+        "seasonRange": "20/21",
+        "games": 1,
+        "minutes": 90,
+        "goals": 0,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Champions League Qualifying",
+        "seasonRange": "20/21",
+        "games": 2,
+        "minutes": 142,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Champions League",
+        "seasonRange": "19/20",
+        "games": 6,
+        "minutes": 464,
+        "goals": 1,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Champions League Qualifying",
+        "seasonRange": "19/20",
+        "games": 6,
+        "minutes": 392,
+        "goals": 4,
+        "assists": 2,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "GNK Dinamo Zagreb",
+        "competition": "UEFA Europa League",
+        "seasonRange": "18/19",
+        "games": 9,
+        "minutes": 513,
+        "goals": 2,
+        "assists": 4,
+        "avgRating": 0
       }
     ],
     "injuries": {
@@ -336461,11 +337826,21 @@
           "records": []
         },
         "shoulder": {
-          "count": 0,
-          "totalDays": 0,
-          "missedGames": 0,
-          "heatLevel": 0,
-          "records": []
+          "count": 1,
+          "totalDays": 16,
+          "missedGames": 4,
+          "heatLevel": 1,
+          "records": [
+            {
+              "reason": "Omuz sakatlığı",
+              "fromDate": "2021-03-21",
+              "toDate": "2021-04-05",
+              "days": 16,
+              "missedGames": 4,
+              "clubId": "kocaelispor",
+              "clubName": "Kocaelispor FK"
+            }
+          ]
         },
         "chest_ribs": {
           "count": 0,
@@ -336496,11 +337871,30 @@
           "records": []
         },
         "hamstring": {
-          "count": 0,
-          "totalDays": 0,
-          "missedGames": 0,
-          "heatLevel": 0,
-          "records": []
+          "count": 2,
+          "totalDays": 92,
+          "missedGames": 10,
+          "heatLevel": 2,
+          "records": [
+            {
+              "reason": "Arka adale (hamstring) gerilmesi",
+              "fromDate": "2026-07-24",
+              "toDate": "2026-09-16",
+              "days": 55,
+              "missedGames": 5,
+              "clubId": "kocaelispor",
+              "clubName": "Kocaelispor FK"
+            },
+            {
+              "reason": "Arka adale (hamstring) gerilmesi",
+              "fromDate": "2026-04-12",
+              "toDate": "2026-05-18",
+              "days": 37,
+              "missedGames": 5,
+              "clubId": "kocaelispor",
+              "clubName": "Kocaelispor FK"
+            }
+          ]
         },
         "knee": {
           "count": 0,
@@ -336531,14 +337925,72 @@
           "records": []
         },
         "other": {
-          "count": 0,
-          "totalDays": 0,
-          "missedGames": 0,
-          "heatLevel": 0,
-          "records": []
+          "count": 4,
+          "totalDays": 225,
+          "missedGames": 34,
+          "heatLevel": 3,
+          "records": [
+            {
+              "reason": "Belirtilmemiş sakatlık",
+              "fromDate": "2026-02-24",
+              "toDate": "2026-03-24",
+              "days": 29,
+              "missedGames": 5,
+              "clubId": "kocaelispor",
+              "clubName": "Kocaelispor FK"
+            },
+            {
+              "reason": "Belirtilmemiş sakatlık",
+              "fromDate": "2025-10-16",
+              "toDate": "2025-12-04",
+              "days": 50,
+              "missedGames": 7,
+              "clubId": "kocaelispor",
+              "clubName": "Kocaelispor FK"
+            },
+            {
+              "reason": "Kasık kemiği iltihabı",
+              "fromDate": "2024-11-11",
+              "toDate": "2025-02-28",
+              "days": 110,
+              "missedGames": 15,
+              "clubId": "kocaelispor",
+              "clubName": "Kocaelispor FK"
+            },
+            {
+              "reason": "Belirtilmemiş sakatlık",
+              "fromDate": "2023-03-19",
+              "toDate": "2023-04-23",
+              "days": 36,
+              "missedGames": 7,
+              "clubId": "kocaelispor",
+              "clubName": "Kocaelispor FK"
+            }
+          ]
         }
       },
-      "systemicRecords": []
+      "systemicRecords": [
+        {
+          "reason": "Kondisyon eksikliği",
+          "category": "Kondisyon",
+          "fromDate": "2026-11-18",
+          "toDate": "2026-11-22",
+          "days": 5,
+          "missedGames": 1,
+          "clubId": "kocaelispor",
+          "clubName": "Kocaelispor FK"
+        },
+        {
+          "reason": "Kondisyon eksikliği",
+          "category": "Kondisyon",
+          "fromDate": "2026-09-16",
+          "toDate": "2026-11-18",
+          "days": 64,
+          "missedGames": 7,
+          "clubId": "kocaelispor",
+          "clubName": "Kocaelispor FK"
+        }
+      ]
     }
   },
   {
