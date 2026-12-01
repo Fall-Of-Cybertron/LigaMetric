@@ -1,31 +1,17 @@
 {
-  "lastSyncedAt": "30.11.2026 17:54 TSİ",
-  "lastSyncedIso": "2026-11-30T17:54:28.910849+03:00",
+  "lastSyncedAt": "02.12.2026 01:12 TSİ",
+  "lastSyncedIso": "2026-12-02T01:12:45.396337+03:00",
   "season": "2026/27",
   "currentRound": 13,
-  "totalFinishedMatches": 115,
-  "detailedMatchesCount": 112,
+  "totalFinishedMatches": 117,
+  "detailedMatchesCount": 114,
   "pendingMatchesCount": 3,
   "completionPercent": 97.4,
-  "highlightsCount": 103,
+  "highlightsCount": 105,
   "clubsWithRealSquads": 18,
   "totalPlayersCount": 511,
-  "bronzeFilesCount": 1244,
+  "bronzeFilesCount": 1248,
   "upcomingKickoffs": [
-    {
-      "id": 1348394115,
-      "dateUtc": "2026-11-30T16:00:00.000Z",
-      "home": "Goztepe",
-      "away": "Trabzonspor",
-      "state": "Not started"
-    },
-    {
-      "id": 1348389860,
-      "dateUtc": "2026-11-30T18:00:00.000Z",
-      "home": "Besiktas",
-      "away": "Galatasaray",
-      "state": "Not started"
-    },
     {
       "id": 1348400072,
       "dateUtc": "2026-12-04T17:00:00.000Z",
@@ -186,14 +172,60 @@
       "home": "Galatasaray",
       "away": "Alanyaspor",
       "state": "Not started"
+    },
+    {
+      "id": 1348415390,
+      "dateUtc": "2026-12-20T10:30:00.000Z",
+      "home": "Genclerbirligi",
+      "away": "Yeni Çorumspor",
+      "state": "Not started"
+    },
+    {
+      "id": 1348417943,
+      "dateUtc": "2026-12-20T13:00:00.000Z",
+      "home": "Samsunspor",
+      "away": "Gazişehir Gaziantep",
+      "state": "Not started"
     }
   ],
   "rounds": [
     {
       "round": 13,
-      "totalMatches": 7,
-      "detailedMatches": 7,
+      "totalMatches": 9,
+      "detailedMatches": 9,
       "matches": [
+        {
+          "id": "hl-besiktas-galatasaray-r13",
+          "date": "2026-11-30",
+          "homeClubId": "besiktas",
+          "homeClubName": "Beşiktaş",
+          "awayClubId": "galatasaray",
+          "awayClubName": "Galatasaray",
+          "homeScore": 1,
+          "awayScore": 1,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "hasHighlight": true,
+          "statsCount": 40,
+          "shotsCount": 23,
+          "eventsCount": 16
+        },
+        {
+          "id": "hl-goztepe-trabzonspor-r13",
+          "date": "2026-11-30",
+          "homeClubId": "goztepe",
+          "homeClubName": "Göztepe",
+          "awayClubId": "trabzonspor",
+          "awayClubName": "Trabzonspor",
+          "homeScore": 0,
+          "awayScore": 1,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "hasHighlight": true,
+          "statsCount": 40,
+          "shotsCount": 29,
+          "eventsCount": 11
+        },
         {
           "id": "hl-fenerbahce-erzurumspor-r13",
           "date": "2026-11-29",
@@ -2127,21 +2159,13 @@
       "clubName": "Galatasaray",
       "squadCount": 26,
       "hasRealSquad": true,
-      "playedMatches": 12,
-      "detailedMatches": 12
+      "playedMatches": 13,
+      "detailedMatches": 13
     },
     {
       "clubId": "trabzonspor",
       "clubName": "Trabzonspor",
       "squadCount": 30,
-      "hasRealSquad": true,
-      "playedMatches": 12,
-      "detailedMatches": 12
-    },
-    {
-      "clubId": "amed",
-      "clubName": "Amed SK",
-      "squadCount": 26,
       "hasRealSquad": true,
       "playedMatches": 13,
       "detailedMatches": 13
@@ -2151,8 +2175,16 @@
       "clubName": "Beşiktaş",
       "squadCount": 25,
       "hasRealSquad": true,
-      "playedMatches": 12,
-      "detailedMatches": 11
+      "playedMatches": 13,
+      "detailedMatches": 12
+    },
+    {
+      "clubId": "amed",
+      "clubName": "Amed SK",
+      "squadCount": 26,
+      "hasRealSquad": true,
+      "playedMatches": 13,
+      "detailedMatches": 13
     },
     {
       "clubId": "fenerbahce",
@@ -2199,8 +2231,8 @@
       "clubName": "Göztepe",
       "squadCount": 26,
       "hasRealSquad": true,
-      "playedMatches": 12,
-      "detailedMatches": 12
+      "playedMatches": 13,
+      "detailedMatches": 13
     },
     {
       "clubId": "corumspor",
