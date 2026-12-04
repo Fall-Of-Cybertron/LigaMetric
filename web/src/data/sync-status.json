@@ -1,24 +1,17 @@
 {
-  "lastSyncedAt": "04.12.2026 08:05 TSİ",
-  "lastSyncedIso": "2026-12-04T08:05:13.563215+03:00",
+  "lastSyncedAt": "04.12.2026 23:08 TSİ",
+  "lastSyncedIso": "2026-12-04T23:08:02.594623+03:00",
   "season": "2026/27",
-  "currentRound": 13,
-  "totalFinishedMatches": 117,
-  "detailedMatchesCount": 114,
+  "currentRound": 14,
+  "totalFinishedMatches": 118,
+  "detailedMatchesCount": 115,
   "pendingMatchesCount": 3,
-  "completionPercent": 97.4,
+  "completionPercent": 97.5,
   "highlightsCount": 105,
   "clubsWithRealSquads": 18,
   "totalPlayersCount": 511,
-  "bronzeFilesCount": 1248,
+  "bronzeFilesCount": 1250,
   "upcomingKickoffs": [
-    {
-      "id": 1348400072,
-      "dateUtc": "2026-12-04T17:00:00.000Z",
-      "home": "Galatasaray",
-      "away": "Rizespor",
-      "state": "Not started"
-    },
     {
       "id": 1348402625,
       "dateUtc": "2026-12-05T10:30:00.000Z",
@@ -186,9 +179,39 @@
       "home": "Samsunspor",
       "away": "Gazişehir Gaziantep",
       "state": "Not started"
+    },
+    {
+      "id": 1348413688,
+      "dateUtc": "2026-12-20T16:00:00.000Z",
+      "home": "Besiktas",
+      "away": "Rizespor",
+      "state": "Not started"
     }
   ],
   "rounds": [
+    {
+      "round": 14,
+      "totalMatches": 1,
+      "detailedMatches": 1,
+      "matches": [
+        {
+          "id": "hl-galatasaray-rizespor-r14",
+          "date": "2026-12-04",
+          "homeClubId": "galatasaray",
+          "homeClubName": "Galatasaray",
+          "awayClubId": "rizespor",
+          "awayClubName": "Çaykur Rizespor",
+          "homeScore": 3,
+          "awayScore": 2,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "hasHighlight": false,
+          "statsCount": 40,
+          "shotsCount": 27,
+          "eventsCount": 18
+        }
+      ]
+    },
     {
       "round": 13,
       "totalMatches": 9,
@@ -2159,8 +2182,8 @@
       "clubName": "Galatasaray",
       "squadCount": 26,
       "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 13
+      "playedMatches": 14,
+      "detailedMatches": 14
     },
     {
       "clubId": "trabzonspor",
@@ -2223,8 +2246,8 @@
       "clubName": "Çaykur Rizespor",
       "squadCount": 28,
       "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 12
+      "playedMatches": 14,
+      "detailedMatches": 13
     },
     {
       "clubId": "goztepe",

@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "currentRound": 13,
-  "updatedAt": "2026-12-04T08:05:13.563215+03:00",
+  "currentRound": 14,
+  "updatedAt": "2026-12-04T23:08:02.594623+03:00",
   "standings": [
     {
       "rank": 1,
@@ -40,13 +40,21 @@
         "points": 13
       },
       "form": [
-        "D",
         "W",
+        "D",
         "W",
         "W",
         "W"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-galatasaray-rizespor-r14",
+          "result": "W",
+          "opponentClubId": "rizespor",
+          "opponentName": "Çaykur Rizespor",
+          "score": "3-2",
+          "isHome": true
+        },
         {
           "matchId": "hl-besiktas-galatasaray-r13",
           "result": "D",
@@ -78,14 +86,6 @@
           "opponentName": "Konyaspor",
           "score": "0-4",
           "isHome": false
-        },
-        {
-          "matchId": "hl-galatasaray-fenerbahce-r9",
-          "result": "W",
-          "opponentClubId": "fenerbahce",
-          "opponentName": "Fenerbahçe",
-          "score": "2-1",
-          "isHome": true
         }
       ],
       "seasonTrends": [
@@ -1032,13 +1032,21 @@
         "points": 14
       },
       "form": [
+        "L",
         "W",
         "W",
         "W",
-        "D",
-        "L"
+        "D"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-galatasaray-rizespor-r14",
+          "result": "L",
+          "opponentClubId": "galatasaray",
+          "opponentName": "Galatasaray",
+          "score": "3-2",
+          "isHome": false
+        },
         {
           "matchId": "hl-rizespor-kasimpasa-r13",
           "result": "W",
@@ -1070,14 +1078,6 @@
           "opponentName": "Kocaelispor FK",
           "score": "0-0",
           "isHome": false
-        },
-        {
-          "matchId": "hl-rizespor-trabzonspor-r9",
-          "result": "L",
-          "opponentClubId": "trabzonspor",
-          "opponentName": "Trabzonspor",
-          "score": "3-4",
-          "isHome": true
         }
       ],
       "seasonTrends": [
