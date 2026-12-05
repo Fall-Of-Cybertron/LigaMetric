@@ -1,24 +1,17 @@
 {
-  "lastSyncedAt": "04.12.2026 23:08 TSİ",
-  "lastSyncedIso": "2026-12-04T23:08:02.594623+03:00",
+  "lastSyncedAt": "05.12.2026 15:56 TSİ",
+  "lastSyncedIso": "2026-12-05T15:56:49.935725+03:00",
   "season": "2026/27",
   "currentRound": 14,
-  "totalFinishedMatches": 118,
-  "detailedMatchesCount": 115,
+  "totalFinishedMatches": 119,
+  "detailedMatchesCount": 116,
   "pendingMatchesCount": 3,
   "completionPercent": 97.5,
   "highlightsCount": 105,
   "clubsWithRealSquads": 18,
-  "totalPlayersCount": 511,
-  "bronzeFilesCount": 1250,
+  "totalPlayersCount": 512,
+  "bronzeFilesCount": 1252,
   "upcomingKickoffs": [
-    {
-      "id": 1348402625,
-      "dateUtc": "2026-12-05T10:30:00.000Z",
-      "home": "Konyaspor",
-      "away": "Gazişehir Gaziantep",
-      "state": "Not started"
-    },
     {
       "id": 1348396668,
       "dateUtc": "2026-12-05T13:00:00.000Z",
@@ -186,14 +179,37 @@
       "home": "Besiktas",
       "away": "Rizespor",
       "state": "Not started"
+    },
+    {
+      "id": 1348418794,
+      "dateUtc": "2026-12-21T17:00:00.000Z",
+      "home": "Trabzonspor",
+      "away": "Kocaelispor FK",
+      "state": "Not started"
     }
   ],
   "rounds": [
     {
       "round": 14,
-      "totalMatches": 1,
-      "detailedMatches": 1,
+      "totalMatches": 2,
+      "detailedMatches": 2,
       "matches": [
+        {
+          "id": "hl-konyaspor-gaziantep-fk-r14",
+          "date": "2026-12-05",
+          "homeClubId": "konyaspor",
+          "homeClubName": "Konyaspor",
+          "awayClubId": "gaziantep-fk",
+          "awayClubName": "Gaziantep FK",
+          "homeScore": 2,
+          "awayScore": 0,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "hasHighlight": false,
+          "statsCount": 40,
+          "shotsCount": 31,
+          "eventsCount": 15
+        },
         {
           "id": "hl-galatasaray-rizespor-r14",
           "date": "2026-12-04",
@@ -2294,8 +2310,8 @@
       "clubName": "Konyaspor",
       "squadCount": 28,
       "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 13
+      "playedMatches": 14,
+      "detailedMatches": 14
     },
     {
       "clubId": "samsunspor",
@@ -2308,10 +2324,10 @@
     {
       "clubId": "gaziantep-fk",
       "clubName": "Gaziantep FK",
-      "squadCount": 30,
+      "squadCount": 31,
       "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 11
+      "playedMatches": 14,
+      "detailedMatches": 12
     },
     {
       "clubId": "eyupspor",

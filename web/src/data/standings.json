@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
   "currentRound": 14,
-  "updatedAt": "2026-12-04T23:08:02.594623+03:00",
+  "updatedAt": "2026-12-05T15:56:49.935725+03:00",
   "standings": [
     {
       "rank": 1,
@@ -10,24 +10,24 @@
       "shortName": "GS",
       "logo": "https://highlightly.net/soccer/images/teams/549679.png",
       "overall": {
-        "played": 13,
-        "won": 10,
+        "played": 14,
+        "won": 11,
         "drawn": 2,
         "lost": 1,
-        "goalsFor": 30,
-        "goalsAgainst": 17,
-        "goalDifference": 13,
-        "points": 32
+        "goalsFor": 33,
+        "goalsAgainst": 19,
+        "goalDifference": 14,
+        "points": 35
       },
       "home": {
-        "played": 7,
-        "won": 6,
+        "played": 8,
+        "won": 7,
         "drawn": 1,
         "lost": 0,
-        "goalsFor": 17,
-        "goalsAgainst": 10,
-        "goalDifference": 7,
-        "points": 19
+        "goalsFor": 20,
+        "goalsAgainst": 12,
+        "goalDifference": 8,
+        "points": 22
       },
       "away": {
         "played": 6,
@@ -117,13 +117,13 @@
           "xgDiff": 3.8
         },
         {
-          "season": "2026 (13H)",
+          "season": "2026 (14H)",
           "rank": 1,
-          "points": 32,
-          "goalsFor": 30,
-          "goalsAgainst": 17,
-          "ppg": 2.46,
-          "xgDiff": 1.9
+          "points": 35,
+          "goalsFor": 33,
+          "goalsAgainst": 19,
+          "ppg": 2.5,
+          "xgDiff": 2.1
         }
       ]
     },
@@ -1002,13 +1002,13 @@
       "shortName": "RİZ",
       "logo": "https://highlightly.net/soccer/images/teams/857741.png",
       "overall": {
-        "played": 13,
+        "played": 14,
         "won": 6,
         "drawn": 2,
-        "lost": 5,
-        "goalsFor": 18,
-        "goalsAgainst": 18,
-        "goalDifference": 0,
+        "lost": 6,
+        "goalsFor": 20,
+        "goalsAgainst": 21,
+        "goalDifference": -1,
         "points": 20
       },
       "home": {
@@ -1022,13 +1022,13 @@
         "points": 6
       },
       "away": {
-        "played": 7,
+        "played": 8,
         "won": 4,
         "drawn": 2,
-        "lost": 1,
-        "goalsFor": 10,
-        "goalsAgainst": 5,
-        "goalDifference": 5,
+        "lost": 2,
+        "goalsFor": 12,
+        "goalsAgainst": 8,
+        "goalDifference": 4,
         "points": 14
       },
       "form": [
@@ -1109,13 +1109,13 @@
           "xgDiff": -0.5
         },
         {
-          "season": "2026 (13H)",
+          "season": "2026 (14H)",
           "rank": 9,
           "points": 20,
-          "goalsFor": 18,
-          "goalsAgainst": 18,
-          "ppg": 1.54,
-          "xgDiff": 0.0
+          "goalsFor": 20,
+          "goalsAgainst": 21,
+          "ppg": 1.43,
+          "xgDiff": -0.1
         }
       ]
     },
@@ -1777,12 +1777,20 @@
       },
       "form": [
         "W",
+        "W",
         "L",
         "L",
-        "L",
-        "W"
+        "L"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-konyaspor-gaziantep-fk-r14",
+          "result": "W",
+          "opponentClubId": "gaziantep-fk",
+          "opponentName": "Gaziantep FK",
+          "score": "2-0",
+          "isHome": true
+        },
         {
           "matchId": "hl-alanyaspor-konyaspor-r13",
           "result": "W",
@@ -1813,14 +1821,6 @@
           "opponentClubId": "galatasaray",
           "opponentName": "Galatasaray",
           "score": "0-4",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-konyaspor-genclerbirligi-r9",
-          "result": "W",
-          "opponentClubId": "genclerbirligi",
-          "opponentName": "Gençlerbirliği",
-          "score": "2-0",
           "isHome": true
         }
       ],
@@ -2032,6 +2032,14 @@
       ],
       "recentMatches": [
         {
+          "matchId": "hl-konyaspor-gaziantep-fk-r14",
+          "result": "L",
+          "opponentClubId": "konyaspor",
+          "opponentName": "Konyaspor",
+          "score": "2-0",
+          "isHome": false
+        },
+        {
           "matchId": "hl-gaziantep-fk-amed-r13",
           "result": "L",
           "opponentClubId": "amed",
@@ -2062,14 +2070,6 @@
           "opponentName": "Trabzonspor",
           "score": "2-0",
           "isHome": false
-        },
-        {
-          "matchId": "hl-gaziantep-fk-erzurumspor-r9",
-          "result": "L",
-          "opponentClubId": "erzurumspor",
-          "opponentName": "Erzurumspor FK",
-          "score": "1-3",
-          "isHome": true
         }
       ],
       "seasonTrends": [
