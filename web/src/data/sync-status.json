@@ -1,31 +1,17 @@
 {
-  "lastSyncedAt": "05.12.2026 15:56 TSİ",
-  "lastSyncedIso": "2026-12-05T15:56:49.935725+03:00",
+  "lastSyncedAt": "05.12.2026 22:46 TSİ",
+  "lastSyncedIso": "2026-12-05T22:46:14.276763+03:00",
   "season": "2026/27",
   "currentRound": 14,
-  "totalFinishedMatches": 119,
-  "detailedMatchesCount": 116,
+  "totalFinishedMatches": 121,
+  "detailedMatchesCount": 118,
   "pendingMatchesCount": 3,
   "completionPercent": 97.5,
   "highlightsCount": 105,
   "clubsWithRealSquads": 18,
   "totalPlayersCount": 512,
-  "bronzeFilesCount": 1252,
+  "bronzeFilesCount": 1256,
   "upcomingKickoffs": [
-    {
-      "id": 1348396668,
-      "dateUtc": "2026-12-05T13:00:00.000Z",
-      "home": "Amed",
-      "away": "Alanyaspor",
-      "state": "Not started"
-    },
-    {
-      "id": 1348397519,
-      "dateUtc": "2026-12-05T16:00:00.000Z",
-      "home": "İstanbul Başakşehir",
-      "away": "Fenerbahce",
-      "state": "Not started"
-    },
     {
       "id": 1348399221,
       "dateUtc": "2026-12-06T10:30:00.000Z",
@@ -186,14 +172,60 @@
       "home": "Trabzonspor",
       "away": "Kocaelispor FK",
       "state": "Not started"
+    },
+    {
+      "id": 1348426453,
+      "dateUtc": "2027-01-17T12:00:00.000Z",
+      "home": "Rizespor",
+      "away": "Genclerbirligi",
+      "state": "Not started"
+    },
+    {
+      "id": 1348425602,
+      "dateUtc": "2027-01-17T12:00:00.000Z",
+      "home": "Kocaelispor FK",
+      "away": "Kasımpaşa",
+      "state": "Not started"
     }
   ],
   "rounds": [
     {
       "round": 14,
-      "totalMatches": 2,
-      "detailedMatches": 2,
+      "totalMatches": 4,
+      "detailedMatches": 4,
       "matches": [
+        {
+          "id": "hl-basaksehir-fenerbahce-r14",
+          "date": "2026-12-05",
+          "homeClubId": "basaksehir",
+          "homeClubName": "Başakşehir",
+          "awayClubId": "fenerbahce",
+          "awayClubName": "Fenerbahçe",
+          "homeScore": 2,
+          "awayScore": 2,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "hasHighlight": false,
+          "statsCount": 40,
+          "shotsCount": 44,
+          "eventsCount": 17
+        },
+        {
+          "id": "hl-amed-alanyaspor-r14",
+          "date": "2026-12-05",
+          "homeClubId": "amed",
+          "homeClubName": "Amed SK",
+          "awayClubId": "alanyaspor",
+          "awayClubName": "Alanyaspor",
+          "homeScore": 1,
+          "awayScore": 1,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "hasHighlight": false,
+          "statsCount": 40,
+          "shotsCount": 21,
+          "eventsCount": 20
+        },
         {
           "id": "hl-konyaspor-gaziantep-fk-r14",
           "date": "2026-12-05",
@@ -2210,6 +2242,14 @@
       "detailedMatches": 13
     },
     {
+      "clubId": "amed",
+      "clubName": "Amed SK",
+      "squadCount": 26,
+      "hasRealSquad": true,
+      "playedMatches": 14,
+      "detailedMatches": 14
+    },
+    {
       "clubId": "besiktas",
       "clubName": "Beşiktaş",
       "squadCount": 25,
@@ -2218,28 +2258,20 @@
       "detailedMatches": 12
     },
     {
-      "clubId": "amed",
-      "clubName": "Amed SK",
-      "squadCount": 26,
-      "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 13
-    },
-    {
       "clubId": "fenerbahce",
       "clubName": "Fenerbahçe",
       "squadCount": 27,
       "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 12
+      "playedMatches": 14,
+      "detailedMatches": 13
     },
     {
       "clubId": "basaksehir",
       "clubName": "Başakşehir",
       "squadCount": 28,
       "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 13
+      "playedMatches": 14,
+      "detailedMatches": 14
     },
     {
       "clubId": "kasimpasa",
@@ -2282,6 +2314,14 @@
       "detailedMatches": 13
     },
     {
+      "clubId": "konyaspor",
+      "clubName": "Konyaspor",
+      "squadCount": 28,
+      "hasRealSquad": true,
+      "playedMatches": 14,
+      "detailedMatches": 14
+    },
+    {
       "clubId": "genclerbirligi",
       "clubName": "Gençlerbirliği",
       "squadCount": 35,
@@ -2301,14 +2341,6 @@
       "clubId": "alanyaspor",
       "clubName": "Alanyaspor",
       "squadCount": 27,
-      "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 13
-    },
-    {
-      "clubId": "konyaspor",
-      "clubName": "Konyaspor",
-      "squadCount": 28,
       "hasRealSquad": true,
       "playedMatches": 14,
       "detailedMatches": 14
