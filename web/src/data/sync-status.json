@@ -1,24 +1,17 @@
 {
-  "lastSyncedAt": "05.12.2026 22:46 TSİ",
-  "lastSyncedIso": "2026-12-05T22:46:14.276763+03:00",
+  "lastSyncedAt": "06.12.2026 15:51 TSİ",
+  "lastSyncedIso": "2026-12-06T15:51:46.377471+03:00",
   "season": "2026/27",
   "currentRound": 14,
-  "totalFinishedMatches": 121,
-  "detailedMatchesCount": 118,
+  "totalFinishedMatches": 122,
+  "detailedMatchesCount": 119,
   "pendingMatchesCount": 3,
   "completionPercent": 97.5,
   "highlightsCount": 105,
   "clubsWithRealSquads": 18,
   "totalPlayersCount": 512,
-  "bronzeFilesCount": 1256,
+  "bronzeFilesCount": 1258,
   "upcomingKickoffs": [
-    {
-      "id": 1348399221,
-      "dateUtc": "2026-12-06T10:30:00.000Z",
-      "home": "Erzurum BB",
-      "away": "Kocaelispor FK",
-      "state": "Not started"
-    },
     {
       "id": 1348400923,
       "dateUtc": "2026-12-06T13:00:00.000Z",
@@ -186,14 +179,37 @@
       "home": "Kocaelispor FK",
       "away": "Kasımpaşa",
       "state": "Not started"
+    },
+    {
+      "id": 1348424751,
+      "dateUtc": "2027-01-17T12:00:00.000Z",
+      "home": "Goztepe",
+      "away": "Besiktas",
+      "state": "Not started"
     }
   ],
   "rounds": [
     {
       "round": 14,
-      "totalMatches": 4,
-      "detailedMatches": 4,
+      "totalMatches": 5,
+      "detailedMatches": 5,
       "matches": [
+        {
+          "id": "hl-erzurumspor-kocaelispor-r14",
+          "date": "2026-12-06",
+          "homeClubId": "erzurumspor",
+          "homeClubName": "Erzurumspor FK",
+          "awayClubId": "kocaelispor",
+          "awayClubName": "Kocaelispor FK",
+          "homeScore": 2,
+          "awayScore": 2,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "hasHighlight": false,
+          "statsCount": 40,
+          "shotsCount": 25,
+          "eventsCount": 16
+        },
         {
           "id": "hl-basaksehir-fenerbahce-r14",
           "date": "2026-12-05",
@@ -2286,8 +2302,8 @@
       "clubName": "Kocaelispor FK",
       "squadCount": 29,
       "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 13
+      "playedMatches": 14,
+      "detailedMatches": 14
     },
     {
       "clubId": "rizespor",
@@ -2334,8 +2350,8 @@
       "clubName": "Erzurumspor FK",
       "squadCount": 28,
       "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 12
+      "playedMatches": 14,
+      "detailedMatches": 13
     },
     {
       "clubId": "alanyaspor",
