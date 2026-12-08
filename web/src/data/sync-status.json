@@ -1,24 +1,17 @@
 {
-  "lastSyncedAt": "07.12.2026 17:38 TSİ",
-  "lastSyncedIso": "2026-12-07T17:38:14.641971+03:00",
+  "lastSyncedAt": "08.12.2026 18:12 TSİ",
+  "lastSyncedIso": "2026-12-08T18:12:10.513498+03:00",
   "season": "2026/27",
   "currentRound": 14,
-  "totalFinishedMatches": 125,
-  "detailedMatchesCount": 122,
+  "totalFinishedMatches": 126,
+  "detailedMatchesCount": 123,
   "pendingMatchesCount": 3,
   "completionPercent": 97.6,
   "highlightsCount": 105,
   "clubsWithRealSquads": 18,
-  "totalPlayersCount": 513,
-  "bronzeFilesCount": 1266,
+  "totalPlayersCount": 516,
+  "bronzeFilesCount": 1268,
   "upcomingKickoffs": [
-    {
-      "id": 1348401774,
-      "dateUtc": "2026-12-07T17:00:00.000Z",
-      "home": "Kasımpaşa",
-      "away": "Goztepe",
-      "state": "Not started"
-    },
     {
       "id": 1348405178,
       "dateUtc": "2026-12-11T17:00:00.000Z",
@@ -186,14 +179,37 @@
       "home": "Eyüpspor",
       "away": "Samsunspor",
       "state": "Not started"
+    },
+    {
+      "id": 1348421347,
+      "dateUtc": "2027-01-17T12:00:00.000Z",
+      "home": "Erzurum BB",
+      "away": "Trabzonspor",
+      "state": "Not started"
     }
   ],
   "rounds": [
     {
       "round": 14,
-      "totalMatches": 8,
-      "detailedMatches": 8,
+      "totalMatches": 9,
+      "detailedMatches": 9,
       "matches": [
+        {
+          "id": "hl-kasimpasa-goztepe-r14",
+          "date": "2026-12-07",
+          "homeClubId": "kasimpasa",
+          "homeClubName": "Kasımpaşa",
+          "awayClubId": "goztepe",
+          "awayClubName": "Göztepe",
+          "homeScore": 1,
+          "awayScore": 1,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "hasHighlight": false,
+          "statsCount": 40,
+          "shotsCount": 21,
+          "eventsCount": 12
+        },
         {
           "id": "hl-trabzonspor-corumspor-r14",
           "date": "2026-12-06",
@@ -2348,10 +2364,10 @@
     {
       "clubId": "kasimpasa",
       "clubName": "Kasımpaşa",
-      "squadCount": 29,
+      "squadCount": 30,
       "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 13
+      "playedMatches": 14,
+      "detailedMatches": 14
     },
     {
       "clubId": "rizespor",
@@ -2364,10 +2380,10 @@
     {
       "clubId": "goztepe",
       "clubName": "Göztepe",
-      "squadCount": 26,
+      "squadCount": 28,
       "hasRealSquad": true,
-      "playedMatches": 13,
-      "detailedMatches": 13
+      "playedMatches": 14,
+      "detailedMatches": 14
     },
     {
       "clubId": "corumspor",

@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
   "currentRound": 14,
-  "updatedAt": "2026-12-07T17:38:14.641971+03:00",
+  "updatedAt": "2026-12-08T18:12:10.513498+03:00",
   "standings": [
     {
       "rank": 1,
@@ -908,13 +908,21 @@
         "points": 13
       },
       "form": [
+        "D",
         "L",
         "W",
         "W",
-        "D",
-        "W"
+        "D"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-kasimpasa-goztepe-r14",
+          "result": "D",
+          "opponentClubId": "goztepe",
+          "opponentName": "Göztepe",
+          "score": "1-1",
+          "isHome": true
+        },
         {
           "matchId": "hl-rizespor-kasimpasa-r13",
           "result": "L",
@@ -946,14 +954,6 @@
           "opponentName": "Beşiktaş",
           "score": "2-2",
           "isHome": true
-        },
-        {
-          "matchId": "hl-eyupspor-kasimpasa-r9",
-          "result": "W",
-          "opponentClubId": "eyupspor",
-          "opponentName": "Eyüpspor",
-          "score": "0-1",
-          "isHome": false
         }
       ],
       "seasonTrends": [
@@ -1156,13 +1156,21 @@
         "points": 14
       },
       "form": [
+        "D",
         "L",
         "W",
         "L",
-        "W",
         "W"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-kasimpasa-goztepe-r14",
+          "result": "D",
+          "opponentClubId": "kasimpasa",
+          "opponentName": "Kasımpaşa",
+          "score": "1-1",
+          "isHome": false
+        },
         {
           "matchId": "hl-goztepe-trabzonspor-r13",
           "result": "L",
@@ -1194,14 +1202,6 @@
           "opponentName": "Fenerbahçe",
           "score": "1-2",
           "isHome": false
-        },
-        {
-          "matchId": "hl-goztepe-corumspor-r9",
-          "result": "W",
-          "opponentClubId": "corumspor",
-          "opponentName": "Çorum FK",
-          "score": "2-0",
-          "isHome": true
         }
       ],
       "seasonTrends": [
