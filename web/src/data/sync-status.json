@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "09.12.2026 20:39 TSİ",
-  "lastSyncedIso": "2026-12-09T20:39:44.849447+03:00",
+  "lastSyncedAt": "10.12.2026 22:10 TSİ",
+  "lastSyncedIso": "2026-12-10T22:10:04.786713+03:00",
   "season": "2026/27",
   "currentRound": 14,
   "totalFinishedMatches": 126,
@@ -2354,17 +2354,17 @@
       "detailedMatches": 14
     },
     {
-      "clubId": "kocaelispor",
-      "clubName": "Kocaelispor FK",
-      "squadCount": 29,
+      "clubId": "kasimpasa",
+      "clubName": "Kasımpaşa",
+      "squadCount": 30,
       "hasRealSquad": true,
       "playedMatches": 14,
       "detailedMatches": 14
     },
     {
-      "clubId": "kasimpasa",
-      "clubName": "Kasımpaşa",
-      "squadCount": 30,
+      "clubId": "kocaelispor",
+      "clubName": "Kocaelispor FK",
+      "squadCount": 29,
       "hasRealSquad": true,
       "playedMatches": 14,
       "detailedMatches": 14
