@@ -1,5 +1,1401 @@
 [
   {
+    "id": "hl-corumspor-amed-r15",
+    "round": 15,
+    "season": "2026/27",
+    "date": "2026-12-11",
+    "kickoffTime": "17:00",
+    "venue": "Çorum Şehir Stadyumu",
+    "attendance": 18000,
+    "referee": "TFF Hakem Kurulu",
+    "forecast": "None · None",
+    "homeClubId": "corumspor",
+    "homeClubName": "Çorum FK",
+    "awayClubId": "amed",
+    "awayClubName": "Amed SK",
+    "homeScore": 0,
+    "awayScore": 4,
+    "halfTimeScore": "0-2",
+    "stats": [
+      {
+        "key": "possession",
+        "label": "Topla Oynama (%)",
+        "category": "Genel & Topla Oynama",
+        "homeValue": "%56",
+        "awayValue": "%44",
+        "homeNumeric": 56.0,
+        "awayNumeric": 44.0,
+        "unit": "%"
+      },
+      {
+        "key": "expected_goals",
+        "label": "Gol Beklentisi (xG)",
+        "category": "Hücum & xG",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "expected_assists",
+        "label": "Asist Beklentisi (xA)",
+        "category": "Hücum & xG",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "big_chances",
+        "label": "Net Gol Pozisyonu",
+        "category": "Hücum & xG",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "attacks",
+        "label": "Toplam Hücum",
+        "category": "Hücum & xG",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "shots_on_target",
+        "label": "İsabetli Şut",
+        "category": "Hücum & xG",
+        "homeValue": 7,
+        "awayValue": 6,
+        "homeNumeric": 7.0,
+        "awayNumeric": 6.0
+      },
+      {
+        "key": "shots_off_target",
+        "label": "İsabetsiz Şut",
+        "category": "Hücum & xG",
+        "homeValue": 7,
+        "awayValue": 6,
+        "homeNumeric": 7.0,
+        "awayNumeric": 6.0
+      },
+      {
+        "key": "blocked_shots",
+        "label": "Engellenen Şut",
+        "category": "Hücum & xG",
+        "homeValue": 2,
+        "awayValue": 1,
+        "homeNumeric": 2.0,
+        "awayNumeric": 1.0
+      },
+      {
+        "key": "shots_inside_box",
+        "label": "Ceza Sahası İçi Şut",
+        "category": "Hücum & xG",
+        "homeValue": 11,
+        "awayValue": 9,
+        "homeNumeric": 11.0,
+        "awayNumeric": 9.0
+      },
+      {
+        "key": "shots_outside_box",
+        "label": "Ceza Sahası Dışı Şut",
+        "category": "Hücum & xG",
+        "homeValue": 5,
+        "awayValue": 4,
+        "homeNumeric": 5.0,
+        "awayNumeric": 4.0
+      },
+      {
+        "key": "shots_accuracy",
+        "label": "Şut İsabet Oranı (%)",
+        "category": "Hücum & xG",
+        "homeValue": "%44",
+        "awayValue": "%46",
+        "homeNumeric": 44.0,
+        "awayNumeric": 46.0,
+        "unit": "%"
+      },
+      {
+        "key": "total_passes",
+        "label": "Toplam Pas",
+        "category": "Pas & Kurulum",
+        "homeValue": 523,
+        "awayValue": 417,
+        "homeNumeric": 523.0,
+        "awayNumeric": 417.0
+      },
+      {
+        "key": "accurate_passes",
+        "label": "İsabetli Pas",
+        "category": "Pas & Kurulum",
+        "homeValue": 456,
+        "awayValue": 362,
+        "homeNumeric": 456.0,
+        "awayNumeric": 362.0
+      },
+      {
+        "key": "failed_passes",
+        "label": "Hatalı Pas",
+        "category": "Pas & Kurulum",
+        "homeValue": 67,
+        "awayValue": 55,
+        "homeNumeric": 67.0,
+        "awayNumeric": 55.0
+      },
+      {
+        "key": "final_third_passes",
+        "label": "3. Bölgeye Pas",
+        "category": "Pas & Kurulum",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "key_passes",
+        "label": "Kilit Pas",
+        "category": "Pas & Kurulum",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "passes_own_half",
+        "label": "Kendi Yarı Sahasında Pas",
+        "category": "Pas & Kurulum",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "passes_opp_half",
+        "label": "Rakip Yarı Sahada Pas",
+        "category": "Pas & Kurulum",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "backward_passes",
+        "label": "Geri Pas",
+        "category": "Pas & Kurulum",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "long_passes",
+        "label": "Uzun Pas",
+        "category": "Pas & Kurulum",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "long_balls",
+        "label": "İsabetli Uzun Pas",
+        "category": "Pas & Kurulum",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "crosses",
+        "label": "Orta Denemesi",
+        "category": "Pas & Kurulum",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "crosses_accurate",
+        "label": "İsabetli Orta",
+        "category": "Pas & Kurulum",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "dribbles",
+        "label": "Çalım Denemesi",
+        "category": "Genel & Topla Oynama",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "dribbles_completed",
+        "label": "Başarılı Çalım",
+        "category": "Genel & Topla Oynama",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "aerial_duels",
+        "label": "Hava Topu Mücadelesi",
+        "category": "Savunma & İkili Mücadele",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "aerial_duels_won",
+        "label": "Kazanılan Hava Topu",
+        "category": "Savunma & İkili Mücadele",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "tackles",
+        "label": "Top Çalma (Tackle)",
+        "category": "Savunma & İkili Mücadele",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "tackles_won",
+        "label": "Başarılı Top Çalma",
+        "category": "Savunma & İkili Mücadele",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "interceptions",
+        "label": "Pas Arası (Interception)",
+        "category": "Savunma & İkili Mücadele",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "clearances",
+        "label": "Uzaklaştırma",
+        "category": "Savunma & İkili Mücadele",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "goalkeeper_saves",
+        "label": "Kaleci Kurtarışı",
+        "category": "Savunma & İkili Mücadele",
+        "homeValue": 3,
+        "awayValue": 7,
+        "homeNumeric": 3.0,
+        "awayNumeric": 7.0
+      },
+      {
+        "key": "corners",
+        "label": "Köşe Vuruşu",
+        "category": "Disiplin & Duran Top",
+        "homeValue": 7,
+        "awayValue": 3,
+        "homeNumeric": 7.0,
+        "awayNumeric": 3.0
+      },
+      {
+        "key": "free_kicks",
+        "label": "Serbest Vuruş",
+        "category": "Disiplin & Duran Top",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "throw_ins",
+        "label": "Taç Atışı",
+        "category": "Disiplin & Duran Top",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "goal_kicks",
+        "label": "Kale Vuruşu",
+        "category": "Disiplin & Duran Top",
+        "homeValue": 0,
+        "awayValue": 0,
+        "homeNumeric": 0.0,
+        "awayNumeric": 0.0
+      },
+      {
+        "key": "offsides",
+        "label": "Ofsayt",
+        "category": "Disiplin & Duran Top",
+        "homeValue": 2,
+        "awayValue": 3,
+        "homeNumeric": 2.0,
+        "awayNumeric": 3.0
+      },
+      {
+        "key": "fouls",
+        "label": "Yapılan Faul",
+        "category": "Disiplin & Duran Top",
+        "homeValue": 16,
+        "awayValue": 15,
+        "homeNumeric": 16.0,
+        "awayNumeric": 15.0
+      },
+      {
+        "key": "yellow_cards",
+        "label": "Sarı Kart",
+        "category": "Disiplin & Duran Top",
+        "homeValue": 2,
+        "awayValue": 2,
+        "homeNumeric": 2.0,
+        "awayNumeric": 2.0
+      },
+      {
+        "key": "red_cards",
+        "label": "Kırmızı Kart",
+        "category": "Disiplin & Duran Top",
+        "homeValue": 1,
+        "awayValue": 0,
+        "homeNumeric": 1.0,
+        "awayNumeric": 0.0
+      }
+    ],
+    "initialLineup": {
+      "homeFormation": "4-4-2",
+      "awayFormation": "4-2-3-1",
+      "home": [
+        [
+          {
+            "playerId": "hl-1658132",
+            "name": "M. Felipe",
+            "shirtNumber": 1,
+            "position": "Kaleci",
+            "matchRating": 6.85,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          }
+        ],
+        [
+          {
+            "playerId": "hl-10180345",
+            "name": "A. Şengül",
+            "shirtNumber": 15,
+            "position": "Defans",
+            "matchRating": 6.85,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          },
+          {
+            "playerId": "hl-3023090",
+            "name": "Ç. Söyüncü",
+            "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%C3%87a%C4%9Flar_S%C3%B6y%C3%BCnc%C3%BC_4_Fenerbah%C3%A7e_20260805_%281%29_%28cropped%29.JPG/330px-%C3%87a%C4%9Flar_S%C3%B6y%C3%BCnc%C3%BC_4_Fenerbah%C3%A7e_20260805_%281%29_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "shirtNumber": 2,
+            "position": "Defans",
+            "matchRating": 7.7,
+            "goals": 1,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          },
+          {
+            "playerId": "hl-46181233",
+            "name": "S. Saatçı",
+            "shirtNumber": 4,
+            "position": "Defans",
+            "matchRating": 6.85,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false,
+            "substitutedMinute": 54
+          },
+          {
+            "playerId": "hl-26177788",
+            "name": "A. Penetra",
+            "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Alexandre_Penetra_in_2025.jpg/330px-Alexandre_Penetra_in_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "shirtNumber": 5,
+            "position": "Defans",
+            "matchRating": 6.85,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          }
+        ],
+        [
+          {
+            "playerId": "hl-10982447",
+            "name": "A. Kyziridis",
+            "shirtNumber": 89,
+            "position": "Orta Saha",
+            "matchRating": 6.85,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          },
+          {
+            "playerId": "hl-8047900",
+            "name": "A. Fredy",
+            "shirtNumber": 16,
+            "position": "Orta Saha",
+            "matchRating": 6.85,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false,
+            "substitutedMinute": 45
+          },
+          {
+            "playerId": "hl-2523507",
+            "name": "Y. Ramadani",
+            "shirtNumber": 20,
+            "position": "Orta Saha",
+            "matchRating": 6.85,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": true,
+            "redCard": false
+          },
+          {
+            "playerId": "hl-32141872",
+            "name": "M. Diomande",
+            "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Rangers_v_Tottenham_Hotspur_-_54202663229_%28Mohamed_Diomande%29.jpg/330px-Rangers_v_Tottenham_Hotspur_-_54202663229_%28Mohamed_Diomande%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "shirtNumber": 10,
+            "position": "Orta Saha",
+            "matchRating": 6.85,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false,
+            "substitutedMinute": 54
+          }
+        ],
+        [
+          {
+            "playerId": "hl-26069113",
+            "name": "Y. Moukoko",
+            "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Moukoko_asse_ogcn_2425.png/330px-Moukoko_asse_ogcn_2425.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "shirtNumber": 14,
+            "position": "Forvet",
+            "matchRating": 6.85,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false,
+            "substitutedMinute": 65
+          },
+          {
+            "playerId": "hl-16737392",
+            "name": "J. Ramírez",
+            "shirtNumber": 19,
+            "position": "Forvet",
+            "matchRating": 6.85,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": true
+          }
+        ]
+      ],
+      "away": [
+        [
+          {
+            "playerId": "hl-4893427",
+            "name": "A. Lafont",
+            "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Alban_Lafont_Cote_D%27Ivoire_v_Ecuador_14_June_2026-76.jpg/330px-Alban_Lafont_Cote_D%27Ivoire_v_Ecuador_14_June_2026-76.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "shirtNumber": 40,
+            "position": "Kaleci",
+            "matchRating": 7.15,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          }
+        ],
+        [
+          {
+            "playerId": "hl-8086057",
+            "name": "C. Umut Meraş",
+            "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "shirtNumber": 17,
+            "position": "Defans",
+            "matchRating": 7.15,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false,
+            "substitutedMinute": 84
+          },
+          {
+            "playerId": "hl-4003419",
+            "name": "D. Robert Bates",
+            "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/David_Bates_2018.jpg/330px-David_Bates_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "shirtNumber": 4,
+            "position": "Defans",
+            "matchRating": 7.15,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          },
+          {
+            "playerId": "hl-2349144",
+            "name": "L. Dellova",
+            "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Lumbardh_Dellova.jpg/330px-Lumbardh_Dellova.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "shirtNumber": 5,
+            "position": "Defans",
+            "matchRating": 7.15,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          },
+          {
+            "playerId": "hl-88744964",
+            "name": "A. Cissé",
+            "shirtNumber": 33,
+            "position": "Defans",
+            "matchRating": 7.15,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          }
+        ],
+        [
+          {
+            "playerId": "hl-43705214",
+            "name": "C. Üstündag",
+            "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Cem_%C3%9Cst%C3%BCndag_6_Kas%C4%B1mpa%C5%9Fa_SK_20260130_%28cropped%29.jpg/330px-Cem_%C3%9Cst%C3%BCndag_6_Kas%C4%B1mpa%C5%9Fa_SK_20260130_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "shirtNumber": 6,
+            "position": "Orta Saha",
+            "matchRating": 7.15,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          },
+          {
+            "playerId": "hl-3314500",
+            "name": "R. Raveloson",
+            "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Rayan_Raveloson.jpg/330px-Rayan_Raveloson.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "shirtNumber": 22,
+            "position": "Orta Saha",
+            "matchRating": 7.15,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false,
+            "substitutedMinute": 78
+          }
+        ],
+        [
+          {
+            "playerId": "hl-32756892",
+            "name": "Y. Collins Sor",
+            "shirtNumber": 11,
+            "position": "Orta Saha",
+            "matchRating": 8.05,
+            "goals": 0,
+            "assists": 2,
+            "yellowCard": true,
+            "redCard": false,
+            "substitutedMinute": 66
+          },
+          {
+            "playerId": "hl-57853089",
+            "name": "R. Lutin",
+            "shirtNumber": 93,
+            "position": "Orta Saha",
+            "matchRating": 7.15,
+            "goals": 0,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false
+          },
+          {
+            "playerId": "hl-24570203",
+            "name": "S. Ballet",
+            "shirtNumber": 10,
+            "position": "Orta Saha",
+            "matchRating": 8.0,
+            "goals": 1,
+            "assists": 0,
+            "yellowCard": true,
+            "redCard": false
+          }
+        ],
+        [
+          {
+            "playerId": "hl-59290014",
+            "name": "G. Orban",
+            "shirtNumber": 99,
+            "position": "Forvet",
+            "matchRating": 8.85,
+            "goals": 2,
+            "assists": 0,
+            "yellowCard": false,
+            "redCard": false,
+            "substitutedMinute": 84
+          }
+        ]
+      ]
+    },
+    "boxScore": [
+      {
+        "playerId": "hl-1658132",
+        "playerName": "M. Felipe",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Kaleci",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "xG": 0.0,
+        "xA": 0.0,
+        "keyPasses": 0,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 6.85
+      },
+      {
+        "playerId": "hl-10180345",
+        "playerName": "A. Şengül",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Defans",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 6.85
+      },
+      {
+        "playerId": "hl-3023090",
+        "playerName": "Ç. Söyüncü",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Defans",
+        "minutesPlayed": 90,
+        "goals": 1,
+        "assists": 0,
+        "shots": 2,
+        "xG": 0.54,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 7.7
+      },
+      {
+        "playerId": "hl-46181233",
+        "playerName": "S. Saatçı",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Defans",
+        "minutesPlayed": 54,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 6.85
+      },
+      {
+        "playerId": "hl-26177788",
+        "playerName": "A. Penetra",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Defans",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 6.85
+      },
+      {
+        "playerId": "hl-10982447",
+        "playerName": "A. Kyziridis",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Orta Saha",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 6.85
+      },
+      {
+        "playerId": "hl-8047900",
+        "playerName": "A. Fredy",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Orta Saha",
+        "minutesPlayed": 45,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 6.85
+      },
+      {
+        "playerId": "hl-2523507",
+        "playerName": "Y. Ramadani",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Orta Saha",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 6.85
+      },
+      {
+        "playerId": "hl-32141872",
+        "playerName": "M. Diomande",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Orta Saha",
+        "minutesPlayed": 54,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 6.85
+      },
+      {
+        "playerId": "hl-26069113",
+        "playerName": "Y. Moukoko",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Forvet",
+        "minutesPlayed": 65,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 6.85
+      },
+      {
+        "playerId": "hl-16737392",
+        "playerName": "J. Ramírez",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Forvet",
+        "minutesPlayed": 45,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 6.85
+      },
+      {
+        "playerId": "hl-26098576",
+        "playerName": "G. Gürpüz",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Orta Saha",
+        "minutesPlayed": 45,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "xG": 0.0,
+        "xA": 0.0,
+        "keyPasses": 0,
+        "passAccuracy": 79.0,
+        "tacklesWon": 1,
+        "matchRating": 6.55
+      },
+      {
+        "playerId": "hl-8036147",
+        "playerName": "A. Ildız",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Orta Saha",
+        "minutesPlayed": 36,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "xG": 0.0,
+        "xA": 0.0,
+        "keyPasses": 0,
+        "passAccuracy": 79.0,
+        "tacklesWon": 1,
+        "matchRating": 6.55
+      },
+      {
+        "playerId": "hl-2298590",
+        "playerName": "H. Smolčić",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Defans",
+        "minutesPlayed": 36,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "xG": 0.0,
+        "xA": 0.0,
+        "keyPasses": 0,
+        "passAccuracy": 79.0,
+        "tacklesWon": 1,
+        "matchRating": 6.55
+      },
+      {
+        "playerId": "hl-9201626",
+        "playerName": "M. Karlsbakk",
+        "clubId": "corumspor",
+        "clubName": "Çorum FK",
+        "position": "Orta Saha",
+        "minutesPlayed": 25,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "xG": 0.0,
+        "xA": 0.0,
+        "keyPasses": 0,
+        "passAccuracy": 79.0,
+        "tacklesWon": 1,
+        "matchRating": 6.55
+      },
+      {
+        "playerId": "hl-4893427",
+        "playerName": "A. Lafont",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Kaleci",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "xG": 0.0,
+        "xA": 0.0,
+        "keyPasses": 0,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 7.15
+      },
+      {
+        "playerId": "hl-8086057",
+        "playerName": "C. Umut Meraş",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Defans",
+        "minutesPlayed": 84,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 7.15
+      },
+      {
+        "playerId": "hl-4003419",
+        "playerName": "D. Robert Bates",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Defans",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 7.15
+      },
+      {
+        "playerId": "hl-2349144",
+        "playerName": "L. Dellova",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Defans",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 7.15
+      },
+      {
+        "playerId": "hl-88744964",
+        "playerName": "A. Cissé",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Defans",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 7.15
+      },
+      {
+        "playerId": "hl-43705214",
+        "playerName": "C. Üstündag",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Orta Saha",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 7.15
+      },
+      {
+        "playerId": "hl-3314500",
+        "playerName": "R. Raveloson",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Orta Saha",
+        "minutesPlayed": 78,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 7.15
+      },
+      {
+        "playerId": "hl-32756892",
+        "playerName": "Y. Collins Sor",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Orta Saha",
+        "minutesPlayed": 66,
+        "goals": 0,
+        "assists": 2,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.78,
+        "keyPasses": 3,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 8.05
+      },
+      {
+        "playerId": "hl-57853089",
+        "playerName": "R. Lutin",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Orta Saha",
+        "minutesPlayed": 90,
+        "goals": 0,
+        "assists": 0,
+        "shots": 1,
+        "xG": 0.12,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 7.15
+      },
+      {
+        "playerId": "hl-24570203",
+        "playerName": "S. Ballet",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Orta Saha",
+        "minutesPlayed": 90,
+        "goals": 1,
+        "assists": 0,
+        "shots": 2,
+        "xG": 0.54,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 8.0
+      },
+      {
+        "playerId": "hl-59290014",
+        "playerName": "G. Orban",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Forvet",
+        "minutesPlayed": 84,
+        "goals": 2,
+        "assists": 0,
+        "shots": 3,
+        "xG": 0.96,
+        "xA": 0.08,
+        "keyPasses": 1,
+        "passAccuracy": 81.5,
+        "tacklesWon": 2,
+        "matchRating": 8.85
+      },
+      {
+        "playerId": "hl-27327489",
+        "playerName": "M. Khalil",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Orta Saha",
+        "minutesPlayed": 24,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "xG": 0.0,
+        "xA": 0.0,
+        "keyPasses": 0,
+        "passAccuracy": 79.0,
+        "tacklesWon": 1,
+        "matchRating": 6.55
+      },
+      {
+        "playerId": "hl-4109196",
+        "playerName": "G. Gül",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Orta Saha",
+        "minutesPlayed": 12,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "xG": 0.0,
+        "xA": 0.0,
+        "keyPasses": 0,
+        "passAccuracy": 79.0,
+        "tacklesWon": 1,
+        "matchRating": 6.55
+      },
+      {
+        "playerId": "hl-110429249",
+        "playerName": "İ. Duyu",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Forvet",
+        "minutesPlayed": 6,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "xG": 0.0,
+        "xA": 0.0,
+        "keyPasses": 0,
+        "passAccuracy": 79.0,
+        "tacklesWon": 1,
+        "matchRating": 6.55
+      },
+      {
+        "playerId": "hl-68750374",
+        "playerName": "D. Demir",
+        "clubId": "amed",
+        "clubName": "Amed SK",
+        "position": "Forvet",
+        "minutesPlayed": 6,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "xG": 0.0,
+        "xA": 0.0,
+        "keyPasses": 0,
+        "passAccuracy": 79.0,
+        "tacklesWon": 1,
+        "matchRating": 6.55
+      }
+    ],
+    "events": [
+      {
+        "id": "hl-corumspor-amed-r15-ev-0",
+        "minute": 18,
+        "type": "goal",
+        "clubId": "amed",
+        "playerId": "hl-3023090",
+        "playerName": "Ç. Söyüncü",
+        "detail": "Kendi Kalesine Gol"
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-2",
+        "minute": 32,
+        "type": "yellow_card",
+        "clubId": "corumspor",
+        "playerId": "hl-2523507",
+        "playerName": "Y. Ramadani",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-3",
+        "minute": 39,
+        "type": "goal",
+        "clubId": "amed",
+        "playerId": "hl-59290014",
+        "playerName": "G. Orban",
+        "assistPlayerId": "hl-32756892",
+        "assistPlayerName": "Y. Collins Sor",
+        "detail": "Akan Oyun Golü"
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-4",
+        "minute": 45,
+        "type": "substitution",
+        "clubId": "corumspor",
+        "playerId": "hl-8047900",
+        "playerName": "A. Fredy",
+        "assistPlayerId": "hl-26098576",
+        "assistPlayerName": "G. Gürpüz",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-5",
+        "minute": 45,
+        "addedTime": 3,
+        "type": "red_card",
+        "clubId": "corumspor",
+        "playerId": "hl-16737392",
+        "playerName": "J. Ramírez",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-6",
+        "minute": 49,
+        "type": "yellow_card",
+        "clubId": "amed",
+        "playerId": "hl-32756892",
+        "playerName": "Y. Collins Sor",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-7",
+        "minute": 51,
+        "type": "goal",
+        "clubId": "amed",
+        "playerId": "hl-59290014",
+        "playerName": "G. Orban",
+        "assistPlayerId": "hl-32756892",
+        "assistPlayerName": "Y. Collins Sor",
+        "detail": "Akan Oyun Golü"
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-8",
+        "minute": 54,
+        "type": "substitution",
+        "clubId": "corumspor",
+        "playerId": "hl-32141872",
+        "playerName": "M. Diomande",
+        "assistPlayerId": "hl-8036147",
+        "assistPlayerName": "A. Ildız",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-9",
+        "minute": 54,
+        "type": "substitution",
+        "clubId": "corumspor",
+        "playerId": "hl-46181233",
+        "playerName": "S. Saatçı",
+        "assistPlayerId": "hl-2298590",
+        "assistPlayerName": "H. Smolčić",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-10",
+        "minute": 55,
+        "type": "yellow_card",
+        "clubId": "corumspor",
+        "playerId": "hl-8036147",
+        "playerName": "A. Ildız",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-11",
+        "minute": 56,
+        "type": "yellow_card",
+        "clubId": "amed",
+        "playerId": "hl-24570203",
+        "playerName": "S. Ballet",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-12",
+        "minute": 63,
+        "type": "goal",
+        "clubId": "amed",
+        "playerId": "hl-24570203",
+        "playerName": "S. Ballet",
+        "detail": "Akan Oyun Golü"
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-13",
+        "minute": 65,
+        "type": "substitution",
+        "clubId": "corumspor",
+        "playerId": "hl-26069113",
+        "playerName": "Y. Moukoko",
+        "assistPlayerId": "hl-9201626",
+        "assistPlayerName": "M. Karlsbakk",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-14",
+        "minute": 66,
+        "type": "substitution",
+        "clubId": "amed",
+        "playerId": "hl-32756892",
+        "playerName": "Y. Collins Sor",
+        "assistPlayerId": "hl-27327489",
+        "assistPlayerName": "M. Khalil",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-15",
+        "minute": 78,
+        "type": "substitution",
+        "clubId": "amed",
+        "playerId": "hl-3314500",
+        "playerName": "R. Raveloson",
+        "assistPlayerId": "hl-4109196",
+        "assistPlayerName": "G. Gül",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-16",
+        "minute": 84,
+        "type": "substitution",
+        "clubId": "amed",
+        "playerId": "hl-59290014",
+        "playerName": "G. Orban",
+        "assistPlayerId": "hl-110429249",
+        "assistPlayerName": "İ. Duyu",
+        "detail": ""
+      },
+      {
+        "id": "hl-corumspor-amed-r15-ev-17",
+        "minute": 84,
+        "type": "substitution",
+        "clubId": "amed",
+        "playerId": "hl-8086057",
+        "playerName": "C. Umut Meraş",
+        "assistPlayerId": "hl-68750374",
+        "assistPlayerName": "D. Demir",
+        "detail": ""
+      }
+    ],
+    "shots": [],
+    "prematch": {
+      "poisson": {
+        "homeWinProb": 42,
+        "drawProb": 26,
+        "awayWinProb": 32,
+        "expectedHomeGoals": 0.35,
+        "expectedAwayGoals": 3.47,
+        "mostLikelyScore": "0-4",
+        "over25Prob": 88
+      },
+      "api": {
+        "homeWinProb": 42,
+        "drawProb": 26,
+        "awayWinProb": 32,
+        "provider": "Highlightly Prematch ML Modeli"
+      },
+      "actualOutcome": "2",
+      "poissonCorrect": false,
+      "apiCorrect": false,
+      "poissonBrierScore": 0.24,
+      "apiBrierScore": 0.24
+    },
+    "liveProbabilities": [
+      {
+        "minute": 0,
+        "homeWin": 42,
+        "draw": 26,
+        "awayWin": 32
+      },
+      {
+        "minute": 90,
+        "homeWin": 0,
+        "draw": 0,
+        "awayWin": 100
+      }
+    ],
+    "highlightEmbedUrl": "",
+    "highlightImgUrl": "",
+    "highlightClips": []
+  },
+  {
     "id": "hl-kasimpasa-goztepe-r14",
     "round": 14,
     "season": "2026/27",
@@ -11609,7 +13005,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -11893,7 +13289,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -26144,7 +27540,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -26561,7 +27957,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -46261,7 +47657,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -46550,7 +47946,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -47232,7 +48628,7 @@
         "type": "yellow_card",
         "clubId": "amed",
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "detail": ""
       },
       {
@@ -47252,7 +48648,7 @@
         "minute": 16,
         "clubId": "amed",
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "xG": 0.11,
         "psxG": 0,
         "goalTarget": "Close High",
@@ -47408,7 +48804,7 @@
         "minute": 78,
         "clubId": "amed",
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "xG": 0.11,
         "psxG": 0.24,
         "goalTarget": "High Left",
@@ -59245,7 +60641,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -59665,7 +61061,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -73527,7 +74923,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -73817,7 +75213,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -74511,7 +75907,7 @@
         "type": "substitution",
         "clubId": "amed",
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "assistPlayerId": "hl-10179379",
         "assistPlayerName": "K. Demirtaş",
         "detail": ""
@@ -91831,7 +93227,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -92251,7 +93647,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -110118,7 +111514,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -110409,7 +111805,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -127595,7 +128991,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -128015,7 +129411,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -128314,7 +129710,7 @@
         "type": "yellow_card",
         "clubId": "amed",
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "detail": ""
       },
       {
@@ -133293,7 +134689,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -133589,7 +134985,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -134293,7 +135689,7 @@
         "type": "substitution",
         "clubId": "amed",
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "assistPlayerId": "hl-54732265",
         "assistPlayerName": "A. Turap Bülbül",
         "detail": ""
@@ -151109,7 +152505,7 @@
           },
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -151413,7 +152809,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -152361,7 +153757,7 @@
         "minute": 90,
         "clubId": "amed",
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "xG": 0.11,
         "psxG": 0,
         "goalTarget": "Close High",
@@ -170920,7 +172316,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -171334,7 +172730,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -171988,7 +173384,7 @@
         "minute": 37,
         "clubId": "amed",
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "xG": 0.11,
         "psxG": 0,
         "goalTarget": "Close High",
@@ -181721,7 +183117,7 @@
         [
           {
             "playerId": "hl-8086057",
-            "name": "U. Meraş",
+            "name": "C. Umut Meraş",
             "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Umut_Mera%C5%9F_%28cropped%29.jpg/330px-Umut_Mera%C5%9F_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "shirtNumber": 17,
             "position": "Defans",
@@ -182011,7 +183407,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -182645,7 +184041,7 @@
         "type": "yellow_card",
         "clubId": "amed",
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "detail": ""
       },
       {
@@ -196077,7 +197473,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -196181,7 +197577,7 @@
         "playerId": "hl-16311386",
         "playerName": "M. Yeşil",
         "assistPlayerId": "hl-8086057",
-        "assistPlayerName": "U. Meraş",
+        "assistPlayerName": "C. Umut Meraş",
         "detail": ""
       },
       {
@@ -215691,7 +217087,7 @@
       },
       {
         "playerId": "hl-8086057",
-        "playerName": "U. Meraş",
+        "playerName": "C. Umut Meraş",
         "clubId": "amed",
         "clubName": "Amed SK",
         "position": "Defans",
@@ -216121,7 +217517,7 @@
         "playerId": "hl-32756892",
         "playerName": "Y. Collins Sor",
         "assistPlayerId": "hl-8086057",
-        "assistPlayerName": "U. Meraş",
+        "assistPlayerName": "C. Umut Meraş",
         "detail": ""
       },
       {

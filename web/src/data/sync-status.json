@@ -1,24 +1,17 @@
 {
-  "lastSyncedAt": "10.12.2026 22:10 TSİ",
-  "lastSyncedIso": "2026-12-10T22:10:04.786713+03:00",
+  "lastSyncedAt": "11.12.2026 23:24 TSİ",
+  "lastSyncedIso": "2026-12-11T23:24:49.000601+03:00",
   "season": "2026/27",
-  "currentRound": 14,
-  "totalFinishedMatches": 126,
-  "detailedMatchesCount": 123,
+  "currentRound": 15,
+  "totalFinishedMatches": 127,
+  "detailedMatchesCount": 124,
   "pendingMatchesCount": 3,
   "completionPercent": 97.6,
   "highlightsCount": 105,
   "clubsWithRealSquads": 18,
-  "totalPlayersCount": 516,
-  "bronzeFilesCount": 1270,
+  "totalPlayersCount": 517,
+  "bronzeFilesCount": 1272,
   "upcomingKickoffs": [
-    {
-      "id": 1348405178,
-      "dateUtc": "2026-12-11T17:00:00.000Z",
-      "home": "Yeni Çorumspor",
-      "away": "Amed",
-      "state": "Not started"
-    },
     {
       "id": 1348406029,
       "dateUtc": "2026-12-12T10:30:00.000Z",
@@ -186,9 +179,39 @@
       "home": "Erzurum BB",
       "away": "Trabzonspor",
       "state": "Not started"
+    },
+    {
+      "id": 1348420496,
+      "dateUtc": "2027-01-17T12:00:00.000Z",
+      "home": "Yeni Çorumspor",
+      "away": "Konyaspor",
+      "state": "Not started"
     }
   ],
   "rounds": [
+    {
+      "round": 15,
+      "totalMatches": 1,
+      "detailedMatches": 1,
+      "matches": [
+        {
+          "id": "hl-corumspor-amed-r15",
+          "date": "2026-12-11",
+          "homeClubId": "corumspor",
+          "homeClubName": "Çorum FK",
+          "awayClubId": "amed",
+          "awayClubName": "Amed SK",
+          "homeScore": 0,
+          "awayScore": 4,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "hasHighlight": false,
+          "statsCount": 40,
+          "shotsCount": 0,
+          "eventsCount": 17
+        }
+      ]
+    },
     {
       "round": 14,
       "totalMatches": 9,
@@ -2322,20 +2345,20 @@
       "detailedMatches": 14
     },
     {
+      "clubId": "amed",
+      "clubName": "Amed SK",
+      "squadCount": 27,
+      "hasRealSquad": true,
+      "playedMatches": 15,
+      "detailedMatches": 15
+    },
+    {
       "clubId": "besiktas",
       "clubName": "Beşiktaş",
       "squadCount": 25,
       "hasRealSquad": true,
       "playedMatches": 14,
       "detailedMatches": 13
-    },
-    {
-      "clubId": "amed",
-      "clubName": "Amed SK",
-      "squadCount": 26,
-      "hasRealSquad": true,
-      "playedMatches": 14,
-      "detailedMatches": 14
     },
     {
       "clubId": "fenerbahce",
@@ -2390,8 +2413,8 @@
       "clubName": "Çorum FK",
       "squadCount": 30,
       "hasRealSquad": true,
-      "playedMatches": 14,
-      "detailedMatches": 14
+      "playedMatches": 15,
+      "detailedMatches": 15
     },
     {
       "clubId": "genclerbirligi",
