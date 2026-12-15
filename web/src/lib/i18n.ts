@@ -650,6 +650,15 @@ const EXACT_TRANSLATIONS: Record<string, { en: string; de: string }> = {
   'Filtrelenen Toplam': { en: 'Filtered Total', de: 'Gefilterte Summe' },
   'Lig': { en: 'League', de: 'Liga' },
   'Kupa': { en: 'Cup', de: 'Pokal' },
+  'Ligler': { en: 'Leagues', de: 'Ligen' },
+  'Avrupa': { en: 'Europe', de: 'Europa' },
+  'Futbol İstatistik & Analiz': { en: 'Football Stats & Analytics', de: 'Fußballstatistik & Analyse' },
+  'Detaylı Analiz': { en: 'Detailed Stats', de: 'Detailanalyse' },
+  'Sıradaki Maçlar': { en: 'Upcoming Fixtures', de: 'Kommende Spiele' },
+  'Yaklaşan Maçlar': { en: 'Upcoming Matches', de: 'Nächste Spiele' },
+  'Son Maç Sonuçları & Özetler': { en: 'Recent Results & Highlights', de: 'Letzte Ergebnisse & Highlights' },
+  'Süper Lig Ana Sayfasına Dön →': { en: 'Back to Süper Lig Home →', de: 'Zurück zur Süper Lig Startseite →' },
+  'Özet': { en: 'Highlights', de: 'Highlights' },
 
   // Nationalities (TR -> EN / DE)
   'ABD': { en: 'United States', de: 'USA' },

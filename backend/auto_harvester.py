@@ -285,8 +285,15 @@ def run_batch(
                 force_refresh=retry_empty_lineup,
             )
 
-        if harvest_profiles and not pending and not client.budget_stopped and client.total_remaining_safe_quota() > 60:
-            pf_count = harvest_player_profiles_if_spare_quota(client)
+        if harvest_profiles and not pending and not client.budget_stopped and client.total_remaining_safe_quota() > 35:
+            from multi_league_harvester import harvest_enabled_secondary_leagues
+
+            sec_res = harvest_enabled_secondary_leagues(client, reserve_quota=35)
+            if sec_res:
+                print(f"[AutoHarvester] Artan kota ile ikincil ligler güncellendi: {sec_res}")
+
+        if harvest_profiles and not pending and not client.budget_stopped and client.total_remaining_safe_quota() > 25:
+            pf_count = harvest_player_profiles_if_spare_quota(client, reserve_quota=25)
             if pf_count > 0:
                 print(f"[AutoHarvester] Artan kota ile {pf_count} oyuncu profili (/players) çekildi/yenilendi.")
     except RuntimeError as err:

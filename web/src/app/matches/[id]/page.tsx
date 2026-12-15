@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   XCircle,
 } from 'lucide-react';
-import { allMatches, getMatchById } from '@/lib/data';
+import { getMatchById } from '@/lib/data';
 import { formatDateTr } from '@/lib/format';
 import { ClubBadge } from '@/components/common/ClubBadge';
 import { TacticalLineupPitch } from '@/components/match/TacticalLineupPitch';
@@ -23,11 +23,7 @@ import {
   MatchStatsBoard,
 } from '@/components/match/MatchAnalyticsWidgets';
 
-export function generateStaticParams() {
-  return allMatches.map((match) => ({
-    id: match.id,
-  }));
-}
+export const revalidate = 300;
 
 export default function MatchDetailPage({ params }: { params: { id: string } }) {
   const match = getMatchById(params.id);

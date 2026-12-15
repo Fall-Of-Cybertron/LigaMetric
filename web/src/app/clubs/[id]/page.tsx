@@ -2,16 +2,12 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MapPin, Users, Calendar, Activity, Flame, ArrowRight } from 'lucide-react';
-import { allClubs, getClubById, getMatchesByClubId, getStandingByClubId } from '@/lib/data';
+import { getClubById, getMatchesByClubId, getStandingByClubId } from '@/lib/data';
 import { formatDateTr, formatMarketValue, getPlayStyleBadgeClass } from '@/lib/format';
 import { ClubBadge } from '@/components/common/ClubBadge';
 import { ClubSquadTable } from '@/components/club/ClubSquadTable';
 
-export function generateStaticParams() {
-  return allClubs.map((club) => ({
-    id: club.id,
-  }));
-}
+export const revalidate = 300;
 
 export default function ClubDetailPage({ params }: { params: { id: string } }) {
   const club = getClubById(params.id);

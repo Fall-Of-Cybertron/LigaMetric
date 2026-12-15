@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Search, Activity, Trophy, Swords, TrendingUp, Globe } from 'lucide-react';
 import { superLigClubs } from '@/lib/data';
+import { ENABLED_LEAGUES } from '@/lib/leagues';
 import { ClubBadge } from '@/components/common/ClubBadge';
 import { LOCALES } from '@/lib/i18n';
 import { useLanguage } from '@/components/layout/LanguageProvider';
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
 export function Navbar({ onOpenSearch }: NavbarProps) {
   const pathname = usePathname();
   const { lang, setLang } = useLanguage();
+  const isLeagueSubPage = Boolean(pathname?.startsWith('/leagues/'));
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#1F2937] bg-[#090D16]/90 backdrop-blur-md">
@@ -31,14 +33,14 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           <div className="flex items-center gap-6">
             <Link href="/" className="flex items-center gap-2.5 group shrink-0">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 text-[#090D16] font-black text-sm shadow-[0_0_16px_rgba(6,182,212,0.35)]">
-                SL
+                LM
               </div>
               <div className="leading-none">
                 <div className="text-sm font-bold tracking-wide text-slate-100 group-hover:text-cyan-300 transition-colors">
-                  SÜPER LİG
+                  LIGAMETRIC
                 </div>
                 <div className="text-[10px] font-medium tracking-widest text-cyan-400 uppercase">
-                  İstatistik &amp; Analiz
+                  Futbol İstatistik &amp; Analiz
                 </div>
               </div>
             </Link>
@@ -112,30 +114,57 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
           </div>
         </div>
 
-        {/* 18-Club Quick Crest Ribbon */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2 border-t border-[#1F2937]/70">
+        {/* League Switcher Ribbon */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1.5 border-t border-[#1F2937]/70">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 shrink-0 pr-1">
-            Kulüpler:
+            Ligler:
           </span>
-          {superLigClubs.map((club) => {
-            const active = pathname === `/clubs/${club.id}`;
+          {ENABLED_LEAGUES.map((lg) => {
+            const href = lg.primary ? '/' : `/leagues/${lg.slug}`;
+            const active = lg.primary ? !isLeagueSubPage : pathname === `/leagues/${lg.slug}`;
             return (
               <Link
-                key={club.id}
-                href={`/clubs/${club.id}`}
-                title={`${club.name} Kadrosu & Taktik DNA`}
-                className={`flex items-center gap-1.5 rounded-lg px-1.5 py-1 transition-all shrink-0 border ${
+                key={lg.slug}
+                href={href}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all shrink-0 ${
                   active
-                    ? 'bg-[#1E293B] border-cyan-500/50 text-cyan-300'
-                    : 'border-transparent hover:bg-[#111827] hover:border-[#1F2937] text-slate-300'
+                    ? 'bg-cyan-500/15 border-cyan-500/45 text-cyan-200'
+                    : 'bg-[#111827]/70 border-[#1F2937] text-slate-300 hover:text-white hover:border-slate-600'
                 }`}
               >
-                <ClubBadge clubId={club.id} size="xs" />
-                <span className="text-[11px] font-medium hidden lg:inline">{club.shortName}</span>
+                <img src={lg.logo} alt={lg.name} className="w-3.5 h-3.5 object-contain shrink-0" />
+                <span>{lg.name}</span>
               </Link>
             );
           })}
         </div>
+
+        {/* 18-Club Quick Crest Ribbon (Süper Lig active views) */}
+        {!isLeagueSubPage && (
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2 border-t border-[#1F2937]/50">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 shrink-0 pr-1">
+              Kulüpler:
+            </span>
+            {superLigClubs.map((club) => {
+              const active = pathname === `/clubs/${club.id}`;
+              return (
+                <Link
+                  key={club.id}
+                  href={`/clubs/${club.id}`}
+                  title={`${club.name} Kadrosu & Taktik DNA`}
+                  className={`flex items-center gap-1.5 rounded-lg px-1.5 py-1 transition-all shrink-0 border ${
+                    active
+                      ? 'bg-[#1E293B] border-cyan-500/50 text-cyan-300'
+                      : 'border-transparent hover:bg-[#111827] hover:border-[#1F2937] text-slate-300'
+                  }`}
+                >
+                  <ClubBadge clubId={club.id} size="xs" />
+                  <span className="text-[11px] font-medium hidden lg:inline">{club.shortName}</span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </div>
     </header>
   );

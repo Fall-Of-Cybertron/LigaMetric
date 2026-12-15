@@ -11,7 +11,7 @@ on:
       batch_budget:
         description: 'Bu çalışmada atılacak maksimum API isteği'
         required: false
-        default: '240'
+        default: '275'
 
 permissions:
   contents: write
@@ -58,7 +58,7 @@ jobs:
           TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
         run: |
           python backend/turso_client.py pull-bronze
-          BUDGET="${{ github.event.inputs.batch_budget || '240' }}"
+          BUDGET="${{ github.event.inputs.batch_budget || '275' }}"
           PROFILE_FLAG=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.schedule }}" = "0 4 * * *" ]; then
             PROFILE_FLAG="--harvest-profiles"

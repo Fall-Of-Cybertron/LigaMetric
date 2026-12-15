@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { User, CalendarClock, ShieldAlert } from 'lucide-react';
-import { allPlayers, getClubById, getPlayerById } from '@/lib/data';
+import { getClubById, getPlayerById } from '@/lib/data';
 import {
   formatDateTr,
   formatMarketValue,
@@ -16,11 +16,7 @@ import { ClubBadge } from '@/components/common/ClubBadge';
 import { PlayerAvatar } from '@/components/common/PlayerAvatar';
 import { PlayerProfileTabs } from '@/components/player/PlayerProfileTabs';
 
-export function generateStaticParams() {
-  return allPlayers.map((player) => ({
-    id: player.id,
-  }));
-}
+export const revalidate = 300;
 
 export default function PlayerDetailPage({ params }: { params: { id: string } }) {
   const player = getPlayerById(params.id);
