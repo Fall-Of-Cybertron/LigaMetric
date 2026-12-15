@@ -98,6 +98,10 @@ def harvest_single_league(
     league: dict[str, Any],
     client: HighlightlyClient,
     reserve_quota: int = 20,
+    *,
+    refresh_feeds: bool = True,
+    harvest_details: bool = True,
+    upsert_only_if_updated: bool = False,
 ) -> dict[str, Any]:
     """Belirtilen ligin puan durumu, fikstür, özetler ve kalan maç detaylarını çekip Turso Gold üretir."""
     lid = str(league["id"])
@@ -120,32 +124,45 @@ def harvest_single_league(
             if cty.get("logo"):
                 league = {**league, "flag": cty["logo"]}
 
-    # 2) Standings + Matches (paginated) + Highlights
+    # 2) Standings + Matches (paginated) + Highlights (refresh_feeds=False reads Bronze with 0 API calls)
     standings_raw: Any = None
-    if not client.budget_stopped and client.total_remaining_safe_quota() > reserve_quota:
+    if refresh_feeds:
+        if not client.budget_stopped and client.total_remaining_safe_quota() > reserve_quota:
+            standings_raw = client.get(
+                "/standings",
+                params={"leagueId": lid, "season": season},
+                cache_group="standings",
+                cache_name=f"standings_{lid}_{season}",
+                force_refresh=True,
+            )
+    else:
         standings_raw = client.get(
             "/standings",
             params={"leagueId": lid, "season": season},
             cache_group="standings",
             cache_name=f"standings_{lid}_{season}",
-            force_refresh=True,
+            force_refresh=False,
         )
 
     matches_list: list[dict[str, Any]] = []
-    if not client.budget_stopped and client.total_remaining_safe_quota() > reserve_quota:
+    can_read_matches = (
+        not refresh_feeds
+        or (not client.budget_stopped and client.total_remaining_safe_quota() > reserve_quota)
+    )
+    if can_read_matches:
         p0 = client.get(
             "/matches",
             params={"leagueId": lid, "season": season},
             cache_group="matches",
             cache_name=f"matches_{lid}_{season}",
-            force_refresh=True,
+            force_refresh=refresh_feeds,
         )
         matches_list.extend(m for m in unwrap_data(p0) if isinstance(m, dict))
         total_count = 0
         if isinstance(p0, dict) and isinstance(p0.get("pagination"), dict):
             total_count = int(p0["pagination"].get("totalCount") or 0)
         for offset in (100, 200, 300, 400):
-            if client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota:
+            if refresh_feeds and (client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota):
                 break
             if total_count > 0 and offset >= total_count:
                 break
@@ -156,7 +173,7 @@ def harvest_single_league(
                 params={"leagueId": lid, "season": season, "offset": offset},
                 cache_group="matches",
                 cache_name=f"matches_{lid}_{season}_offset{offset}",
-                force_refresh=True,
+                force_refresh=refresh_feeds,
             )
             chunk = [m for m in unwrap_data(p_off) if isinstance(m, dict)]
             if not chunk:
@@ -164,13 +181,22 @@ def harvest_single_league(
             matches_list.extend(chunk)
 
     highlights_raw: Any = None
-    if not client.budget_stopped and client.total_remaining_safe_quota() > reserve_quota:
+    if refresh_feeds:
+        if not client.budget_stopped and client.total_remaining_safe_quota() > reserve_quota:
+            highlights_raw = client.get(
+                "/highlights",
+                params={"leagueId": lid, "season": season},
+                cache_group="highlights",
+                cache_name=f"highlights_{lid}_{season}",
+                force_refresh=True,
+            )
+    else:
         highlights_raw = client.get(
             "/highlights",
             params={"leagueId": lid, "season": season},
             cache_group="highlights",
             cache_name=f"highlights_{lid}_{season}",
-            force_refresh=True,
+            force_refresh=False,
         )
 
     # Deduplicate matches by ID
@@ -189,19 +215,22 @@ def harvest_single_league(
     lineups_dir = BRONZE_DIR / "lineups"
 
     harvested_details = 0
-    for m in finished_matches:
-        if client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota:
-            break
-        mid = int(m["id"])
-        has_d = (details_dir / f"match_{mid}.json").exists()
-        has_l = (lineups_dir / f"lineup_{mid}.json").exists()
-        if not has_d:
-            client.get(f"/matches/{mid}", cache_group="match_details", cache_name=f"match_{mid}")
-            harvested_details += 1
-        if client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota:
-            break
-        if not has_l:
-            client.get(f"/lineups/{mid}", cache_group="lineups", cache_name=f"lineup_{mid}")
+    if harvest_details:
+        for m in finished_matches:
+            if client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota:
+                break
+            mid = int(m["id"])
+            has_d = (details_dir / f"match_{mid}.json").exists()
+            has_l = (lineups_dir / f"lineup_{mid}.json").exists()
+            if not has_d:
+                client.get(f"/matches/{mid}", cache_group="match_details", cache_name=f"match_{mid}")
+                harvested_details += 1
+            if client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota:
+                break
+            if not has_l:
+                client.get(f"/lineups/{mid}", cache_group="lineups", cache_name=f"lineup_{mid}")
+                if has_d:
+                    harvested_details += 1
 
     # Build highlights index
     hl_by_match_id: dict[int, dict[str, str]] = {}
@@ -397,10 +426,11 @@ def harvest_single_league(
         "highlights": featured_highlights,
     }
 
-    turso = TursoClient()
-    if turso.enabled:
-        turso.init_schema()
-        turso.upsert_gold(f"league:{slug}:summary", json.dumps(summary_payload, ensure_ascii=False))
+    if not upsert_only_if_updated or harvested_details > 0:
+        turso = TursoClient()
+        if turso.enabled:
+            turso.init_schema()
+            turso.upsert_gold(f"league:{slug}:summary", json.dumps(summary_payload, ensure_ascii=False))
 
     return {
         "slug": slug,
@@ -418,12 +448,38 @@ def harvest_enabled_secondary_leagues(
     client: HighlightlyClient,
     reserve_quota: int = 35,
 ) -> list[dict[str, Any]]:
-    results: list[dict[str, Any]] = []
-    for lg in get_enabled_leagues(include_primary=False):
+    """2 aşamalı kuyruk: Önce tüm aktif liglerin puan/fikstür/özetlerini yeniler, sonra artan kotayla maç detaylarını doldurur."""
+    leagues = get_enabled_leagues(include_primary=False)
+    by_slug: dict[str, dict[str, Any]] = {}
+
+    # Pass 1: Puan durumu, fikstür ve video özetleri (tüm ligler anında güncel kalsın)
+    for lg in leagues:
         if client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota:
             break
-        results.append(harvest_single_league(lg, client, reserve_quota=reserve_quota))
-    return results
+        res1 = harvest_single_league(
+            lg,
+            client,
+            reserve_quota=reserve_quota,
+            refresh_feeds=True,
+            harvest_details=False,
+        )
+        by_slug[lg["slug"]] = res1
+
+    # Pass 2: Öncelik sırasına göre eksik maç detaylarını (/matches/{id} + /lineups/{id}) doldur
+    for lg in leagues:
+        if client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota:
+            break
+        res2 = harvest_single_league(
+            lg,
+            client,
+            reserve_quota=reserve_quota,
+            refresh_feeds=False,
+            harvest_details=True,
+            upsert_only_if_updated=True,
+        )
+        by_slug[lg["slug"]] = res2
+
+    return [by_slug[lg["slug"]] for lg in leagues if lg["slug"] in by_slug]
 
 
 def main() -> None:

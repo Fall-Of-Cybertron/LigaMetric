@@ -133,7 +133,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                 }`}
               >
                 <img src={lg.logo} alt={lg.name} className="w-3.5 h-3.5 object-contain shrink-0" />
-                <span>{lg.name}</span>
+                <span>{lg.shortName}</span>
               </Link>
             );
           })}
