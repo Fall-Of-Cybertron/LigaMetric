@@ -16,7 +16,7 @@ interface TacticalLineupPitchProps {
   awayClubName: string;
 }
 
-function GoalBallIcon() {
+export function GoalBallIcon() {
   return (
     <svg viewBox="0 0 16 16" className="w-2.5 h-2.5 shrink-0" fill="none" aria-hidden="true">
       <circle cx="8" cy="8" r="6.2" stroke="currentColor" strokeWidth="1.5" />
@@ -31,7 +31,7 @@ function GoalBallIcon() {
   );
 }
 
-function AssistBootIcon() {
+export function AssistBootIcon() {
   return (
     <svg viewBox="0 0 16 16" className="w-3 h-3 shrink-0" fill="currentColor" aria-hidden="true">
       <path d="M2.2 10.6V6.2c0-.4.3-.7.7-.7h1.4c.3 0 .6.2.7.5.5 1.3 1.7 2.1 3.3 2.4l3.5.7c1 .2 1.7 1 1.7 2v.4c0 .4-.3.6-.7.6H2.8c-.3 0-.6-.2-.6-.5v-1zm1.3 2.1h1.3v1.1H3.5v-1.1zm3.7 0h1.3v1.1H7.2v-1.1zm3.8 0h1.3v1.1H11v-1.1z" />

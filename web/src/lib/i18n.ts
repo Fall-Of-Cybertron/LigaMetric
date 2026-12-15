@@ -916,10 +916,15 @@ function translateSegment(seg: string, lang: Exclude<Locale, 'tr'>): string {
   if ((m = seg.match(/^(\d+)\.\s*Hafta Özeti$/))) {
     return lang === 'en' ? `Round ${m[1]} Highlights` : `Highlights ${m[1]}. Spieltag`;
   }
-  if ((m = seg.match(/^(\d+)\.\s*Haftanın Altın 11'i \(4-3-3\)$/))) {
+  if ((m = seg.match(/^(\d+)\.\s*Haftanın Altın 11'i \(([\d-]+)\)$/))) {
     return lang === 'en'
-      ? `Round ${m[1]} Team of the Week (4-3-3)`
-      : `Elf des ${m[1]}. Spieltags (4-3-3)`;
+      ? `Round ${m[1]} Team of the Week (${m[2]})`
+      : `Elf des ${m[1]}. Spieltags (${m[2]})`;
+  }
+  if ((m = seg.match(/^Sezonun Altın 11'i \(([\d-]+)\)$/))) {
+    return lang === 'en'
+      ? `Team of the Season (${m[1]})`
+      : `Elf der Saison (${m[1]})`;
   }
   if ((m = seg.match(/^Gelecek Program\s*·\s*(\d+)\.\s*Hafta$/))) {
     return lang === 'en'
