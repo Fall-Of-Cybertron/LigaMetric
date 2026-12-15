@@ -2,8 +2,8 @@ name: LigaMetric Otomatik Veri Guncelleme
 
 on:
   schedule:
-    # Maç saatlerinde (15:00-01:30 TSİ) her 30 dakikada bir sıfır-kotalı maç bitiş kontrolü yapar
-    - cron: '*/30 12-22 * * *'
+    # Maç saatlerinde (13:00-01:45 TSİ) her 15 dakikada bir sıfır-kotalı maç bitiş kontrolü yapar
+    - cron: '*/15 10-22 * * *'
     # Günlük sabah kontrolü (07:00 TSİ): fikstür değişiklikleri, gecikmeli özetler ve oyuncu portreleri
     - cron: '0 4 * * *'
   workflow_dispatch:

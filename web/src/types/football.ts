@@ -426,10 +426,51 @@ export interface SyncMatchStatus {
   awayScore: number;
   hasFullDetails: boolean;
   hasLineup: boolean;
+  apiLineupMissing?: boolean;
   hasHighlight: boolean;
   statsCount: number;
   shotsCount: number;
   eventsCount: number;
+}
+
+export interface SyncUpcomingKickoff {
+  id: number;
+  round: number;
+  dateUtc: string;
+  date: string;
+  kickoffTime: string;
+  homeClubId: string;
+  homeClubName: string;
+  home?: string;
+  awayClubId: string;
+  awayClubName: string;
+  away?: string;
+  homeScore: number;
+  awayScore: number;
+  state: string;
+  clock?: number | string | null;
+}
+
+export interface LiveSnapshot {
+  updatedAtTsi: string;
+  updatedAtIso: string;
+  lastTickEpoch: number;
+  currentRound: number;
+  standings: StandingRow[];
+  liveAndUpcoming: SyncUpcomingKickoff[];
+  recentFinished?: Array<{
+    id: string;
+    round: number;
+    date: string;
+    kickoffTime: string;
+    homeClubId: string;
+    homeClubName: string;
+    awayClubId: string;
+    awayClubName: string;
+    homeScore: number;
+    awayScore: number;
+    state: string;
+  }>;
 }
 
 export interface SyncRoundSummary {
@@ -461,6 +502,7 @@ export interface SyncStatusData {
   clubsWithRealSquads: number;
   totalPlayersCount: number;
   bronzeFilesCount: number;
+  upcomingKickoffs?: SyncUpcomingKickoff[];
   rounds: SyncRoundSummary[];
   clubCoverage: SyncClubCoverage[];
 }

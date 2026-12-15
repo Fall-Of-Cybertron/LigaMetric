@@ -8,8 +8,10 @@ const outDir = path.resolve(__dirname, '../out');
 const repoRoot = path.resolve(__dirname, '../..');
 
 if (!fs.existsSync(outDir)) {
-  console.error(`Hata: ${outDir} bulunamadı. Önce next build çalıştırın.`);
-  process.exit(1);
+  console.log(
+    'Next.js sunucu/hibrit (.next) derlemesi tamamlandı; statik out/ kopyalaması atlandı.'
+  );
+  process.exit(0);
 }
 
 let copiedCount = 0;

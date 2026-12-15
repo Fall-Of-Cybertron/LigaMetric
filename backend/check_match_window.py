@@ -70,7 +70,7 @@ def main() -> None:
     parser.add_argument(
         "--min-after-kickoff-min",
         type=int,
-        default=125,
+        default=105,
         help="Maç başlangıcından itibaren en erken tetikleme süresi (dakika).",
     )
     parser.add_argument(

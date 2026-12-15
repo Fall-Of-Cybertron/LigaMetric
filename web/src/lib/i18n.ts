@@ -622,6 +622,28 @@ const EXACT_TRANSLATIONS: Record<string, { en: string; de: string }> = {
   'Zirve': { en: 'Peak', de: 'Höchstwert' },
   'Kariyer Değer Gelişimi': { en: 'Career Market Value Progression', de: 'Marktwertentwicklung' },
   'Maç ·': { en: 'Matches ·', de: 'Spiele ·' },
+  'Hibrit Next.js + Turso Canlı Katman': {
+    en: 'Hybrid Next.js + Turso Live Layer',
+    de: 'Hybrides Next.js + Turso Live-Layer',
+  },
+  'Tam Detay (API 2D Kadro Yok)': {
+    en: 'Full Stats (No API 2D Lineup)',
+    de: 'Vollständig (Ohne API-Aufstellung)',
+  },
+  'Canlı & Sıradaki Maçlar (15 Dk Otomatik Takip)': {
+    en: 'Live & Upcoming Matches (15m Auto Sync)',
+    de: 'Live & Kommende Spiele (15 Min. Sync)',
+  },
+  'Canlı & Yaklaşan Fikstür (15 Dk Otomatik Skor Takibi)': {
+    en: 'Live & Upcoming Fixtures (15m Auto Score Sync)',
+    de: 'Live- & Kommender Spielplan (15 Min. Auto-Sync)',
+  },
+  'Programda': { en: 'Scheduled', de: 'Angesetzt' },
+  'MS · Yeni Bitti': { en: 'FT · Just Finished', de: 'Ende · Gerade beendet' },
+  "Sezonun Altın 11'i (4-3-3)": {
+    en: 'Team of the Season (4-3-3)',
+    de: 'Elf der Saison (4-3-3)',
+  },
 
   // Nationalities (TR -> EN / DE)
   'ABD': { en: 'United States', de: 'USA' },
@@ -893,6 +915,33 @@ function translateSegment(seg: string, lang: Exclude<Locale, 'tr'>): string {
   }
   if ((m = seg.match(/^(\d+)\.\s*Hafta Özeti$/))) {
     return lang === 'en' ? `Round ${m[1]} Highlights` : `Highlights ${m[1]}. Spieltag`;
+  }
+  if ((m = seg.match(/^(\d+)\.\s*Haftanın Altın 11'i \(4-3-3\)$/))) {
+    return lang === 'en'
+      ? `Round ${m[1]} Team of the Week (4-3-3)`
+      : `Elf des ${m[1]}. Spieltags (4-3-3)`;
+  }
+  if ((m = seg.match(/^Gelecek Program\s*·\s*(\d+)\.\s*Hafta$/))) {
+    return lang === 'en'
+      ? `Upcoming Schedule · Round ${m[1]}`
+      : `Kommender Spielplan · ${m[1]}. Spieltag`;
+  }
+  if ((m = seg.match(/^Son Senkronizasyon:\s*(.+)$/))) {
+    return lang === 'en' ? `Last Sync: ${m[1]}` : `Letzter Sync: ${m[1]}`;
+  }
+  if ((m = seg.match(/^CANLI\s*·\s*(.+)$/))) {
+    const rest = m[1].trim();
+    const mapped =
+      rest === '1. Yarı'
+        ? lang === 'en' ? '1st Half' : '1. HZ'
+        : rest === '2. Yarı'
+          ? lang === 'en' ? '2nd Half' : '2. HZ'
+          : rest === 'Devre Arası'
+            ? lang === 'en' ? 'HT' : 'HZ'
+            : rest === 'Canlı'
+              ? 'LIVE'
+              : rest;
+    return lang === 'en' ? `LIVE · ${mapped}` : `LIVE · ${mapped}`;
   }
   if ((m = seg.match(/^([0-9]{4}\/[0-9]{2}) Sezonu$/))) {
     return lang === 'en' ? `${m[1]} Season` : `Saison ${m[1]}`;

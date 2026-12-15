@@ -207,7 +207,11 @@ export default function DataFreshnessPage() {
                               <Video className="w-3 h-3" />
                             </span>
                           )}
-                          {m.hasFullDetails ? (
+                          {m.apiLineupMissing ? (
+                            <span className="inline-flex items-center gap-1 rounded bg-cyan-500/15 border border-cyan-500/35 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-300">
+                              <CheckCircle2 className="w-3 h-3" /> Tam Detay (API 2D Kadro Yok)
+                            </span>
+                          ) : m.hasFullDetails ? (
                             <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 border border-emerald-500/35 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
                               <CheckCircle2 className="w-3 h-3" /> Tam Detay
                             </span>

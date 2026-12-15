@@ -6,6 +6,7 @@ import { Trophy, TrendingUp, BarChart3, Shield } from 'lucide-react';
 import type { Club, StandingRow } from '@/types/football';
 import { formatMarketValue, getPlayStyleBadgeClass } from '@/lib/format';
 import { ClubBadge } from '@/components/common/ClubBadge';
+import { useLiveData } from '@/components/live/LiveDataProvider';
 
 interface StandingsInteractiveProps {
   standings: StandingRow[];
@@ -22,6 +23,11 @@ export function StandingsInteractive({
   season,
   currentRound,
 }: StandingsInteractiveProps) {
+  const { liveData } = useLiveData();
+  const activeStandings =
+    liveData.standings && liveData.standings.length >= 18 ? liveData.standings : standings;
+  const activeRound = liveData.currentRound || currentRound;
+
   const [tab, setTab] = useState<TableTab>('overall');
   const [selectedClubIds, setSelectedClubIds] = useState<string[]>([
     'galatasaray',
@@ -33,7 +39,7 @@ export function StandingsInteractive({
   const clubMap = useMemo(() => new Map(clubs.map((c) => [c.id, c])), [clubs]);
 
   const sortedRows = useMemo(() => {
-    const list = [...standings];
+    const list = [...activeStandings];
     if (tab === 'home') {
       list.sort(
         (a, b) =>
@@ -56,7 +62,7 @@ export function StandingsInteractive({
       list.sort((a, b) => a.rank - b.rank);
     }
     return list;
-  }, [standings, tab]);
+  }, [activeStandings, tab]);
 
   const toggleClubCompare = (clubId: string) => {
     setSelectedClubIds((prev) => {
@@ -72,7 +78,7 @@ export function StandingsInteractive({
 
   // SVG chart metrics for 2023-2026 Multi-Season Trend
   const chartColors = ['#06B6D4', '#10B981', '#F59E0B', '#F472B6', '#A855F7'];
-  const seasons = ['2023', '2024', '2025', '2026 (12H)'];
+  const seasons = ['2023', '2024', '2025', `2026 (${activeRound}H)`];
 
   return (
     <div className="space-y-6">
@@ -82,7 +88,7 @@ export function StandingsInteractive({
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-cyan-400 uppercase tracking-wider">
               <Trophy className="w-3.5 h-3.5" />
-              {season} Sezonu · {currentRound}. Hafta
+              {season} Sezonu · {activeRound}. Hafta
             </div>
             <h1 className="text-lg sm:text-xl font-bold text-slate-50 mt-0.5">
               Süper Lig Puan Durumu &amp; Kulüp Metrikleri

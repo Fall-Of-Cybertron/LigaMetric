@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,34 @@ from sync_highlightly import (
     merge_bronze_into_gold,
     unwrap_data,
 )
+
+
+def _is_lineup_populated(lpath: Path) -> bool:
+    """Kadro JSON dosyasında en az bir takımın ilk 11 listesinin dolu olup olmadığını kontrol eder."""
+    if not lpath.exists():
+        return False
+    try:
+        raw = json.loads(lpath.read_text(encoding="utf-8"))
+        items = unwrap_data(raw)
+        obj = items[0] if items and isinstance(items[0], dict) else (raw if isinstance(raw, dict) else {})
+        ht = (obj.get("homeTeam") or {}).get("initialLineup") or []
+        at = (obj.get("awayTeam") or {}).get("initialLineup") or []
+        return bool(ht) and bool(at)
+    except (OSError, json.JSONDecodeError):
+        return False
+
+
+def _is_recent_match(match_obj: dict[str, Any], max_age_days: int = 3) -> bool:
+    raw_date = str(match_obj.get("date") or "").strip()
+    if not raw_date:
+        return False
+    try:
+        dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return (datetime.now(timezone.utc) - dt) <= timedelta(days=max_age_days)
+    except ValueError:
+        return False
 
 
 def list_harvest_progress() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -47,8 +76,11 @@ def list_harvest_progress() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]
     for m in sorted_finished:
         mid = int(m["id"])
         has_detail = (details_dir / f"match_{mid}.json").exists()
-        has_lineup = (lineups_dir / f"lineup_{mid}.json").exists()
-        if has_detail and has_lineup:
+        lpath = lineups_dir / f"lineup_{mid}.json"
+        has_lineup_file = lpath.exists()
+        lineup_ok = _is_lineup_populated(lpath)
+        needs_retry_recent_lineup = has_lineup_file and not lineup_ok and _is_recent_match(m, max_age_days=3)
+        if has_detail and has_lineup_file and not needs_retry_recent_lineup:
             completed.append(m)
         else:
             pending.append(m)
@@ -244,7 +276,14 @@ def run_batch(
             client.get(f"/matches/{mid}", cache_group="match_details", cache_name=f"match_{mid}")
             if client.budget_stopped:
                 break
-            client.get(f"/lineups/{mid}", cache_group="lineups", cache_name=f"lineup_{mid}")
+            lpath = BRONZE_DIR / "lineups" / f"lineup_{mid}.json"
+            retry_empty_lineup = lpath.exists() and not _is_lineup_populated(lpath)
+            client.get(
+                f"/lineups/{mid}",
+                cache_group="lineups",
+                cache_name=f"lineup_{mid}",
+                force_refresh=retry_empty_lineup,
+            )
 
         if harvest_profiles and not pending and not client.budget_stopped and client.total_remaining_safe_quota() > 60:
             pf_count = harvest_player_profiles_if_spare_quota(client)

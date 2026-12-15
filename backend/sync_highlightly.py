@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timedelta, timezone
+import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -1052,6 +1054,145 @@ def _apply_real_player_statistics(
         p["perClub"] = rows
 
 
+def _clamp(val: float, lo: float, hi: float) -> float:
+    return max(lo, min(hi, val))
+
+
+def _compute_sofascore_match_rating(
+    *,
+    api_mid: int,
+    player_id: str,
+    slot_idx: int,
+    pos_group: str,
+    mins_played: int,
+    is_starter: bool,
+    open_goals: int,
+    pen_goals: int,
+    own_goals: int,
+    assists: int,
+    shot_info: dict[str, Any] | None,
+    yellow_card: bool,
+    red_card: bool,
+    sub_min: int | None,
+    sent_off_min: int | None,
+    team_goals: int,
+    opp_goals: int,
+    team_xg: float,
+    opp_xg: float,
+    team_stats: dict[str, Any],
+) -> float:
+    """SofaScore / Maçkolik tarzı mevki ve maç istatistiği duyarlı oyuncu reyting motoru (3.50 - 10.00)."""
+    total_goals = open_goals + pen_goals
+    sh = shot_info or {}
+    shots_total = int(sh.get("total") or 0)
+    shots_on = int(sh.get("on_target") or 0)
+    shots_blk = int(sh.get("blocked") or 0)
+    shots_miss = int(sh.get("missed") or 0)
+    non_goal_on = max(0, shots_on - total_goals)
+
+    min_w = _clamp(mins_played / 70.0, 0.20, 1.0)
+    brief_cameo = (
+        not is_starter
+        and mins_played < 15
+        and total_goals == 0
+        and assists == 0
+        and shots_total == 0
+        and not yellow_card
+        and not red_card
+    )
+    rating = 6.35 if brief_cameo else 6.50
+
+    # 1) Bireysel hücum ve skor katkıları
+    if open_goals > 0:
+        if pos_group in ("DF", "GK"):
+            rating += 1.30 + max(0, open_goals - 1) * 1.00
+        elif pos_group == "MF":
+            rating += 1.15 + max(0, open_goals - 1) * 0.95
+        else:
+            rating += 1.05 + 0.90 * (1 if open_goals >= 2 else 0) + max(0, open_goals - 2) * 0.75
+    if pen_goals > 0:
+        rating += 0.72 * pen_goals
+    if own_goals > 0:
+        rating -= 1.10 * own_goals
+    if assists > 0:
+        rating += 0.65 + max(0, assists - 1) * 0.55
+
+    # 2) Şut etkinliği ve kaçan fırsat cezası
+    rating += min(0.42, non_goal_on * 0.14)
+    rating += min(0.12, shots_blk * 0.04)
+    if total_goals == 0 and shots_miss > 2:
+        rating -= 0.08 * (shots_miss - 2)
+
+    # 3) Takım istatistikleri (40 gerçek metrik) ile mevkiye özel modifikatörler
+    gk_saves = int(float(team_stats.get("Goalkeeper saves") or 0))
+    tackles_won = float(team_stats.get("Successful Tackles") or team_stats.get("Tackles") or 0)
+    interceptions = float(team_stats.get("Interceptions") or 0)
+    aerial_won = float(team_stats.get("Successful Aerial Duels") or 0)
+    dribbles_won = float(team_stats.get("Successful Dribbles") or 0)
+    key_passes = float(team_stats.get("Key Passes") or 0)
+    big_chances = float(team_stats.get("Big Chances Created") or 0)
+
+    raw_poss = float(team_stats.get("Possession") or 0.5)
+    poss = raw_poss * 100.0 if raw_poss <= 1.0 else raw_poss
+
+    total_passes = float(team_stats.get("Total passes") or 0)
+    succ_passes = float(team_stats.get("Successful passes") or 0)
+    pass_acc = (succ_passes / total_passes * 100.0) if total_passes > 0 else 79.0
+
+    if pos_group == "GK":
+        rating += min(1.15, gk_saves * 0.13) * min_w
+        if gk_saves + opp_goals >= 3:
+            save_ratio = gk_saves / max(1, gk_saves + opp_goals)
+            rating += (save_ratio - 0.68) * 0.50
+        if opp_goals == 0 and mins_played >= 60:
+            rating += 0.65 if opp_xg >= 1.2 else 0.50
+        elif opp_goals > 0:
+            rating -= 0.27 * opp_goals * min_w
+        rating += _clamp((opp_xg - opp_goals) * 0.18, -0.32, 0.35) * min_w
+    elif pos_group == "DF":
+        if opp_goals == 0 and mins_played >= 60:
+            rating += 0.42
+        elif opp_goals == 1:
+            rating -= 0.08 * min_w
+        elif opp_goals >= 2:
+            rating -= 0.22 * (opp_goals - 0.5) * min_w
+        def_vol = ((tackles_won + interceptions * 0.8 + aerial_won * 0.35) - 18.0) * 0.012
+        rating += _clamp(def_vol, -0.22, 0.32) * min_w
+        if opp_xg <= 0.65:
+            rating += 0.16 * min_w
+        elif opp_xg >= 2.2:
+            rating -= 0.16 * min_w
+    elif pos_group == "MF":
+        rating += _clamp((pass_acc - 79.0) * 0.018, -0.24, 0.28) * min_w
+        creativity = (key_passes - 7.0) * 0.022 + big_chances * 0.05 + (dribbles_won - 6.0) * 0.014
+        rating += _clamp(creativity, -0.20, 0.36) * min_w
+        ctrl = (poss - 50.0) * 0.006 + (tackles_won + interceptions - 16.0) * 0.008
+        rating += _clamp(ctrl, -0.18, 0.22) * min_w
+    else:  # FW
+        if mins_played >= 60 and total_goals == 0 and assists == 0 and shots_total == 0:
+            rating -= 0.28
+        inv = (team_xg - 1.1) * 0.10 + (dribbles_won - 6.0) * 0.012
+        rating += _clamp(inv, -0.18, 0.24) * min_w
+
+    # 4) Maç sonucu marjı, erken oyundan alınma ve kart cezaları
+    rating += _clamp((team_goals - opp_goals) * 0.11, -0.33, 0.33) * min_w
+    if is_starter and sub_min is not None and sub_min < 65 and total_goals == 0 and assists == 0 and team_goals <= opp_goals:
+        rating -= 0.12
+    if red_card:
+        rating -= 1.35
+        if sent_off_min is not None and sent_off_min < 60:
+            rating -= 0.30
+    elif yellow_card:
+        rating -= 0.22
+
+    # 5) Aynı hat içi gerçekçi mikro ayrım (±0.14)
+    digest = hashlib.md5(f"{api_mid}:{player_id}:{slot_idx}".encode("utf-8")).digest()
+    micro = ((digest[0] / 255.0) - 0.5) * 0.28
+    rating += micro * (0.45 if brief_cameo else 1.0)
+
+    return round(_clamp(rating, 3.5, 10.0), 2)
+
+
 def _create_player_record(
     player_id: str,
     full_name: str,
@@ -1093,7 +1234,7 @@ def _create_player_record(
         "redCards": 0,
         "xG": 0.0,
         "xA": 0.0,
-        "avgMatchRating": 7.05,
+        "avgMatchRating": 6.50,
         "per90Goals": 0.0,
         "per90Assists": 0.0,
         "passAccuracy": 80.5,
@@ -1537,7 +1678,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
             temp_id = f"hl-{hl_pid}" if hl_pid is not None else _slugify_player(raw_clean, club_id)
             player_perf_acc.setdefault(
                 temp_id,
-                {"games": 0, "minutes": 0, "goals": 0, "assists": 0, "yc": 0, "rc": 0, "rating_sum": 0.0, "shots": 0},
+                {"games": 0, "minutes": 0, "goals": 0, "assists": 0, "yc": 0, "rc": 0, "rating_sum": 0.0, "rating_weight": 0.0, "shots": 0},
             )
             return _create_player_record(temp_id, raw_clean, club_id, club_name, pos_main, pos_group, shirt_no)
 
@@ -1553,7 +1694,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
             real_players_by_hl_id[hl_pid] = rec
         real_players_by_id[pid] = rec
         _index_player_norms(club_id, rec, raw_clean)
-        player_perf_acc[pid] = {"games": 0, "minutes": 0, "goals": 0, "assists": 0, "yc": 0, "rc": 0, "rating_sum": 0.0, "shots": 0}
+        player_perf_acc[pid] = {"games": 0, "minutes": 0, "goals": 0, "assists": 0, "yc": 0, "rc": 0, "rating_sum": 0.0, "rating_weight": 0.0, "shots": 0}
         return rec
 
     # Pre-register lineup players in two passes: full unabbreviated names first, then abbreviated names
@@ -1683,12 +1824,16 @@ def merge_bronze_into_gold() -> dict[str, int]:
         has_real_detail = dm is not None
 
         scorer_counts: dict[str, int] = {}
+        open_goal_counts: dict[str, int] = {}
+        pen_goal_counts: dict[str, int] = {}
+        own_goal_counts: dict[str, int] = {}
         assist_counts: dict[str, int] = {}
         yellow_set: set[str] = set()
         red_set: set[str] = set()
         sub_out_min: dict[str, int] = {}
         red_out_min: dict[str, int] = {}
         sub_in_records: dict[str, list[tuple[dict[str, Any], int]]] = {h_id: [], a_id: []}
+        event_participants: dict[str, set[str]] = {h_id: set(), a_id: set()}
         ht_home_goals = 0
         ht_away_goals = 0
         gold_events: list[dict[str, Any]] = []
@@ -1728,6 +1873,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
                     if out_p["id"] not in real_players_by_id:
                         continue
                     sub_out_min[out_p["id"]] = min_num
+                    event_participants.setdefault(ev_cid, set()).add(out_p["id"])
                     in_name = _fix_mojibake(str(ev.get("substituted") or "").strip())
                     in_pid = int(ev["assistingPlayerId"]) if ev.get("assistingPlayerId") else None
                     if in_name and in_name.lower() != "oyuncu":
@@ -1796,11 +1942,20 @@ def merge_bronze_into_gold() -> dict[str, int]:
                 )
                 if p_obj["id"] not in real_players_by_id:
                     continue
+                event_participants.setdefault(ev_cid, set()).add(p_obj["id"])
                 assist_pid = None
                 assist_pname = None
                 if ev_type == "goal":
-                    scorer_counts[p_obj["id"]] = scorer_counts.get(p_obj["id"], 0) + 1
-                    player_perf_acc[p_obj["id"]]["goals"] += 1
+                    if ev_type_raw == "Own Goal":
+                        own_goal_counts[p_obj["id"]] = own_goal_counts.get(p_obj["id"], 0) + 1
+                    elif ev_type_raw == "Penalty":
+                        pen_goal_counts[p_obj["id"]] = pen_goal_counts.get(p_obj["id"], 0) + 1
+                        scorer_counts[p_obj["id"]] = scorer_counts.get(p_obj["id"], 0) + 1
+                        player_perf_acc[p_obj["id"]]["goals"] += 1
+                    else:
+                        open_goal_counts[p_obj["id"]] = open_goal_counts.get(p_obj["id"], 0) + 1
+                        scorer_counts[p_obj["id"]] = scorer_counts.get(p_obj["id"], 0) + 1
+                        player_perf_acc[p_obj["id"]]["goals"] += 1
                     if min_num <= 45:
                         if ev_cid == h_id:
                             ht_home_goals += 1
@@ -1820,6 +1975,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
                             if a_obj["id"] in real_players_by_id:
                                 assist_pid = a_obj["id"]
                                 assist_pname = a_obj["name"]
+                                event_participants.setdefault(ev_cid, set()).add(a_obj["id"])
                                 assist_counts[a_obj["id"]] = assist_counts.get(a_obj["id"], 0) + 1
                                 player_perf_acc[a_obj["id"]]["assists"] += 1
                 elif ev_type == "yellow_card":
@@ -1855,121 +2011,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
                     "detail": ev_detail,
                 })
 
-        box_score: list[dict[str, Any]] = []
-        match_gk_ids: dict[str, str] = {}
-
-        def build_side(team_key: str, cid: str, cname: str) -> tuple[str, list[list[dict[str, Any]]]]:
-            side_data = lineup_json.get(team_key) if isinstance(lineup_json.get(team_key), dict) else {}
-            formation = str(side_data.get("formation") or "4-2-3-1")
-            raw_matrix = side_data.get("initialLineup") or []
-            matrix: list[list[dict[str, Any]]] = []
-            seen_in_box: set[str] = set()
-            for row in raw_matrix:
-                row_nodes: list[dict[str, Any]] = []
-                for node in row:
-                    p_raw_name = str(node.get("name") or "Oyuncu")
-                    p_num = int(node.get("number") or 0)
-                    p_pos = str(node.get("position") or "Midfielder")
-                    p_obj = register_real_player(
-                        int(node["id"]) if node.get("id") else None,
-                        p_raw_name,
-                        cid,
-                        p_pos,
-                        p_num,
-                    )
-                    pid = p_obj["id"]
-                    seen_in_box.add(pid)
-                    g_cnt = scorer_counts.get(pid, 0)
-                    a_cnt = assist_counts.get(pid, 0)
-                    yc = pid in yellow_set
-                    rc = pid in red_set
-                    sub_min = sub_out_min.get(pid)
-                    sent_off_min = red_out_min.get(pid)
-                    mins_played = min(x for x in (sub_min, sent_off_min, 90) if x is not None)
-                    won_side = (cid == h_id and hs > as_) or (cid == a_id and as_ > hs)
-                    rating = round(min(9.8, 6.85 + g_cnt * 0.85 + a_cnt * 0.45 + (0.3 if won_side else 0.0)), 2)
-
-                    if has_real_detail:
-                        acc = player_perf_acc[pid]
-                        acc["games"] += 1
-                        acc["minutes"] += mins_played
-                        acc["rating_sum"] += rating
-
-                    pos_tr, pos_grp = _map_pos(p_pos)
-                    if pos_grp == "GK" and cid not in match_gk_ids:
-                        match_gk_ids[cid] = pid
-
-                    row_nodes.append({
-                        "playerId": pid,
-                        "name": p_obj["name"],
-                        **({"photoUrl": photo_map[pid]} if pid in photo_map else {}),
-                        "shirtNumber": p_num or p_obj["shirtNumber"],
-                        "position": pos_tr,
-                        "matchRating": rating,
-                        "goals": g_cnt,
-                        "assists": a_cnt,
-                        "yellowCard": yc,
-                        "redCard": rc,
-                        **({"substitutedMinute": sub_min} if sub_min else {}),
-                    })
-                    box_score.append({
-                        "playerId": pid,
-                        "playerName": p_obj["name"],
-                        "clubId": cid,
-                        "clubName": cname,
-                        "position": pos_tr,
-                        "minutesPlayed": mins_played,
-                        "goals": g_cnt,
-                        "assists": a_cnt,
-                        "shots": g_cnt + (0 if pos_tr == "Kaleci" else 1),
-                        "xG": round(g_cnt * 0.42 + (0 if pos_tr == "Kaleci" else 0.12), 2),
-                        "xA": round(a_cnt * 0.35 + (0 if pos_tr == "Kaleci" else 0.08), 2),
-                        "keyPasses": a_cnt + (0 if pos_tr == "Kaleci" else 1),
-                        "passAccuracy": 81.5,
-                        "tacklesWon": 2,
-                        "matchRating": rating,
-                    })
-                if row_nodes:
-                    matrix.append(row_nodes)
-
-            # Include substitutes who entered the match in box_score & season player minutes
-            for in_p, in_min in sub_in_records.get(cid, []):
-                pid = in_p["id"]
-                if pid in seen_in_box:
-                    continue
-                seen_in_box.add(pid)
-                mins_played = max(1, 90 - in_min)
-                g_cnt = scorer_counts.get(pid, 0)
-                a_cnt = assist_counts.get(pid, 0)
-                rating = round(min(9.5, 6.55 + g_cnt * 0.8 + a_cnt * 0.45), 2)
-                if has_real_detail:
-                    acc = player_perf_acc[pid]
-                    acc["games"] += 1
-                    acc["minutes"] += mins_played
-                    acc["rating_sum"] += rating
-                box_score.append({
-                    "playerId": pid,
-                    "playerName": in_p["name"],
-                    "clubId": cid,
-                    "clubName": cname,
-                    "position": in_p["positionMain"],
-                    "minutesPlayed": mins_played,
-                    "goals": g_cnt,
-                    "assists": a_cnt,
-                    "shots": g_cnt,
-                    "xG": round(g_cnt * 0.38, 2),
-                    "xA": round(a_cnt * 0.32, 2),
-                    "keyPasses": a_cnt,
-                    "passAccuracy": 79.0,
-                    "tacklesWon": 1,
-                    "matchRating": rating,
-                })
-            return formation, matrix
-
-        h_form, h_matrix = build_side("homeTeam", h_id, h_club["name"])
-        a_form, a_matrix = build_side("awayTeam", a_id, a_club["name"])
-
-        # Stats
+        # Stats (parsed before ratings so position-aware SofaScore ratings can use real team metrics)
         raw_stats_list = (dm.get("statistics") or []) if dm else []
         home_stats_map: dict[str, Any] = {}
         away_stats_map: dict[str, Any] = {}
@@ -1979,6 +2021,10 @@ def merge_bronze_into_gold() -> dict[str, int]:
             target_map = home_stats_map if b_cid == h_id else away_stats_map
             for s_item in blk.get("statistics") or []:
                 target_map[str(s_item.get("displayName") or "")] = s_item.get("value", 0)
+
+        h_xg = float(home_stats_map.get("Expected Goals") or round(hs * 0.78 + 0.35, 2))
+        a_xg = float(away_stats_map.get("Expected Goals") or round(as_ * 0.78 + 0.35, 2))
+        # h_xg ve a_xg yukarıda hesaplandı (reyting motoru için)
 
         gold_stats: list[dict[str, Any]] = []
         if home_stats_map or away_stats_map:
@@ -2012,8 +2058,9 @@ def merge_bronze_into_gold() -> dict[str, int]:
                 {"key": "possession", "label": "Topla Oynama (%)", "category": "Genel & Topla Oynama", "homeValue": "%52", "awayValue": "%48", "homeNumeric": 52, "awayNumeric": 48, "unit": "%"},
             ]
 
-        # Shots
+        # Shots (parsed before ratings so individual shots on target/blocked/missed feed rating)
         gold_shots: list[dict[str, Any]] = []
+        player_shots_stats: dict[str, dict[str, Any]] = {}
         if dm:
             for side_key, cid, cname in (("homeTeam", h_id, h_club["name"]), ("awayTeam", a_id, a_club["name"])):
                 allow_sh_create = cid not in clubs_with_real_lineups
@@ -2031,21 +2078,287 @@ def merge_bronze_into_gold() -> dict[str, int]:
                     )
                     if p_obj["id"] not in real_players_by_id:
                         continue
-                    outcome = str(sh.get("outcome") or "Missed")
+                    outcome_raw = str(sh.get("outcome") or "Missed")
+                    outcome_clean = outcome_raw if outcome_raw in ("Goal", "Saved", "Blocked", "Missed") else "Missed"
                     min_clean = int(re.sub(r"[^0-9]", "", str(sh.get("time") or "45").split("+")[0]) or 45)
+                    sh_xg = 0.34 if outcome_clean == "Goal" else (0.14 if outcome_clean == "Saved" else 0.08)
                     player_perf_acc[p_obj["id"]]["shots"] += 1
+                    event_participants.setdefault(cid, set()).add(p_obj["id"])
+                    pst = player_shots_stats.setdefault(
+                        p_obj["id"], {"total": 0, "on_target": 0, "blocked": 0, "missed": 0, "xg": 0.0}
+                    )
+                    pst["total"] += 1
+                    pst["xg"] += sh_xg
+                    if outcome_clean in ("Goal", "Saved"):
+                        pst["on_target"] += 1
+                    elif outcome_clean == "Blocked":
+                        pst["blocked"] += 1
+                    else:
+                        pst["missed"] += 1
                     gold_shots.append({
                         "id": f"{gold_id}-sh-{cid}-{sh_idx}",
                         "minute": min_clean,
                         "clubId": cid,
                         "playerId": p_obj["id"],
                         "playerName": p_obj["name"],
-                        "xG": 0.34 if outcome == "Goal" else 0.11,
-                        "psxG": 0.68 if outcome == "Goal" else (0.24 if outcome == "Saved" else 0),
-                        "goalTarget": _normalize_goal_target(sh.get("goalTarget"), outcome),
-                        "outcome": outcome if outcome in ("Goal", "Saved", "Blocked", "Missed") else "Missed",
+                        "xG": sh_xg,
+                        "psxG": 0.68 if outcome_clean == "Goal" else (0.24 if outcome_clean == "Saved" else 0),
+                        "goalTarget": _normalize_goal_target(sh.get("goalTarget"), outcome_clean),
+                        "outcome": outcome_clean,
                         "bodyPart": "Sağ Ayak",
                         "distanceMeters": 14,
+                    })
+
+        box_score: list[dict[str, Any]] = []
+        match_gk_ids: dict[str, str] = {}
+
+        def _team_ctx(cid: str) -> tuple[int, int, float, float, dict[str, Any], float]:
+            if cid == h_id:
+                ts = home_stats_map
+                tg, og, txg, oxg = hs, as_, h_xg, a_xg
+            else:
+                ts = away_stats_map
+                tg, og, txg, oxg = as_, hs, a_xg, h_xg
+            tp = float(ts.get("Total passes") or 0)
+            sp = float(ts.get("Successful passes") or 0)
+            p_acc = round((sp / tp) * 100.0, 1) if tp > 0 else 80.5
+            return tg, og, txg, oxg, ts, p_acc
+
+        def build_side(team_key: str, cid: str, cname: str) -> tuple[str, list[list[dict[str, Any]]]]:
+            side_data = lineup_json.get(team_key) if isinstance(lineup_json.get(team_key), dict) else {}
+            formation = str(side_data.get("formation") or "4-2-3-1")
+            raw_matrix = side_data.get("initialLineup") or []
+            matrix: list[list[dict[str, Any]]] = []
+            seen_in_box: set[str] = set()
+            t_goals, o_goals, t_xg, o_xg, t_stats, t_pass_acc = _team_ctx(cid)
+            slot_counter = 0
+
+            for row in raw_matrix:
+                row_nodes: list[dict[str, Any]] = []
+                for node in row:
+                    p_raw_name = str(node.get("name") or "Oyuncu")
+                    p_num = int(node.get("number") or 0)
+                    p_pos = str(node.get("position") or "Midfielder")
+                    p_obj = register_real_player(
+                        int(node["id"]) if node.get("id") else None,
+                        p_raw_name,
+                        cid,
+                        p_pos,
+                        p_num,
+                    )
+                    pid = p_obj["id"]
+                    seen_in_box.add(pid)
+                    slot_counter += 1
+                    g_cnt = scorer_counts.get(pid, 0)
+                    a_cnt = assist_counts.get(pid, 0)
+                    yc = pid in yellow_set
+                    rc = pid in red_set
+                    sub_min = sub_out_min.get(pid)
+                    sent_off_min = red_out_min.get(pid)
+                    mins_played = min(x for x in (sub_min, sent_off_min, 90) if x is not None)
+                    pos_tr, pos_grp = _map_pos(p_pos)
+                    if pos_grp == "GK" and cid not in match_gk_ids:
+                        match_gk_ids[cid] = pid
+
+                    p_sh = player_shots_stats.get(pid)
+                    rating = _compute_sofascore_match_rating(
+                        api_mid=api_mid,
+                        player_id=pid,
+                        slot_idx=slot_counter,
+                        pos_group=pos_grp,
+                        mins_played=mins_played,
+                        is_starter=True,
+                        open_goals=open_goal_counts.get(pid, 0),
+                        pen_goals=pen_goal_counts.get(pid, 0),
+                        own_goals=own_goal_counts.get(pid, 0),
+                        assists=a_cnt,
+                        shot_info=p_sh,
+                        yellow_card=yc,
+                        red_card=rc,
+                        sub_min=sub_min,
+                        sent_off_min=sent_off_min,
+                        team_goals=t_goals,
+                        opp_goals=o_goals,
+                        team_xg=t_xg,
+                        opp_xg=o_xg,
+                        team_stats=t_stats,
+                    )
+
+                    if has_real_detail:
+                        acc = player_perf_acc[pid]
+                        w_m = float(max(20, mins_played))
+                        acc["games"] += 1
+                        acc["minutes"] += mins_played
+                        acc["rating_sum"] += rating * w_m
+                        acc["rating_weight"] = acc.get("rating_weight", 0.0) + w_m
+
+                    row_nodes.append({
+                        "playerId": pid,
+                        "name": p_obj["name"],
+                        **({"photoUrl": photo_map[pid]} if pid in photo_map else {}),
+                        "shirtNumber": p_num or p_obj["shirtNumber"],
+                        "position": pos_tr,
+                        "matchRating": rating,
+                        "goals": g_cnt,
+                        "assists": a_cnt,
+                        "yellowCard": yc,
+                        "redCard": rc,
+                        **({"substitutedMinute": sub_min} if sub_min else {}),
+                    })
+                    box_score.append({
+                        "playerId": pid,
+                        "playerName": p_obj["name"],
+                        "clubId": cid,
+                        "clubName": cname,
+                        "position": pos_tr,
+                        "minutesPlayed": mins_played,
+                        "goals": g_cnt,
+                        "assists": a_cnt,
+                        "shots": p_sh["total"] if p_sh else g_cnt,
+                        "xG": round(p_sh["xg"], 2) if p_sh else round(g_cnt * 0.42, 2),
+                        "xA": round(a_cnt * 0.35 + (0 if pos_grp == "GK" else 0.06), 2),
+                        "keyPasses": a_cnt + (0 if pos_grp == "GK" else 1 if rating >= 7.1 else 0),
+                        "passAccuracy": t_pass_acc,
+                        "tacklesWon": 2 if pos_grp == "DF" else (1 if pos_grp == "MF" else 0),
+                        "matchRating": rating,
+                    })
+                if row_nodes:
+                    matrix.append(row_nodes)
+
+            # Include substitutes who entered the match in box_score & season player minutes
+            for in_p, in_min in sub_in_records.get(cid, []):
+                pid = in_p["id"]
+                if pid in seen_in_box:
+                    continue
+                seen_in_box.add(pid)
+                slot_counter += 1
+                mins_played = max(1, 90 - in_min)
+                sent_off_min = red_out_min.get(pid)
+                if sent_off_min is not None and sent_off_min > in_min:
+                    mins_played = max(1, sent_off_min - in_min)
+                g_cnt = scorer_counts.get(pid, 0)
+                a_cnt = assist_counts.get(pid, 0)
+                pos_grp = str(in_p.get("positionGroup") or "MF")
+                p_sh = player_shots_stats.get(pid)
+                rating = _compute_sofascore_match_rating(
+                    api_mid=api_mid,
+                    player_id=pid,
+                    slot_idx=slot_counter,
+                    pos_group=pos_grp,
+                    mins_played=mins_played,
+                    is_starter=False,
+                    open_goals=open_goal_counts.get(pid, 0),
+                    pen_goals=pen_goal_counts.get(pid, 0),
+                    own_goals=own_goal_counts.get(pid, 0),
+                    assists=a_cnt,
+                    shot_info=p_sh,
+                    yellow_card=(pid in yellow_set),
+                    red_card=(pid in red_set),
+                    sub_min=None,
+                    sent_off_min=sent_off_min,
+                    team_goals=t_goals,
+                    opp_goals=o_goals,
+                    team_xg=t_xg,
+                    opp_xg=o_xg,
+                    team_stats=t_stats,
+                )
+                if has_real_detail:
+                    acc = player_perf_acc[pid]
+                    w_m = float(max(20, mins_played))
+                    acc["games"] += 1
+                    acc["minutes"] += mins_played
+                    acc["rating_sum"] += rating * w_m
+                    acc["rating_weight"] = acc.get("rating_weight", 0.0) + w_m
+                box_score.append({
+                    "playerId": pid,
+                    "playerName": in_p["name"],
+                    "clubId": cid,
+                    "clubName": cname,
+                    "position": in_p["positionMain"],
+                    "minutesPlayed": mins_played,
+                    "goals": g_cnt,
+                    "assists": a_cnt,
+                    "shots": p_sh["total"] if p_sh else g_cnt,
+                    "xG": round(p_sh["xg"], 2) if p_sh else round(g_cnt * 0.38, 2),
+                    "xA": round(a_cnt * 0.32, 2),
+                    "keyPasses": a_cnt,
+                    "passAccuracy": t_pass_acc,
+                    "tacklesWon": 1 if pos_grp in ("DF", "MF") else 0,
+                    "matchRating": rating,
+                })
+            return formation, matrix
+
+        h_form, h_matrix = build_side("homeTeam", h_id, h_club["name"])
+        a_form, a_matrix = build_side("awayTeam", a_id, a_club["name"])
+
+        # Reconstruct box_score from real events & shots when API omitted 2D lineup (e.g. early rounds 3 & 5)
+        if has_real_detail and not h_matrix and not a_matrix:
+            for cid, cname in ((h_id, h_club["name"]), (a_id, a_club["name"])):
+                t_goals, o_goals, t_xg, o_xg, t_stats, t_pass_acc = _team_ctx(cid)
+                sub_in_map = {sp["id"]: smin for sp, smin in sub_in_records.get(cid, [])}
+                slot_counter = 0
+                for pid in sorted(event_participants.get(cid, set())):
+                    p_obj = real_players_by_id.get(pid)
+                    if not p_obj:
+                        continue
+                    slot_counter += 1
+                    in_min = sub_in_map.get(pid)
+                    is_starter = in_min is None
+                    sub_min = sub_out_min.get(pid)
+                    sent_off_min = red_out_min.get(pid)
+                    if is_starter:
+                        mins_played = min(x for x in (sub_min, sent_off_min, 90) if x is not None)
+                    else:
+                        end_min = sent_off_min if (sent_off_min and sent_off_min > in_min) else 90
+                        mins_played = max(1, end_min - in_min)
+                    g_cnt = scorer_counts.get(pid, 0)
+                    a_cnt = assist_counts.get(pid, 0)
+                    pos_grp = str(p_obj.get("positionGroup") or "MF")
+                    p_sh = player_shots_stats.get(pid)
+                    rating = _compute_sofascore_match_rating(
+                        api_mid=api_mid,
+                        player_id=pid,
+                        slot_idx=slot_counter,
+                        pos_group=pos_grp,
+                        mins_played=mins_played,
+                        is_starter=is_starter,
+                        open_goals=open_goal_counts.get(pid, 0),
+                        pen_goals=pen_goal_counts.get(pid, 0),
+                        own_goals=own_goal_counts.get(pid, 0),
+                        assists=a_cnt,
+                        shot_info=p_sh,
+                        yellow_card=(pid in yellow_set),
+                        red_card=(pid in red_set),
+                        sub_min=sub_min,
+                        sent_off_min=sent_off_min,
+                        team_goals=t_goals,
+                        opp_goals=o_goals,
+                        team_xg=t_xg,
+                        opp_xg=o_xg,
+                        team_stats=t_stats,
+                    )
+                    acc = player_perf_acc[pid]
+                    w_m = float(max(20, mins_played))
+                    acc["games"] += 1
+                    acc["minutes"] += mins_played
+                    acc["rating_sum"] += rating * w_m
+                    acc["rating_weight"] = acc.get("rating_weight", 0.0) + w_m
+                    box_score.append({
+                        "playerId": pid,
+                        "playerName": p_obj["name"],
+                        "clubId": cid,
+                        "clubName": cname,
+                        "position": p_obj["positionMain"],
+                        "minutesPlayed": mins_played,
+                        "goals": g_cnt,
+                        "assists": a_cnt,
+                        "shots": p_sh["total"] if p_sh else g_cnt,
+                        "xG": round(p_sh["xg"], 2) if p_sh else round(g_cnt * 0.38, 2),
+                        "xA": round(a_cnt * 0.32, 2),
+                        "keyPasses": a_cnt,
+                        "passAccuracy": t_pass_acc,
+                        "tacklesWon": 1 if pos_grp in ("DF", "MF") else 0,
+                        "matchRating": rating,
                     })
 
         # Predictions
@@ -2131,6 +2444,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
         cap_int = int(re.sub(r"[^0-9]", "", cap_str) or 18000)
         h_xg = float(home_stats_map.get("Expected Goals") or round(hs * 0.78 + 0.35, 2))
         a_xg = float(away_stats_map.get("Expected Goals") or round(as_ * 0.78 + 0.35, 2))
+        # h_xg ve a_xg yukarıda hesaplandı (reyting motoru için)
 
         if has_real_detail and (home_stats_map or away_stats_map):
             h_poss = float(home_stats_map.get("Possession") or 0.5)
@@ -2239,7 +2553,8 @@ def merge_bronze_into_gold() -> dict[str, int]:
         mins = max(90, acc.get("minutes", 0))
         goals = acc.get("goals", 0)
         assists = acc.get("assists", 0)
-        avg_r = round(acc["rating_sum"] / acc["games"], 2) if acc.get("games", 0) > 0 else 7.05
+        w_tot = acc.get("rating_weight", 0.0)
+        avg_r = round(acc["rating_sum"] / w_tot, 2) if w_tot > 0 else 6.50
         p["gamesPlayed"] = acc.get("games", 1)
         p["minutesPlayed"] = acc.get("minutes", 90)
         p["goals"] = goals
@@ -2457,7 +2772,10 @@ def merge_bronze_into_gold() -> dict[str, int]:
 
     for m in real_matches_gold:
         has_lineup = bool(m["initialLineup"]["home"]) and bool(m["initialLineup"]["away"])
-        has_full = len(m["stats"]) >= 10 and has_lineup
+        api_lineup_missing = len(m["stats"]) >= 10 and not has_lineup
+        has_full = len(m["stats"]) >= 10 and (
+            has_lineup or len(m["events"]) > 0 or len(m["shots"]) > 0
+        )
         has_hl = bool(m.get("highlightEmbedUrl")) and "jfKfPfyJRdk" not in m["highlightEmbedUrl"]
         if has_full:
             detailed_ids.add(m["id"])
@@ -2474,6 +2792,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
             "awayScore": m["awayScore"],
             "hasFullDetails": has_full,
             "hasLineup": has_lineup,
+            "apiLineupMissing": api_lineup_missing,
             "hasHighlight": has_hl,
             "statsCount": len(m["stats"]),
             "shotsCount": len(m["shots"]),
@@ -2529,16 +2848,56 @@ def merge_bronze_into_gold() -> dict[str, int]:
                 upcoming_by_id[int(m["id"])] = m
 
     upcoming_sorted = sorted(upcoming_by_id.values(), key=lambda m: str(m.get("date") or ""))
-    upcoming_kickoffs = [
-        {
+    upcoming_kickoffs = []
+    for m in upcoming_sorted[:25]:
+        raw_date = str(m.get("date") or "")
+        date_tsi = raw_date[:10]
+        time_tsi = raw_date[11:16] if len(raw_date) >= 16 else "19:00"
+        try:
+            dt_utc = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+            if dt_utc.tzinfo is None:
+                dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+            dt_tsi = dt_utc.astimezone(tsi_tz)
+            date_tsi = dt_tsi.strftime("%Y-%m-%d")
+            time_tsi = dt_tsi.strftime("%H:%M")
+        except ValueError:
+            pass
+
+        r_match = re.search(r"(\d+)$", str(m.get("round") or ""))
+        r_num = int(r_match.group(1)) if r_match else (standings_doc.get("currentRound", 11) + 1)
+
+        ht_raw = m.get("homeTeam") or {}
+        at_raw = m.get("awayTeam") or {}
+        ht_name = str(ht_raw.get("name") or "")
+        at_name = str(at_raw.get("name") or "")
+        hid = resolve_club_id(ht_name, clubs_by_norm) or normalize_name(ht_name).replace(" ", "-")
+        aid = resolve_club_id(at_name, clubs_by_norm) or normalize_name(at_name).replace(" ", "-")
+        h_disp = clubs_by_id[hid]["name"] if hid in clubs_by_id else ht_name
+        a_disp = clubs_by_id[aid]["name"] if aid in clubs_by_id else at_name
+
+        st_obj = m.get("state") or {}
+        sc_raw = str((st_obj.get("score") or {}).get("current") or "")
+        sc_parts = [p.strip() for p in sc_raw.split("-")]
+        hs_u = int(sc_parts[0]) if len(sc_parts) == 2 and sc_parts[0].isdigit() else 0
+        as_u = int(sc_parts[1]) if len(sc_parts) == 2 and sc_parts[1].isdigit() else 0
+
+        upcoming_kickoffs.append({
             "id": int(m["id"]),
-            "dateUtc": str(m.get("date") or ""),
-            "home": str((m.get("homeTeam") or {}).get("name") or ""),
-            "away": str((m.get("awayTeam") or {}).get("name") or ""),
-            "state": str((m.get("state") or {}).get("description") or ""),
-        }
-        for m in upcoming_sorted[:25]
-    ]
+            "round": r_num,
+            "dateUtc": raw_date,
+            "date": date_tsi,
+            "kickoffTime": time_tsi,
+            "homeClubId": hid,
+            "homeClubName": h_disp,
+            "home": ht_name,
+            "awayClubId": aid,
+            "awayClubName": a_disp,
+            "away": at_name,
+            "homeScore": hs_u,
+            "awayScore": as_u,
+            "state": str(st_obj.get("description") or ""),
+            "clock": st_obj.get("clock"),
+        })
 
     sync_status_doc = {
         "lastSyncedAt": now_tsi.strftime("%d.%m.%Y %H:%M TSİ"),
@@ -2560,7 +2919,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
     sync_status_path = GOLD_DIR / "sync-status.json"
     sync_status_path.write_text(json.dumps(sync_status_doc, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # 7) Push synthesized Gold datasets to Turso if configured
+    # 7) Push synthesized Gold datasets & initial live-snapshot to Turso if configured
     turso = TursoClient()
     if turso.enabled:
         try:
@@ -2572,6 +2931,32 @@ def merge_bronze_into_gold() -> dict[str, int]:
                 ("sync-status", sync_status_path),
             ):
                 turso.upsert_gold(gname, gpath.read_text(encoding="utf-8"))
+
+            live_snapshot = {
+                "updatedAtTsi": now_tsi.strftime("%d.%m.%Y %H:%M TSİ"),
+                "updatedAtIso": now_tsi.isoformat(),
+                "lastTickEpoch": int(time.time()),
+                "currentRound": standings_doc.get("currentRound", 11),
+                "standings": standings_doc["standings"],
+                "liveAndUpcoming": upcoming_kickoffs,
+                "recentFinished": [
+                    {
+                        "id": m["id"],
+                        "round": m["round"],
+                        "date": m["date"],
+                        "kickoffTime": m["kickoffTime"],
+                        "homeClubId": m["homeClubId"],
+                        "homeClubName": m["homeClubName"],
+                        "awayClubId": m["awayClubId"],
+                        "awayClubName": m["awayClubName"],
+                        "homeScore": m["homeScore"],
+                        "awayScore": m["awayScore"],
+                        "state": "Finished",
+                    }
+                    for m in real_matches_gold[:18]
+                ],
+            }
+            turso.upsert_gold("live-snapshot", json.dumps(live_snapshot, ensure_ascii=False))
         except Exception as exc:
             print(f"[Turso Gold Uyarısı] {exc}")
 
