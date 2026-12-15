@@ -644,6 +644,13 @@ const EXACT_TRANSLATIONS: Record<string, { en: string; de: string }> = {
     en: 'Team of the Season (4-3-3)',
     de: 'Elf der Saison (4-3-3)',
   },
+  'Avrupa / Uluslararası': { en: 'Europe / International', de: 'Europa / International' },
+  'Yabancı Ligler': { en: 'Foreign Leagues', de: 'Ausländische Ligen' },
+  'Yabancı Kupalar': { en: 'Foreign Cups', de: 'Ausländische Pokale' },
+  'Filtrelenen Toplam': { en: 'Filtered Total', de: 'Gefilterte Summe' },
+  'Yabancı Lig': { en: 'Foreign League', de: 'Auslandsliga' },
+  'Yabancı Kupa': { en: 'Foreign Cup', de: 'Auslandspokal' },
+  'Avrupa': { en: 'Europe', de: 'Europa' },
 
   // Nationalities (TR -> EN / DE)
   'ABD': { en: 'United States', de: 'USA' },

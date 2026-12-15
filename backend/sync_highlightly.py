@@ -779,39 +779,130 @@ def _map_transfer_type(raw: Any, fee_raw: Any) -> str:
 
 
 _INJURY_REGION_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("head", ("head", "concussion", "nose", "jaw", "eye", "face", "cheek", "skull", "tooth", "ear")),
-    ("shoulder", ("shoulder", "collarbone", "clavicle", "acromioclavicular")),
-    ("chest_ribs", ("rib", "chest", "pneumothorax", "lung", "sternum")),
-    ("back", ("back", "spine", "lumbar", "sciatica", "vertebra", "neck")),
-    ("arm_wrist", ("arm", "elbow", "wrist", "hand", "finger", "thumb", "forearm")),
-    ("groin", ("groin", "adductor", "pubalgia", "hip", "pelvis", "abdomen", "hernia")),
-    ("thigh_front", ("thigh", "quadricep", "rectus femoris")),
-    ("hamstring", ("hamstring", "biceps femoris")),
-    ("knee", ("knee", "cruciate", "acl", "mcl", "lcl", "meniscus", "patella", "kneecap")),
+    ("knee", ("knee", "cruciate", "acl", "mcl", "lcl", "meniscus", "patella", "kneecap", "collateral ligament")),
+    ("ankle_foot", ("ankle", "foot", "feet", "toe", "heel", "metatarsal", "plantar", "instep", "syndesmosis", "syndesmotic")),
     ("calf", ("calf", "achilles", "soleus", "shin", "tibia", "fibula", "gastrocnemius")),
-    ("ankle_foot", ("ankle", "foot", "toe", "heel", "metatarsal", "plantar", "instep", "syndesmosis")),
+    ("hamstring", ("hamstring", "biceps femoris")),
+    ("thigh_front", ("thigh", "quadricep", "quadriceps", "rectus femoris", "dead leg")),
+    ("groin", ("groin", "adductor", "pubalgia", "pubic", "hip", "pelvis", "abdomen", "abdominal", "hernia", "inguinal")),
+    ("shoulder", ("shoulder", "collarbone", "clavicle", "acromioclavicular", "rotator cuff")),
+    ("chest_ribs", ("rib", "ribs", "chest", "pneumothorax", "lung", "sternum", "heart")),
+    ("back", ("back", "spine", "lumbar", "sciatica", "vertebra", "neck", "disc", "lumbago")),
+    ("arm_wrist", ("arm", "forearm", "elbow", "wrist", "hand", "finger", "thumb", "scaphoid", "metacarpal")),
+    ("head", ("head", "concussion", "nose", "jaw", "eye", "face", "facial", "cheek", "cheekbone", "skull", "tooth", "ear", "eardrum")),
 )
+
+_SYSTEMIC_ILLNESS_RE = re.compile(
+    r"\b(?:ill|illness|flu|influenza|virus|viral|fever|cold|corona|covid|sick|infection|tonsillitis|pneumonia|appendicitis|malaria|gastroenteritis|angina|bronchitis|stomach|intestinal|quarantine|angina)\b"
+)
+_SYSTEMIC_FITNESS_RE = re.compile(r"\b(?:fitness|fatigue|tired|exhaustion)\b")
+_SYSTEMIC_REST_RE = re.compile(r"\b(?:rest|knock-out rest)\b")
 
 
 def _classify_injury_reason(reason: str) -> tuple[str | None, str]:
-    """İngilizce sakatlık nedenini anatomi bölgesine veya sistemik kategoriye ayırır."""
-    low = reason.lower()
-    if any(k in low for k in ("ill", "flu", "virus", "fever", "cold", "corona", "covid", "sick", "infection")):
-        return None, "Hastalık"
-    if any(k in low for k in ("fitness", "fatigue", "tired")):
-        return None, "Kondisyon"
-    if any(k in low for k in ("rest", "knock-out rest")):
-        return None, "Dinlenme"
+    """İngilizce sakatlık nedenini kelime sınırıyla anatomi bölgesine veya sistemik kategoriye ayırır."""
+    low = reason.lower().strip()
+    if not low:
+        return "other", ""
+    # Check anatomical regions first with exact word boundaries so substrings (e.g. 'ear' in 'tear'/'heart', 'ill' in 'achilles') never misclassify.
     for region_id, keywords in _INJURY_REGION_KEYWORDS:
-        if any(kw in low for kw in keywords):
+        if any(re.search(rf"\b{re.escape(kw)}\b", low) for kw in keywords):
             return region_id, ""
+    if _SYSTEMIC_ILLNESS_RE.search(low):
+        return None, "Hastalık"
+    if _SYSTEMIC_FITNESS_RE.search(low):
+        return None, "Kondisyon"
+    if _SYSTEMIC_REST_RE.search(low):
+        return None, "Dinlenme"
     return "other", ""
+
+
+_INVALID_CLUB_NAMES = {"", "—", "-", "no club", "without club", "unknown", "career break", "retired"}
+
+
+def _clean_historical_club_display(
+    club_id: str,
+    raw_name: str,
+    clubs_by_id: dict[str, dict[str, Any]] | None = None,
+) -> tuple[str, str]:
+    name = raw_name.strip()
+    if club_id and clubs_by_id and club_id in clubs_by_id:
+        return club_id, str(clubs_by_id[club_id].get("name") or name)
+    return club_id, name
+
+
+def _resolve_club_at_date(
+    iso_date: str,
+    transfers: list[dict[str, Any]],
+    mv_points: list[dict[str, Any]],
+    default_club_id: str,
+    default_club_name: str,
+    clubs_by_id: dict[str, dict[str, Any]] | None = None,
+) -> tuple[str, str]:
+    """Oyuncunun verilen tarihteki (YYYY-MM-DD) gerçek kulübünü transfer/değer geçmişinden çözer."""
+    if not iso_date or iso_date == "—":
+        return default_club_id, default_club_name
+
+    dated_transfers = [
+        tr for tr in transfers
+        if isinstance(tr.get("transferDate"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", tr["transferDate"])
+    ]
+    dated_transfers.sort(key=lambda tr: tr["transferDate"])
+
+    if dated_transfers:
+        chosen_tr: dict[str, Any] | None = None
+        for tr in dated_transfers:
+            if tr["transferDate"] <= iso_date:
+                chosen_tr = tr
+            else:
+                break
+        if chosen_tr is not None:
+            to_name = str(chosen_tr.get("to") or "").strip()
+            if to_name.lower() not in _INVALID_CLUB_NAMES:
+                return _clean_historical_club_display(
+                    str(chosen_tr.get("toClubId") or ""),
+                    to_name,
+                    clubs_by_id,
+                )
+        elif iso_date < dated_transfers[0]["transferDate"]:
+            from_name = str(dated_transfers[0].get("from") or "").strip()
+            if from_name.lower() not in _INVALID_CLUB_NAMES:
+                return _clean_historical_club_display(
+                    str(dated_transfers[0].get("fromClubId") or ""),
+                    from_name,
+                    clubs_by_id,
+                )
+
+    dated_mv = [
+        pt for pt in mv_points
+        if isinstance(pt.get("recordedDate"), str)
+        and re.fullmatch(r"\d{4}-\d{2}-\d{2}", pt["recordedDate"])
+        and str(pt.get("club") or "").strip().lower() not in _INVALID_CLUB_NAMES
+    ]
+    dated_mv.sort(key=lambda pt: pt["recordedDate"])
+    if dated_mv:
+        best_mv: dict[str, Any] | None = None
+        for pt in dated_mv:
+            if pt["recordedDate"] <= iso_date:
+                best_mv = pt
+            else:
+                break
+        if best_mv is None:
+            best_mv = dated_mv[0]
+        return _clean_historical_club_display(
+            str(best_mv.get("clubId") or ""),
+            str(best_mv.get("club") or ""),
+            clubs_by_id,
+        )
+
+    return default_club_id, default_club_name
 
 
 def _apply_real_player_profile(
     p: dict[str, Any],
     raw_prof: dict[str, Any],
     clubs_by_norm: dict[str, str],
+    clubs_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> None:
     """Highlightly /players/{id} gerçek profil verilerini oyuncu kaydına uygular."""
     prof = raw_prof.get("profile") if isinstance(raw_prof.get("profile"), dict) else {}
@@ -952,6 +1043,9 @@ def _apply_real_player_profile(
         total_missed = 0
         total_cnt = 0
 
+        resolved_transfers = p.get("transfers") or []
+        resolved_mv = p.get("marketValueHistory") or []
+
         for inj in inj_raw:
             if not isinstance(inj, dict):
                 continue
@@ -965,6 +1059,29 @@ def _apply_real_player_profile(
             total_missed += missed
             total_cnt += 1
 
+            raw_inj_club = str(inj.get("club") or "").strip()
+            if raw_inj_club and raw_inj_club.lower() not in _INVALID_CLUB_NAMES:
+                inj_club_id, inj_club_name = _clean_historical_club_display(
+                    resolve_club_id(raw_inj_club, clubs_by_norm) or "",
+                    raw_inj_club,
+                    clubs_by_id,
+                )
+            else:
+                ref_iso = from_iso if from_iso != "—" else to_iso
+                if ref_iso == "—":
+                    season_str = str(inj.get("season") or "").strip()
+                    m_yr = re.match(r"^(\d{4})", season_str)
+                    if m_yr:
+                        ref_iso = f"{m_yr.group(1)}-09-01"
+                inj_club_id, inj_club_name = _resolve_club_at_date(
+                    ref_iso,
+                    resolved_transfers,
+                    resolved_mv,
+                    p["clubId"],
+                    p["clubName"],
+                    clubs_by_id,
+                )
+
             reg_id, sys_cat = _classify_injury_reason(raw_reason)
             if reg_id is None:
                 systemic.append({
@@ -974,8 +1091,8 @@ def _apply_real_player_profile(
                     "toDate": to_iso,
                     "days": days,
                     "missedGames": missed,
-                    "clubId": p["clubId"],
-                    "clubName": p["clubName"],
+                    "clubId": inj_club_id,
+                    "clubName": inj_club_name,
                 })
             else:
                 slot = anatomy[reg_id]
@@ -988,8 +1105,8 @@ def _apply_real_player_profile(
                     "toDate": to_iso,
                     "days": days,
                     "missedGames": missed,
-                    "clubId": p["clubId"],
-                    "clubName": p["clubName"],
+                    "clubId": inj_club_id,
+                    "clubName": inj_club_name,
                 })
 
         for slot in anatomy.values():
@@ -1042,6 +1159,7 @@ def _apply_real_player_statistics(
             "clubId": cid,
             "clubName": club_name,
             "competition": league,
+            "competitionType": str(item.get("type") or "").strip().lower(),
             "seasonRange": season,
             "games": games,
             "minutes": minutes,
@@ -2578,6 +2696,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
                 "clubId": p["clubId"],
                 "clubName": p["clubName"],
                 "competition": "Süper Lig",
+                "competitionType": "national league",
                 "seasonRange": "2026/27",
                 "games": p["gamesPlayed"],
                 "minutes": p["minutesPlayed"],
@@ -2587,7 +2706,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
             }
         ]
         if p["id"] in player_profiles_by_id:
-            _apply_real_player_profile(p, player_profiles_by_id[p["id"]], clubs_by_norm)
+            _apply_real_player_profile(p, player_profiles_by_id[p["id"]], clubs_by_norm, clubs_by_id)
         if p["id"] in player_stats_by_id:
             _apply_real_player_statistics(p, player_stats_by_id[p["id"]], clubs_by_norm)
         final_players.append(p)

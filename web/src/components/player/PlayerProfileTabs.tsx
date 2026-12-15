@@ -4,15 +4,18 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   Activity,
+  ArrowDown,
   ArrowRight,
   ArrowRightLeft,
+  ArrowUp,
+  ArrowUpDown,
   BarChart2,
   HeartPulse,
   Radio,
   ShieldAlert,
   TrendingUp,
 } from 'lucide-react';
-import type { Player } from '@/types/football';
+import type { Player, PlayerClubCareer } from '@/types/football';
 import {
   formatDateTr,
   formatMarketValue,
@@ -30,6 +33,82 @@ interface PlayerProfileTabsProps {
 }
 
 type ProfileTabId = 'overview' | 'performance' | 'market' | 'injuries';
+
+type CareerCategory = 'turkey' | 'europe' | 'foreign_league' | 'foreign_cup';
+type CareerFilter = 'all' | CareerCategory;
+type CareerSortKey =
+  | 'clubName'
+  | 'competition'
+  | 'seasonRange'
+  | 'games'
+  | 'minutes'
+  | 'goals'
+  | 'assists'
+  | 'avgRating';
+
+const CAREER_CAT_PRIORITY: Record<CareerCategory, number> = {
+  turkey: 0,
+  europe: 1,
+  foreign_league: 2,
+  foreign_cup: 3,
+};
+
+const CAREER_CAT_BADGE: Record<CareerCategory, { label: string; className: string }> = {
+  turkey: {
+    label: 'Türkiye',
+    className: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  },
+  europe: {
+    label: 'Avrupa',
+    className: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+  },
+  foreign_league: {
+    label: 'Yabancı Lig',
+    className: 'bg-slate-700/60 text-slate-300 border-slate-600/50',
+  },
+  foreign_cup: {
+    label: 'Yabancı Kupa',
+    className: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  },
+};
+
+function getCareerCategory(row: PlayerClubCareer): CareerCategory {
+  const comp = (row.competition || '').toLowerCase();
+  const ctype = (row.competitionType || '').toLowerCase();
+  if (
+    ctype === 'international competition' ||
+    /\b(uefa|champions league|europa league|conference league|club world cup|super cup|libertadores|concacaf|afc|caf|nations league|world cup|euro)\b/i.test(
+      comp
+    )
+  ) {
+    return 'europe';
+  }
+  if (
+    /(süper lig|super lig|türkiye kupas|turkiye kupas|tff|1\.lig|2\.lig|3\.lig|u19 süper lig|u21|türk)/i.test(
+      comp
+    ) ||
+    Boolean(row.clubId)
+  ) {
+    return 'turkey';
+  }
+  if (
+    ctype === 'national cup' ||
+    /\b(cup|kup|pokal|coupe|copa|beker|taça|taca|trofeo|shield|trophy|supercopa|supercoppa)\b/i.test(
+      comp
+    )
+  ) {
+    return 'foreign_cup';
+  }
+  return 'foreign_league';
+}
+
+function parseSeasonOrderKey(seasonRange: string): number {
+  const m = String(seasonRange || '').trim().match(/^(\d{2,4})/);
+  if (!m) return 0;
+  const num = Number(m[1]);
+  if (m[1].length >= 4) return num;
+  return (num >= 80 ? 1900 : 2000) + num;
+}
 
 function RadialMetricRing({
   label,
@@ -76,7 +155,99 @@ function RadialMetricRing({
 
 export function PlayerProfileTabs({ player, clubName }: PlayerProfileTabsProps) {
   const [activeTab, setActiveTab] = useState<ProfileTabId>('overview');
+  const [careerFilter, setCareerFilter] = useState<CareerFilter>('all');
+  const [careerSortKey, setCareerSortKey] = useState<CareerSortKey>('seasonRange');
+  const [careerSortDir, setCareerSortDir] = useState<'asc' | 'desc'>('desc');
   const isGoalkeeper = player.positionGroup === 'GK';
+
+  const handleCareerSort = (key: CareerSortKey) => {
+    if (key === careerSortKey) {
+      setCareerSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setCareerSortKey(key);
+      setCareerSortDir(key === 'clubName' || key === 'competition' ? 'asc' : 'desc');
+    }
+  };
+
+  const careerWithCategories = useMemo(
+    () =>
+      player.perClub.map((row) => ({
+        ...row,
+        _category: getCareerCategory(row),
+        _seasonOrder: parseSeasonOrderKey(row.seasonRange),
+      })),
+    [player.perClub]
+  );
+
+  const careerCounts = useMemo(() => {
+    const counts: Record<CareerFilter, number> = {
+      all: careerWithCategories.length,
+      turkey: 0,
+      europe: 0,
+      foreign_league: 0,
+      foreign_cup: 0,
+    };
+    for (const r of careerWithCategories) {
+      counts[r._category] += 1;
+    }
+    return counts;
+  }, [careerWithCategories]);
+
+  const sortedCareerRows = useMemo(() => {
+    const filtered =
+      careerFilter === 'all'
+        ? careerWithCategories
+        : careerWithCategories.filter((r) => r._category === careerFilter);
+
+    const mult = careerSortDir === 'asc' ? 1 : -1;
+    return [...filtered].sort((a, b) => {
+      let cmp = 0;
+      switch (careerSortKey) {
+        case 'clubName':
+          cmp = a.clubName.localeCompare(b.clubName, 'tr');
+          break;
+        case 'competition':
+          cmp =
+            CAREER_CAT_PRIORITY[a._category] - CAREER_CAT_PRIORITY[b._category] ||
+            a.competition.localeCompare(b.competition, 'tr');
+          break;
+        case 'seasonRange':
+          cmp = a._seasonOrder - b._seasonOrder;
+          break;
+        case 'games':
+          cmp = a.games - b.games;
+          break;
+        case 'minutes':
+          cmp = a.minutes - b.minutes;
+          break;
+        case 'goals':
+          cmp = a.goals - b.goals;
+          break;
+        case 'assists':
+          cmp = a.assists - b.assists;
+          break;
+        case 'avgRating':
+          cmp = a.avgRating - b.avgRating;
+          break;
+      }
+      if (cmp !== 0) return cmp * mult;
+      return b._seasonOrder - a._seasonOrder || b.games - a.games;
+    });
+  }, [careerWithCategories, careerFilter, careerSortKey, careerSortDir]);
+
+  const careerTotals = useMemo(
+    () =>
+      sortedCareerRows.reduce(
+        (acc, r) => ({
+          games: acc.games + r.games,
+          minutes: acc.minutes + r.minutes,
+          goals: acc.goals + r.goals,
+          assists: acc.assists + r.assists,
+        }),
+        { games: 0, minutes: 0, goals: 0, assists: 0 }
+      ),
+    [sortedCareerRows]
+  );
 
   const injurySummary = useMemo(() => {
     const regions = Object.values(player.injuries.anatomyRegions);
@@ -386,69 +557,170 @@ export function PlayerProfileTabs({ player, clubName }: PlayerProfileTabsProps) 
           </section>
 
           <section className="rounded-2xl border border-[#1F2937] bg-[#111827] overflow-hidden">
-            <div className="px-4 py-3.5 border-b border-[#1F2937]">
+            <div className="px-4 py-3.5 border-b border-[#1F2937] flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-sm sm:text-base font-bold text-slate-100">
                 Kulüp &amp; Turnuva Kariyer Özeti
               </h2>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    { id: 'all', label: 'Tümü' },
+                    { id: 'turkey', label: 'Türkiye' },
+                    { id: 'europe', label: 'Avrupa / Uluslararası' },
+                    { id: 'foreign_league', label: 'Yabancı Ligler' },
+                    { id: 'foreign_cup', label: 'Yabancı Kupalar' },
+                  ] as const
+                )
+                  .filter((btn) => btn.id === 'all' || careerCounts[btn.id] > 0)
+                  .map((btn) => {
+                    const active = careerFilter === btn.id;
+                    return (
+                      <button
+                        key={btn.id}
+                        type="button"
+                        onClick={() => setCareerFilter(btn.id)}
+                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                          active
+                            ? 'bg-cyan-500/20 border-cyan-500/50 text-cyan-200'
+                            : 'bg-[#090D16] border-[#1F2937] text-slate-400 hover:text-slate-200 hover:border-slate-600'
+                        }`}
+                      >
+                        <span>{btn.label}</span>
+                        <span className="tabular-nums text-[10px] opacity-80">
+                          ({careerCounts[btn.id]})
+                        </span>
+                      </button>
+                    );
+                  })}
+              </div>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#090D16]/80 text-[11px] uppercase text-slate-400 border-b border-[#1F2937]">
                   <tr>
-                    <th className="px-4 py-2.5">Kulüp</th>
-                    <th className="px-3 py-2.5">Turnuva</th>
-                    <th className="px-3 py-2.5">Dönem</th>
-                    <th className="px-3 py-2.5 text-center">Maç</th>
-                    <th className="px-3 py-2.5 text-right">Dakika</th>
-                    <th className="px-3 py-2.5 text-center">Gol</th>
-                    <th className="px-3 py-2.5 text-center">Asist</th>
-                    <th className="px-4 py-2.5 text-right">Ort. Reyting</th>
+                    {(
+                      [
+                        { key: 'clubName', label: 'Kulüp', align: 'left', pad: 'px-4 py-2.5' },
+                        { key: 'competition', label: 'Turnuva', align: 'left', pad: 'px-3 py-2.5' },
+                        { key: 'seasonRange', label: 'Dönem', align: 'left', pad: 'px-3 py-2.5' },
+                        { key: 'games', label: 'Maç', align: 'center', pad: 'px-3 py-2.5' },
+                        { key: 'minutes', label: 'Dakika', align: 'right', pad: 'px-3 py-2.5' },
+                        { key: 'goals', label: 'Gol', align: 'center', pad: 'px-3 py-2.5' },
+                        { key: 'assists', label: 'Asist', align: 'center', pad: 'px-3 py-2.5' },
+                        { key: 'avgRating', label: 'Ort. Reyting', align: 'right', pad: 'px-4 py-2.5' },
+                      ] as const
+                    ).map((col) => {
+                      const active = careerSortKey === col.key;
+                      const alignClass =
+                        col.align === 'center'
+                          ? 'justify-center'
+                          : col.align === 'right'
+                            ? 'justify-end'
+                            : 'justify-start';
+                      return (
+                        <th key={col.key} className={col.pad}>
+                          <button
+                            type="button"
+                            onClick={() => handleCareerSort(col.key)}
+                            className={`inline-flex w-full items-center gap-1 ${alignClass} font-semibold hover:text-cyan-300 transition-colors ${
+                              active ? 'text-cyan-300' : 'text-slate-400'
+                            }`}
+                          >
+                            <span>{col.label}</span>
+                            {active ? (
+                              careerSortDir === 'asc' ? (
+                                <ArrowUp className="w-3 h-3 shrink-0" />
+                              ) : (
+                                <ArrowDown className="w-3 h-3 shrink-0" />
+                              )
+                            ) : (
+                              <ArrowUpDown className="w-3 h-3 shrink-0 opacity-40" />
+                            )}
+                          </button>
+                        </th>
+                      );
+                    })}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#1F2937]/70">
-                  {player.perClub.map((c, idx) => (
-                    <tr key={`pc-${idx}`} className="hover:bg-[#1E293B]/60">
-                      <td className="px-4 py-2.5">
-                        {c.clubId ? (
-                          <Link
-                            href={`/clubs/${c.clubId}`}
-                            className="inline-flex items-center gap-2 font-semibold text-slate-100 hover:text-cyan-300"
-                          >
-                            <ClubBadge clubId={c.clubId} size="xs" />
-                            <span>{c.clubName}</span>
-                          </Link>
-                        ) : (
-                          <span className="font-semibold text-slate-200">{c.clubName}</span>
-                        )}
-                      </td>
-                      <td className="px-3 py-2.5 text-slate-300">{c.competition}</td>
-                      <td className="px-3 py-2.5 tabular-nums text-slate-400">{c.seasonRange}</td>
-                      <td className="px-3 py-2.5 text-center tabular-nums text-slate-200">{c.games}</td>
-                      <td className="px-3 py-2.5 text-right tabular-nums text-slate-400">
-                        {c.minutes}&apos;
-                      </td>
-                      <td className="px-3 py-2.5 text-center tabular-nums text-emerald-400 font-semibold">
-                        {c.goals}
-                      </td>
-                      <td className="px-3 py-2.5 text-center tabular-nums text-cyan-300 font-semibold">
-                        {c.assists}
-                      </td>
-                      <td className="px-4 py-2.5 text-right">
-                        {c.avgRating > 0 ? (
-                          <span
-                            className={`tabular-nums inline-block rounded border px-1.5 py-0.5 text-[11px] font-bold ${getRatingBadgeClass(
-                              c.avgRating
-                            )}`}
-                          >
-                            {formatRating(c.avgRating)}
-                          </span>
-                        ) : (
-                          <span className="text-slate-500">—</span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
+                  {sortedCareerRows.map((c, idx) => {
+                    const badge = CAREER_CAT_BADGE[c._category];
+                    return (
+                      <tr key={`pc-${idx}`} className="hover:bg-[#1E293B]/60">
+                        <td className="px-4 py-2.5">
+                          {c.clubId ? (
+                            <Link
+                              href={`/clubs/${c.clubId}`}
+                              className="inline-flex items-center gap-2 font-semibold text-slate-100 hover:text-cyan-300"
+                            >
+                              <ClubBadge clubId={c.clubId} size="xs" />
+                              <span>{c.clubName}</span>
+                            </Link>
+                          ) : (
+                            <span className="font-semibold text-slate-200">{c.clubName}</span>
+                          )}
+                        </td>
+                        <td className="px-3 py-2.5 text-slate-300">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span>{c.competition}</span>
+                            <span
+                              className={`rounded border px-1.5 py-0.5 text-[9.5px] font-semibold leading-none ${badge.className}`}
+                            >
+                              {badge.label}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="px-3 py-2.5 tabular-nums text-slate-400">{c.seasonRange}</td>
+                        <td className="px-3 py-2.5 text-center tabular-nums text-slate-200">{c.games}</td>
+                        <td className="px-3 py-2.5 text-right tabular-nums text-slate-400">
+                          {c.minutes}&apos;
+                        </td>
+                        <td className="px-3 py-2.5 text-center tabular-nums text-emerald-400 font-semibold">
+                          {c.goals}
+                        </td>
+                        <td className="px-3 py-2.5 text-center tabular-nums text-cyan-300 font-semibold">
+                          {c.assists}
+                        </td>
+                        <td className="px-4 py-2.5 text-right">
+                          {c.avgRating > 0 ? (
+                            <span
+                              className={`tabular-nums inline-block rounded border px-1.5 py-0.5 text-[11px] font-bold ${getRatingBadgeClass(
+                                c.avgRating
+                              )}`}
+                            >
+                              {formatRating(c.avgRating)}
+                            </span>
+                          ) : (
+                            <span className="text-slate-500">—</span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
+                {sortedCareerRows.length > 0 && (
+                  <tfoot className="bg-[#090D16]/70 border-t border-[#1F2937] text-xs font-bold">
+                    <tr>
+                      <td colSpan={3} className="px-4 py-2.5 text-slate-300">
+                        Filtrelenen Toplam
+                      </td>
+                      <td className="px-3 py-2.5 text-center tabular-nums text-slate-100">
+                        {careerTotals.games}
+                      </td>
+                      <td className="px-3 py-2.5 text-right tabular-nums text-slate-300">
+                        {careerTotals.minutes}&apos;
+                      </td>
+                      <td className="px-3 py-2.5 text-center tabular-nums text-emerald-400">
+                        {careerTotals.goals}
+                      </td>
+                      <td className="px-3 py-2.5 text-center tabular-nums text-cyan-300">
+                        {careerTotals.assists}
+                      </td>
+                      <td className="px-4 py-2.5 text-right text-slate-500">—</td>
+                    </tr>
+                  </tfoot>
+                )}
               </table>
             </div>
           </section>

@@ -200,6 +200,7 @@ export interface PlayerClubCareer {
   clubId: string;
   clubName: string;
   competition: string;
+  competitionType?: string;
   seasonRange: string;
   games: number;
   minutes: number;

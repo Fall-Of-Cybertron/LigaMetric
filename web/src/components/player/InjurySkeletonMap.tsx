@@ -440,13 +440,17 @@ export function InjurySkeletonMap({ injuries, playerName }: InjurySkeletonMapPro
                         </td>
                         <td className="px-3 py-2.5 font-medium text-slate-100">{rec.reason}</td>
                         <td className="px-3 py-2.5 whitespace-nowrap">
-                          <Link
-                            href={`/clubs/${rec.clubId}`}
-                            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300"
-                          >
-                            <ClubBadge clubId={rec.clubId} size="xs" />
-                            <span>{rec.clubName}</span>
-                          </Link>
+                          {rec.clubId ? (
+                            <Link
+                              href={`/clubs/${rec.clubId}`}
+                              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300"
+                            >
+                              <ClubBadge clubId={rec.clubId} size="xs" />
+                              <span>{rec.clubName}</span>
+                            </Link>
+                          ) : (
+                            <span className="text-slate-300">{rec.clubName}</span>
+                          )}
                         </td>
                         <td className="px-3 py-2.5 text-right tabular-nums text-amber-300 font-semibold">
                           {rec.days}g
@@ -488,12 +492,16 @@ export function InjurySkeletonMap({ injuries, playerName }: InjurySkeletonMapPro
                     <span className="tabular-nums text-slate-400">
                       ({formatDateTr(sys.fromDate)} · {sys.days}g · {sys.missedGames} maç)
                     </span>
-                    <Link
-                      href={`/clubs/${sys.clubId}`}
-                      className="text-cyan-400 hover:text-cyan-300 text-[11px] underline-offset-2 hover:underline"
-                    >
-                      {sys.clubName}
-                    </Link>
+                    {sys.clubId ? (
+                      <Link
+                        href={`/clubs/${sys.clubId}`}
+                        className="text-cyan-400 hover:text-cyan-300 text-[11px] underline-offset-2 hover:underline"
+                      >
+                        {sys.clubName}
+                      </Link>
+                    ) : (
+                      <span className="text-slate-400 text-[11px]">{sys.clubName}</span>
+                    )}
                   </div>
                 ))}
               </div>
