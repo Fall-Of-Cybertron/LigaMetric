@@ -34,7 +34,7 @@ interface PlayerProfileTabsProps {
 
 type ProfileTabId = 'overview' | 'performance' | 'market' | 'injuries';
 
-type CareerCategory = 'turkey' | 'europe' | 'foreign_league' | 'foreign_cup';
+type CareerCategory = 'league' | 'cup' | 'international';
 type CareerFilter = 'all' | CareerCategory;
 type CareerSortKey =
   | 'clubName'
@@ -47,28 +47,23 @@ type CareerSortKey =
   | 'avgRating';
 
 const CAREER_CAT_PRIORITY: Record<CareerCategory, number> = {
-  turkey: 0,
-  europe: 1,
-  foreign_league: 2,
-  foreign_cup: 3,
+  league: 0,
+  cup: 1,
+  international: 2,
 };
 
 const CAREER_CAT_BADGE: Record<CareerCategory, { label: string; className: string }> = {
-  turkey: {
-    label: 'Türkiye',
+  league: {
+    label: 'Lig',
     className: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   },
-  europe: {
-    label: 'Avrupa',
-    className: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-  },
-  foreign_league: {
-    label: 'Yabancı Lig',
-    className: 'bg-slate-700/60 text-slate-300 border-slate-600/50',
-  },
-  foreign_cup: {
-    label: 'Yabancı Kupa',
+  cup: {
+    label: 'Kupa',
     className: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  },
+  international: {
+    label: 'Avrupa / Uluslararası',
+    className: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
   },
 };
 
@@ -81,25 +76,17 @@ function getCareerCategory(row: PlayerClubCareer): CareerCategory {
       comp
     )
   ) {
-    return 'europe';
-  }
-  if (
-    /(süper lig|super lig|türkiye kupas|turkiye kupas|tff|1\.lig|2\.lig|3\.lig|u19 süper lig|u21|türk)/i.test(
-      comp
-    ) ||
-    Boolean(row.clubId)
-  ) {
-    return 'turkey';
+    return 'international';
   }
   if (
     ctype === 'national cup' ||
-    /\b(cup|kup|pokal|coupe|copa|beker|taça|taca|trofeo|shield|trophy|supercopa|supercoppa)\b/i.test(
+    /\b(cup|kupa|kupasi|kupası|pokal|coupe|copa|beker|taça|taca|trofeo|shield|trophy|supercopa|supercoppa)\b/i.test(
       comp
     )
   ) {
-    return 'foreign_cup';
+    return 'cup';
   }
-  return 'foreign_league';
+  return 'league';
 }
 
 function parseSeasonOrderKey(seasonRange: string): number {
@@ -182,10 +169,9 @@ export function PlayerProfileTabs({ player, clubName }: PlayerProfileTabsProps) 
   const careerCounts = useMemo(() => {
     const counts: Record<CareerFilter, number> = {
       all: careerWithCategories.length,
-      turkey: 0,
-      europe: 0,
-      foreign_league: 0,
-      foreign_cup: 0,
+      league: 0,
+      cup: 0,
+      international: 0,
     };
     for (const r of careerWithCategories) {
       counts[r._category] += 1;
@@ -566,10 +552,9 @@ export function PlayerProfileTabs({ player, clubName }: PlayerProfileTabsProps) 
                 {(
                   [
                     { id: 'all', label: 'Tümü' },
-                    { id: 'turkey', label: 'Türkiye' },
-                    { id: 'europe', label: 'Avrupa / Uluslararası' },
-                    { id: 'foreign_league', label: 'Yabancı Ligler' },
-                    { id: 'foreign_cup', label: 'Yabancı Kupalar' },
+                    { id: 'league', label: 'Ulusal Ligler' },
+                    { id: 'cup', label: 'Ulusal Kupalar' },
+                    { id: 'international', label: 'Avrupa / Uluslararası' },
                   ] as const
                 )
                   .filter((btn) => btn.id === 'all' || careerCounts[btn.id] > 0)
