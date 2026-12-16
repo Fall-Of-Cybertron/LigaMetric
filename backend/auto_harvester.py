@@ -58,7 +58,7 @@ def list_harvest_progress() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]
 
     finished_by_id: dict[int, dict[str, Any]] = {}
     if matches_dir.exists():
-        for fpath in sorted(matches_dir.glob("*.json")):
+        for fpath in sorted(matches_dir.glob("matches_173537_*.json")):
             raw = json.loads(fpath.read_text(encoding="utf-8"))
             for m in unwrap_data(raw):
                 if isinstance(m, dict) and m.get("id") is not None:

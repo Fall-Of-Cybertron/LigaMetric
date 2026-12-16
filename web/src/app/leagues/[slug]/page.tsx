@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import {
   Calendar,
   CheckCircle2,
@@ -13,13 +13,14 @@ import {
 import { getLeagueBySlug } from '@/lib/leagues';
 import { getLeagueSummaryFromTurso } from '@/lib/turso-leagues';
 import { formatDateTr } from '@/lib/format';
+import { SuperLigHomeView } from '@/components/home/SuperLigHomeView';
 
 export const revalidate = 300;
 
 export default async function LeagueHubPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
   if (slug === 'super-lig') {
-    redirect('/');
+    return <SuperLigHomeView />;
   }
 
   const league = getLeagueBySlug(slug);
@@ -106,7 +107,7 @@ export default async function LeagueHubPage({ params }: { params: { slug: string
             durumu, fikstür ve gol krallığı verileri burada otomatik yayınlanır.
           </p>
           <Link
-            href="/"
+            href="/leagues/super-lig"
             className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-[#090D16] px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-[#111827]"
           >
             Süper Lig Ana Sayfasına Dön →

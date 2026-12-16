@@ -13,7 +13,7 @@ export function MobileBottomNav({ onOpenSearch }: MobileBottomNavProps) {
   const pathname = usePathname();
 
   const items = [
-    { href: '/', label: 'Genel Bakış', icon: Home },
+    { href: '/leagues/super-lig', label: 'Genel Bakış', icon: Home },
     { href: '/standings', label: 'Puan Durumu', icon: Trophy },
     { href: '/matches', label: 'Fikstür & Maçlar', icon: Swords },
     { href: '/market-and-predictions', label: 'Piyasa & Analiz', icon: TrendingUp },
@@ -28,7 +28,9 @@ export function MobileBottomNav({ onOpenSearch }: MobileBottomNavProps) {
         {items.map((item) => {
           const Icon = item.icon;
           const active =
-            item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
+            item.href === '/leagues/super-lig'
+              ? pathname === '/leagues/super-lig' || pathname === '/'
+              : pathname?.startsWith(item.href);
           return (
             <Link
               key={item.href}

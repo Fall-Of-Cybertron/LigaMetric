@@ -1410,6 +1410,8 @@ def merge_bronze_into_gold() -> dict[str, int]:
     """Bronze klasöründeki gerçek Highlightly verilerini web/src/data Gold JSON dosyalarına işler."""
     from media_enrichment import extract_youtube_id, load_media_cache, save_media_cache
 
+    SUPER_LIG_ID = "173537"
+
     standings_path = GOLD_DIR / "standings.json"
     clubs_path = GOLD_DIR / "clubs.json"
     players_path = GOLD_DIR / "players.json"
@@ -1482,7 +1484,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
     hist_trends_by_club: dict[str, dict[str, dict[str, Any]]] = {}
 
     if standings_dir.exists():
-        all_standing_files = sorted(standings_dir.glob("*.json"))
+        all_standing_files = sorted(standings_dir.glob(f"standings_{SUPER_LIG_ID}_*.json"))
         for sf in all_standing_files:
             year_match = re.search(r"_(202[0-5])_", sf.name)
             if not year_match:
@@ -1629,7 +1631,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
     hl_clips_by_pair: dict[tuple[str, str], list[dict[str, str]]] = {}
     highlights_dir = BRONZE_DIR / "highlights"
     if highlights_dir.exists():
-        for fpath in sorted(highlights_dir.glob("*.json")):
+        for fpath in sorted(highlights_dir.glob(f"highlights_{SUPER_LIG_ID}_*.json")):
             raw = json.loads(fpath.read_text(encoding="utf-8"))
             for hl in unwrap_data(raw):
                 if not isinstance(hl, dict):
@@ -1669,14 +1671,31 @@ def merge_bronze_into_gold() -> dict[str, int]:
 
     details_dir = BRONZE_DIR / "match_details"
     lineups_dir = BRONZE_DIR / "lineups"
+    matches_dir = BRONZE_DIR / "matches"
+
+    # Yalnızca Süper Lig (173537) maç ID'lerini whitelist'e al; başka liglerin match/lineup dosyalarını asla karıştırma
+    super_lig_match_ids: set[int] = set()
+    if matches_dir.exists():
+        for fpath in sorted(matches_dir.glob(f"matches_{SUPER_LIG_ID}_*.json")):
+            raw = json.loads(fpath.read_text(encoding="utf-8"))
+            for m in unwrap_data(raw):
+                if isinstance(m, dict) and m.get("id") is not None:
+                    lg_id = (m.get("league") or {}).get("id")
+                    if lg_id is None or str(lg_id) == SUPER_LIG_ID:
+                        super_lig_match_ids.add(int(m["id"]))
 
     detail_by_api_id: dict[int, dict[str, Any]] = {}
     if details_dir.exists():
         for fpath in sorted(details_dir.glob("*.json")):
+            m_id_hint = re.search(r"match_(\d+)\.json$", fpath.name)
+            if m_id_hint and super_lig_match_ids and int(m_id_hint.group(1)) not in super_lig_match_ids:
+                continue
             raw = json.loads(fpath.read_text(encoding="utf-8"))
             for dm in unwrap_data(raw):
                 if isinstance(dm, dict) and dm.get("id") is not None:
-                    detail_by_api_id[int(dm["id"])] = dm
+                    mid_int = int(dm["id"])
+                    if not super_lig_match_ids or mid_int in super_lig_match_ids:
+                        detail_by_api_id[mid_int] = dm
 
     lineup_by_api_id: dict[int, dict[str, Any]] = {}
     if lineups_dir.exists():
@@ -1685,6 +1704,8 @@ def merge_bronze_into_gold() -> dict[str, int]:
             if not m:
                 continue
             api_mid = int(m.group(1))
+            if super_lig_match_ids and api_mid not in super_lig_match_ids:
+                continue
             raw = json.loads(fpath.read_text(encoding="utf-8"))
             if isinstance(raw, dict):
                 lineup_by_api_id[api_mid] = raw
@@ -1824,7 +1845,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
                 continue
             raw_tname = str(tblock.get("name") or "")
             cid = resolve_club_id(raw_tname, clubs_by_norm)
-            if not cid:
+            if not cid or (active_super_lig_ids and cid not in active_super_lig_ids):
                 continue
             if tblock.get("initialLineup"):
                 clubs_with_real_lineups.add(cid)
@@ -1867,11 +1888,10 @@ def merge_bronze_into_gold() -> dict[str, int]:
     for rec in real_players_by_id.values():
         _resolve_photo_url(rec)
 
-    # 4) Load ALL real Finished matches from bronze/matches/*.json
+    # 4) Load ALL real Finished matches from bronze/matches/matches_173537_*.json
     all_raw_matches: dict[int, dict[str, Any]] = {}
-    matches_dir = BRONZE_DIR / "matches"
     if matches_dir.exists():
-        for fpath in sorted(matches_dir.glob("*.json")):
+        for fpath in sorted(matches_dir.glob(f"matches_{SUPER_LIG_ID}_*.json")):
             raw = json.loads(fpath.read_text(encoding="utf-8"))
             for m in unwrap_data(raw):
                 if isinstance(m, dict) and m.get("id") is not None:
@@ -2954,7 +2974,7 @@ def merge_bronze_into_gold() -> dict[str, int]:
     upcoming_by_id: dict[int, dict[str, Any]] = {}
     matches_bronze_dir = BRONZE_DIR / "matches"
     if matches_bronze_dir.exists():
-        for fpath in sorted(matches_bronze_dir.glob("*.json")):
+        for fpath in sorted(matches_bronze_dir.glob(f"matches_{SUPER_LIG_ID}_*.json")):
             try:
                 raw_m = json.loads(fpath.read_text(encoding="utf-8"))
             except Exception:

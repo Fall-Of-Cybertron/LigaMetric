@@ -15,7 +15,7 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Genel Bakış', icon: Activity },
+  { href: '/leagues/super-lig', label: 'Genel Bakış', icon: Activity },
   { href: '/standings', label: 'Puan Durumu', icon: Trophy },
   { href: '/matches', label: 'Fikstür & Maçlar', icon: Swords },
   { href: '/market-and-predictions', label: 'Piyasa & Analiz', icon: TrendingUp },
@@ -24,14 +24,16 @@ const NAV_ITEMS = [
 export function Navbar({ onOpenSearch }: NavbarProps) {
   const pathname = usePathname();
   const { lang, setLang } = useLanguage();
-  const isLeagueSubPage = Boolean(pathname?.startsWith('/leagues/'));
+  const isOtherLeaguePage = Boolean(
+    pathname?.startsWith('/leagues/') && pathname !== '/leagues/super-lig'
+  );
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#1F2937] bg-[#090D16]/90 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-3 sm:px-6">
         <div className="flex h-14 items-center justify-between gap-3">
           <div className="flex items-center gap-6">
-            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            <Link href="/leagues/super-lig" className="flex items-center gap-2.5 group shrink-0">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 text-[#090D16] font-black text-sm shadow-[0_0_16px_rgba(6,182,212,0.35)]">
                 LM
               </div>
@@ -49,8 +51,8 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active =
-                  item.href === '/'
-                    ? pathname === '/'
+                  item.href === '/leagues/super-lig'
+                    ? pathname === '/leagues/super-lig' || pathname === '/'
                     : pathname?.startsWith(item.href);
                 return (
                   <Link
@@ -120,8 +122,8 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             Ligler:
           </span>
           {ENABLED_LEAGUES.map((lg) => {
-            const href = lg.primary ? '/' : `/leagues/${lg.slug}`;
-            const active = lg.primary ? !isLeagueSubPage : pathname === `/leagues/${lg.slug}`;
+            const href = `/leagues/${lg.slug}`;
+            const active = lg.primary ? !isOtherLeaguePage : pathname === href;
             return (
               <Link
                 key={lg.slug}
@@ -140,7 +142,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
         </div>
 
         {/* 18-Club Quick Crest Ribbon (Süper Lig active views) */}
-        {!isLeagueSubPage && (
+        {!isOtherLeaguePage && (
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2 border-t border-[#1F2937]/50">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 shrink-0 pr-1">
               Kulüpler:

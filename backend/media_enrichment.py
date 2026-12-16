@@ -427,7 +427,7 @@ def resolve_tr_open_highlights(
     hl_clips_by_pair: dict[tuple[str, str], list[dict[str, str]]] = {}
     highlights_dir = BRONZE_DIR / "highlights"
     if highlights_dir.exists():
-        for fpath in sorted(highlights_dir.glob("*.json")):
+        for fpath in sorted(highlights_dir.glob("highlights_173537_*.json")):
             raw = json.loads(fpath.read_text(encoding="utf-8"))
             for hl in _unwrap_data(raw):
                 if not isinstance(hl, dict):

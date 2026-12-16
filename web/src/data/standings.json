@@ -1,291 +1,167 @@
 {
   "season": "2026/27",
-  "currentRound": 23,
-  "updatedAt": "2026-12-16T03:16:21.852026+03:00",
+  "currentRound": 15,
+  "updatedAt": "2026-12-16T12:25:59.429352+03:00",
   "standings": [
     {
       "rank": 1,
-      "clubId": "monaco",
-      "clubName": "Monaco",
-      "shortName": "MON",
-      "logo": "https://highlightly.net/soccer/images/teams/78225.png",
+      "clubId": "galatasaray",
+      "clubName": "Galatasaray",
+      "shortName": "GS",
+      "logo": "https://highlightly.net/soccer/images/teams/549679.png",
       "overall": {
-        "played": 5,
-        "won": 4,
-        "drawn": 1,
-        "lost": 0,
-        "goalsFor": 12,
-        "goalsAgainst": 5,
-        "goalDifference": 7,
-        "points": 13
+        "played": 15,
+        "won": 12,
+        "drawn": 2,
+        "lost": 1,
+        "goalsFor": 37,
+        "goalsAgainst": 19,
+        "goalDifference": 18,
+        "points": 38
       },
       "home": {
-        "played": 2,
-        "won": 2,
-        "drawn": 0,
-        "lost": 0,
-        "goalsFor": 5,
-        "goalsAgainst": 0,
-        "goalDifference": 5,
-        "points": 6
-      },
-      "away": {
-        "played": 3,
-        "won": 2,
+        "played": 8,
+        "won": 7,
         "drawn": 1,
         "lost": 0,
-        "goalsFor": 7,
-        "goalsAgainst": 5,
-        "goalDifference": 2,
-        "points": 7
+        "goalsFor": 20,
+        "goalsAgainst": 12,
+        "goalDifference": 8,
+        "points": 22
+      },
+      "away": {
+        "played": 7,
+        "won": 5,
+        "drawn": 1,
+        "lost": 1,
+        "goalsFor": 17,
+        "goalsAgainst": 7,
+        "goalDifference": 10,
+        "points": 16
       },
       "form": [
-        "L",
-        "D",
         "W",
+        "W",
+        "D",
         "W",
         "W"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-rennes-fc-monaco-r14",
-          "result": "L",
-          "opponentClubId": "rennes-fc",
-          "opponentName": "Rennes FC",
-          "score": "4-2",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-brighton-monaco-r5",
-          "result": "D",
-          "opponentClubId": "brighton",
-          "opponentName": "Brighton",
-          "score": "2-2",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-monaco-angers-r13",
+          "matchId": "hl-eyupspor-galatasaray-r15",
           "result": "W",
-          "opponentClubId": "angers",
-          "opponentName": "Angers",
+          "opponentClubId": "eyupspor",
+          "opponentName": "Eyüpspor",
+          "score": "0-4",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-galatasaray-rizespor-r14",
+          "result": "W",
+          "opponentClubId": "rizespor",
+          "opponentName": "Çaykur Rizespor",
+          "score": "3-2",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-besiktas-galatasaray-r13",
+          "result": "D",
+          "opponentClubId": "besiktas",
+          "opponentName": "Beşiktaş",
+          "score": "1-1",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-galatasaray-samsunspor-r12",
+          "result": "W",
+          "opponentClubId": "samsunspor",
+          "opponentName": "Samsunspor",
           "score": "2-1",
           "isHome": true
         },
         {
-          "matchId": "hl-lyon-monaco-r12",
+          "matchId": "hl-galatasaray-amed-r11",
           "result": "W",
-          "opponentClubId": "lyon",
-          "opponentName": "Lyon",
-          "score": "1-3",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-heart-of-midlothian-monaco-r4",
-          "result": "W",
-          "opponentClubId": "heart-of-midlothian",
-          "opponentName": "Heart of Midlothian",
-          "score": "2-3",
-          "isHome": false
+          "opponentClubId": "amed",
+          "opponentName": "Amed SK",
+          "score": "4-3",
+          "isHome": true
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 1,
+          "points": 102,
+          "goalsFor": 92,
+          "goalsAgainst": 26,
+          "ppg": 2.68,
+          "xgDiff": 5.3
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 1,
+          "points": 92,
+          "goalsFor": 89,
+          "goalsAgainst": 31,
+          "ppg": 2.63,
+          "xgDiff": 4.6
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 1,
+          "points": 77,
+          "goalsFor": 77,
+          "goalsAgainst": 30,
+          "ppg": 2.26,
+          "xgDiff": 3.8
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 1,
-          "points": 13,
-          "goalsFor": 12,
-          "goalsAgainst": 5,
-          "ppg": 2.6,
-          "xgDiff": 1.1
+          "points": 38,
+          "goalsFor": 37,
+          "goalsAgainst": 19,
+          "ppg": 2.53,
+          "xgDiff": 2.7
         }
       ]
     },
     {
       "rank": 2,
-      "clubId": "st.-truiden",
-      "clubName": "St. Truiden",
-      "shortName": "ST.",
-      "logo": "https://highlightly.net/soccer/images/teams/626269.png",
-      "overall": {
-        "played": 5,
-        "won": 4,
-        "drawn": 1,
-        "lost": 0,
-        "goalsFor": 8,
-        "goalsAgainst": 1,
-        "goalDifference": 7,
-        "points": 13
-      },
-      "home": {
-        "played": 3,
-        "won": 2,
-        "drawn": 1,
-        "lost": 0,
-        "goalsFor": 5,
-        "goalsAgainst": 1,
-        "goalDifference": 4,
-        "points": 7
-      },
-      "away": {
-        "played": 2,
-        "won": 2,
-        "drawn": 0,
-        "lost": 0,
-        "goalsFor": 3,
-        "goalsAgainst": 0,
-        "goalDifference": 3,
-        "points": 6
-      },
-      "form": [
-        "W",
-        "W",
-        "D",
-        "W",
-        "W"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-st.-truiden-ajax-r5",
-          "result": "W",
-          "opponentClubId": "ajax",
-          "opponentName": "Ajax",
-          "score": "2-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-hnk-hajduk-split-st.-truiden-r4",
-          "result": "W",
-          "opponentClubId": "hnk-hajduk-split",
-          "opponentName": "HNK Hajduk Split",
-          "score": "0-2",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-st.-truiden-brann-r3",
-          "result": "D",
-          "opponentClubId": "brann",
-          "opponentName": "Brann",
-          "score": "1-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fc-midtjylland-st.-truiden-r2",
-          "result": "W",
-          "opponentClubId": "fc-midtjylland",
-          "opponentName": "FC Midtjylland",
-          "score": "0-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-st.-truiden-saburtalo-r1",
-          "result": "W",
-          "opponentClubId": "saburtalo",
-          "opponentName": "Saburtalo",
-          "score": "2-0",
-          "isHome": true
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 2,
-          "points": 13,
-          "goalsFor": 8,
-          "goalsAgainst": 1,
-          "ppg": 2.6,
-          "xgDiff": 1.1
-        }
-      ]
-    },
-    {
-      "rank": 3,
       "clubId": "trabzonspor",
       "clubName": "Trabzonspor",
       "shortName": "TS",
       "logo": "https://highlightly.net/soccer/images/teams/850082.png",
       "overall": {
-        "played": 5,
-        "won": 4,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 10,
-        "goalsAgainst": 4,
-        "goalDifference": 6,
-        "points": 12
+        "played": 15,
+        "won": 11,
+        "drawn": 1,
+        "lost": 3,
+        "goalsFor": 32,
+        "goalsAgainst": 11,
+        "goalDifference": 21,
+        "points": 34
       },
       "home": {
-        "played": 3,
-        "won": 2,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 4,
-        "goalsAgainst": 1,
-        "goalDifference": 3,
-        "points": 6
-      },
-      "away": {
-        "played": 2,
-        "won": 2,
+        "played": 7,
+        "won": 7,
         "drawn": 0,
         "lost": 0,
-        "goalsFor": 6,
-        "goalsAgainst": 3,
+        "goalsFor": 19,
+        "goalsAgainst": 1,
+        "goalDifference": 18,
+        "points": 21
+      },
+      "away": {
+        "played": 8,
+        "won": 4,
+        "drawn": 1,
+        "lost": 3,
+        "goalsFor": 13,
+        "goalsAgainst": 10,
         "goalDifference": 3,
-        "points": 6
+        "points": 13
       },
       "form": [
         "L",
@@ -304,14 +180,6 @@
           "isHome": false
         },
         {
-          "matchId": "hl-trabzonspor-fk-jablonec-r5",
-          "result": "W",
-          "opponentClubId": "fk-jablonec",
-          "opponentName": "FK Jablonec",
-          "score": "2-0",
-          "isHome": true
-        },
-        {
           "matchId": "hl-trabzonspor-corumspor-r14",
           "result": "W",
           "opponentClubId": "corumspor",
@@ -328,11 +196,19 @@
           "isHome": false
         },
         {
-          "matchId": "hl-cska-sofia-trabzonspor-r4",
+          "matchId": "hl-trabzonspor-eyupspor-r12",
           "result": "W",
-          "opponentClubId": "cska-sofia",
-          "opponentName": "CSKA Sofia",
-          "score": "1-2",
+          "opponentClubId": "eyupspor",
+          "opponentName": "Eyüpspor",
+          "score": "1-0",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-alanyaspor-trabzonspor-r11",
+          "result": "W",
+          "opponentClubId": "alanyaspor",
+          "opponentName": "Alanyaspor",
+          "score": "0-2",
           "isHome": false
         }
       ],
@@ -365,717 +241,841 @@
           "xgDiff": 1.8
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
+          "rank": 2,
+          "points": 34,
+          "goalsFor": 32,
+          "goalsAgainst": 11,
+          "ppg": 2.27,
+          "xgDiff": 3.1
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "clubId": "besiktas",
+      "clubName": "Beşiktaş",
+      "shortName": "BJK",
+      "logo": "https://highlightly.net/soccer/images/teams/467983.png",
+      "overall": {
+        "played": 15,
+        "won": 10,
+        "drawn": 2,
+        "lost": 3,
+        "goalsFor": 37,
+        "goalsAgainst": 18,
+        "goalDifference": 19,
+        "points": 32
+      },
+      "home": {
+        "played": 8,
+        "won": 7,
+        "drawn": 1,
+        "lost": 0,
+        "goalsFor": 24,
+        "goalsAgainst": 6,
+        "goalDifference": 18,
+        "points": 22
+      },
+      "away": {
+        "played": 7,
+        "won": 3,
+        "drawn": 1,
+        "lost": 3,
+        "goalsFor": 13,
+        "goalsAgainst": 12,
+        "goalDifference": 1,
+        "points": 10
+      },
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "W"
+      ],
+      "recentMatches": [
+        {
+          "matchId": "hl-gaziantep-fk-besiktas-r15",
+          "result": "W",
+          "opponentClubId": "gaziantep-fk",
+          "opponentName": "Gaziantep FK",
+          "score": "1-3",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-besiktas-samsunspor-r14",
+          "result": "W",
+          "opponentClubId": "samsunspor",
+          "opponentName": "Samsunspor",
+          "score": "6-2",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-besiktas-galatasaray-r13",
+          "result": "D",
+          "opponentClubId": "galatasaray",
+          "opponentName": "Galatasaray",
+          "score": "1-1",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-konyaspor-besiktas-r12",
+          "result": "W",
+          "opponentClubId": "konyaspor",
+          "opponentName": "Konyaspor",
+          "score": "2-4",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-besiktas-genclerbirligi-r11",
+          "result": "W",
+          "opponentClubId": "genclerbirligi",
+          "opponentName": "Gençlerbirliği",
+          "score": "3-0",
+          "isHome": true
+        }
+      ],
+      "seasonTrends": [
+        {
+          "season": "2023",
+          "rank": 6,
+          "points": 56,
+          "goalsFor": 52,
+          "goalsAgainst": 47,
+          "ppg": 1.47,
+          "xgDiff": 0.4
+        },
+        {
+          "season": "2024",
+          "rank": 4,
+          "points": 59,
+          "goalsFor": 55,
+          "goalsAgainst": 36,
+          "ppg": 1.69,
+          "xgDiff": 1.5
+        },
+        {
+          "season": "2025",
+          "rank": 4,
+          "points": 60,
+          "goalsFor": 59,
+          "goalsAgainst": 40,
+          "ppg": 1.76,
+          "xgDiff": 1.5
+        },
+        {
+          "season": "2026 (15H)",
           "rank": 3,
-          "points": 12,
-          "goalsFor": 10,
-          "goalsAgainst": 4,
-          "ppg": 2.4,
-          "xgDiff": 0.9
+          "points": 32,
+          "goalsFor": 37,
+          "goalsAgainst": 18,
+          "ppg": 2.13,
+          "xgDiff": 2.9
         }
       ]
     },
     {
       "rank": 4,
-      "clubId": "sc-freiburg",
-      "clubName": "SC Freiburg",
-      "shortName": "SC ",
-      "logo": "https://highlightly.net/soccer/images/teams/136944.png",
+      "clubId": "amed",
+      "clubName": "Amed SK",
+      "shortName": "AMD",
+      "logo": "https://highlightly.net/soccer/images/teams/3046513.png",
       "overall": {
-        "played": 5,
-        "won": 4,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 8,
-        "goalsAgainst": 7,
-        "goalDifference": 1,
-        "points": 12
+        "played": 15,
+        "won": 9,
+        "drawn": 3,
+        "lost": 3,
+        "goalsFor": 35,
+        "goalsAgainst": 19,
+        "goalDifference": 16,
+        "points": 30
       },
       "home": {
-        "played": 3,
-        "won": 3,
-        "drawn": 0,
-        "lost": 0,
-        "goalsFor": 7,
-        "goalsAgainst": 4,
-        "goalDifference": 3,
-        "points": 9
+        "played": 8,
+        "won": 6,
+        "drawn": 1,
+        "lost": 1,
+        "goalsFor": 20,
+        "goalsAgainst": 7,
+        "goalDifference": 13,
+        "points": 19
       },
       "away": {
-        "played": 2,
-        "won": 1,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 1,
-        "goalsAgainst": 3,
-        "goalDifference": -2,
-        "points": 3
+        "played": 7,
+        "won": 3,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 15,
+        "goalsAgainst": 12,
+        "goalDifference": 3,
+        "points": 11
       },
       "form": [
         "W",
+        "D",
         "W",
-        "D",
-        "D",
-        "W"
+        "L",
+        "L"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-fsv-mainz-05-sc-freiburg-r13",
+          "matchId": "hl-corumspor-amed-r15",
           "result": "W",
-          "opponentClubId": "fsv-mainz-05",
-          "opponentName": "FSV Mainz 05",
-          "score": "1-4",
+          "opponentClubId": "corumspor",
+          "opponentName": "Çorum FK",
+          "score": "0-4",
           "isHome": false
         },
         {
-          "matchId": "hl-sc-freiburg-panathinaikos-r5",
-          "result": "W",
-          "opponentClubId": "panathinaikos",
-          "opponentName": "Panathinaikos",
-          "score": "2-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-sc-freiburg-1899-hoffenheim-r12",
+          "matchId": "hl-amed-alanyaspor-r14",
           "result": "D",
-          "opponentClubId": "1899-hoffenheim",
-          "opponentName": "1899 Hoffenheim",
+          "opponentClubId": "alanyaspor",
+          "opponentName": "Alanyaspor",
           "score": "1-1",
           "isHome": true
         },
         {
-          "matchId": "hl-sc-freiburg-rb-leipzig-r11",
-          "result": "D",
-          "opponentClubId": "rb-leipzig",
-          "opponentName": "RB Leipzig",
-          "score": "2-2",
+          "matchId": "hl-gaziantep-fk-amed-r13",
+          "result": "W",
+          "opponentClubId": "gaziantep-fk",
+          "opponentName": "Gaziantep FK",
+          "score": "1-2",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-amed-rizespor-r12",
+          "result": "L",
+          "opponentClubId": "rizespor",
+          "opponentName": "Çaykur Rizespor",
+          "score": "0-2",
           "isHome": true
         },
         {
-          "matchId": "hl-sc-freiburg-fc-twente-r4",
-          "result": "W",
-          "opponentClubId": "fc-twente",
-          "opponentName": "FC Twente",
-          "score": "2-1",
-          "isHome": true
+          "matchId": "hl-galatasaray-amed-r11",
+          "result": "L",
+          "opponentClubId": "galatasaray",
+          "opponentName": "Galatasaray",
+          "score": "4-3",
+          "isHome": false
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 12,
+          "points": 45,
+          "goalsFor": 42,
+          "goalsAgainst": 46,
+          "ppg": 1.18,
+          "xgDiff": -0.8
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 10,
+          "points": 50,
+          "goalsFor": 48,
+          "goalsAgainst": 44,
+          "ppg": 1.32,
+          "xgDiff": 0.4
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 8,
+          "points": 54,
+          "goalsFor": 51,
+          "goalsAgainst": 41,
+          "ppg": 1.42,
+          "xgDiff": 1.1
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 4,
-          "points": 12,
-          "goalsFor": 8,
-          "goalsAgainst": 7,
-          "ppg": 2.4,
-          "xgDiff": 0.1
+          "points": 30,
+          "goalsFor": 35,
+          "goalsAgainst": 19,
+          "ppg": 2.0,
+          "xgDiff": 2.4
         }
       ]
     },
     {
       "rank": 5,
-      "clubId": "brighton",
-      "clubName": "Brighton",
-      "shortName": "BRI",
-      "logo": "https://highlightly.net/soccer/images/teams/44185.png",
+      "clubId": "fenerbahce",
+      "clubName": "Fenerbahçe",
+      "shortName": "FB",
+      "logo": "https://highlightly.net/soccer/images/teams/520745.png",
       "overall": {
-        "played": 5,
-        "won": 3,
-        "drawn": 2,
-        "lost": 0,
-        "goalsFor": 11,
-        "goalsAgainst": 2,
-        "goalDifference": 9,
-        "points": 11
+        "played": 15,
+        "won": 8,
+        "drawn": 3,
+        "lost": 4,
+        "goalsFor": 39,
+        "goalsAgainst": 15,
+        "goalDifference": 24,
+        "points": 27
       },
       "home": {
-        "played": 3,
-        "won": 2,
-        "drawn": 1,
-        "lost": 0,
-        "goalsFor": 10,
-        "goalsAgainst": 2,
-        "goalDifference": 8,
-        "points": 7
+        "played": 7,
+        "won": 5,
+        "drawn": 0,
+        "lost": 2,
+        "goalsFor": 23,
+        "goalsAgainst": 7,
+        "goalDifference": 16,
+        "points": 15
       },
       "away": {
-        "played": 2,
-        "won": 1,
-        "drawn": 1,
-        "lost": 0,
-        "goalsFor": 1,
-        "goalsAgainst": 0,
-        "goalDifference": 1,
-        "points": 4
+        "played": 8,
+        "won": 3,
+        "drawn": 3,
+        "lost": 2,
+        "goalsFor": 16,
+        "goalsAgainst": 8,
+        "goalDifference": 8,
+        "points": 12
       },
       "form": [
         "W",
         "D",
+        "W",
         "D",
-        "D",
-        "L"
+        "W"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-brighton-everton-r15",
+          "matchId": "hl-fenerbahce-trabzonspor-r15",
           "result": "W",
-          "opponentClubId": "everton",
-          "opponentName": "Everton",
-          "score": "2-1",
+          "opponentClubId": "trabzonspor",
+          "opponentName": "Trabzonspor",
+          "score": "3-1",
           "isHome": true
         },
         {
-          "matchId": "hl-brighton-monaco-r5",
+          "matchId": "hl-basaksehir-fenerbahce-r14",
           "result": "D",
-          "opponentClubId": "monaco",
-          "opponentName": "Monaco",
+          "opponentClubId": "basaksehir",
+          "opponentName": "Başakşehir",
           "score": "2-2",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-nottingham-forest-brighton-r14",
-          "result": "D",
-          "opponentClubId": "nottingham-forest",
-          "opponentName": "Nottingham Forest",
-          "score": "0-0",
           "isHome": false
         },
         {
-          "matchId": "hl-bournemouth-brighton-r13",
+          "matchId": "hl-fenerbahce-erzurumspor-r13",
+          "result": "W",
+          "opponentClubId": "erzurumspor",
+          "opponentName": "Erzurumspor FK",
+          "score": "3-0",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-kocaelispor-fenerbahce-r12",
           "result": "D",
-          "opponentClubId": "bournemouth",
-          "opponentName": "Bournemouth",
-          "score": "0-0",
+          "opponentClubId": "kocaelispor",
+          "opponentName": "Kocaelispor FK",
+          "score": "2-2",
           "isHome": false
         },
         {
-          "matchId": "hl-brighton-newcastle-united-r12",
-          "result": "L",
-          "opponentClubId": "newcastle-united",
-          "opponentName": "Newcastle United",
-          "score": "0-1",
-          "isHome": true
+          "matchId": "hl-corumspor-fenerbahce-r11",
+          "result": "W",
+          "opponentClubId": "corumspor",
+          "opponentName": "Çorum FK",
+          "score": "0-5",
+          "isHome": false
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 2,
+          "points": 99,
+          "goalsFor": 99,
+          "goalsAgainst": 31,
+          "ppg": 2.61,
+          "xgDiff": 5.4
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 2,
+          "points": 81,
+          "goalsFor": 88,
+          "goalsAgainst": 38,
+          "ppg": 2.31,
+          "xgDiff": 4.0
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 2,
+          "points": 74,
+          "goalsFor": 77,
+          "goalsAgainst": 37,
+          "ppg": 2.18,
+          "xgDiff": 3.2
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 5,
-          "points": 11,
-          "goalsFor": 11,
-          "goalsAgainst": 2,
-          "ppg": 2.2,
-          "xgDiff": 1.3
+          "points": 27,
+          "goalsFor": 39,
+          "goalsAgainst": 15,
+          "ppg": 1.8,
+          "xgDiff": 3.6
         }
       ]
     },
     {
       "rank": 6,
-      "clubId": "atalanta",
-      "clubName": "Atalanta",
-      "shortName": "ATA",
-      "logo": "https://highlightly.net/soccer/images/teams/425433.png",
+      "clubId": "kasimpasa",
+      "clubName": "Kasımpaşa",
+      "shortName": "KAS",
+      "logo": "https://highlightly.net/soccer/images/teams/855188.png",
       "overall": {
-        "played": 5,
-        "won": 3,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 13,
-        "goalsAgainst": 7,
-        "goalDifference": 6,
-        "points": 10
+        "played": 15,
+        "won": 7,
+        "drawn": 6,
+        "lost": 2,
+        "goalsFor": 23,
+        "goalsAgainst": 16,
+        "goalDifference": 7,
+        "points": 27
       },
       "home": {
-        "played": 2,
-        "won": 1,
-        "drawn": 1,
+        "played": 7,
+        "won": 2,
+        "drawn": 5,
         "lost": 0,
-        "goalsFor": 4,
-        "goalsAgainst": 2,
-        "goalDifference": 2,
-        "points": 4
+        "goalsFor": 12,
+        "goalsAgainst": 8,
+        "goalDifference": 4,
+        "points": 11
       },
       "away": {
-        "played": 3,
-        "won": 2,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 9,
-        "goalsAgainst": 5,
-        "goalDifference": 4,
-        "points": 6
+        "played": 8,
+        "won": 5,
+        "drawn": 1,
+        "lost": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 8,
+        "goalDifference": 3,
+        "points": 16
       },
       "form": [
         "W",
-        "W",
         "D",
+        "L",
         "W",
         "W"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-atalanta-genoa-r15",
+          "matchId": "hl-erzurumspor-kasimpasa-r15",
           "result": "W",
-          "opponentClubId": "genoa",
-          "opponentName": "Genoa",
-          "score": "3-0",
+          "opponentClubId": "erzurumspor",
+          "opponentName": "Erzurumspor FK",
+          "score": "0-1",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-kasimpasa-goztepe-r14",
+          "result": "D",
+          "opponentClubId": "goztepe",
+          "opponentName": "Göztepe",
+          "score": "1-1",
           "isHome": true
         },
         {
-          "matchId": "hl-riga-fc-atalanta-r5",
-          "result": "W",
-          "opponentClubId": "riga-fc",
-          "opponentName": "Riga FC",
-          "score": "1-6",
+          "matchId": "hl-rizespor-kasimpasa-r13",
+          "result": "L",
+          "opponentClubId": "rizespor",
+          "opponentName": "Çaykur Rizespor",
+          "score": "3-2",
           "isHome": false
         },
         {
-          "matchId": "hl-lazio-atalanta-r14",
-          "result": "D",
-          "opponentClubId": "lazio",
-          "opponentName": "SS Lazio",
-          "score": "2-2",
-          "isHome": false
+          "matchId": "hl-kasimpasa-alanyaspor-r12",
+          "result": "W",
+          "opponentClubId": "alanyaspor",
+          "opponentName": "Alanyaspor",
+          "score": "2-1",
+          "isHome": true
         },
         {
-          "matchId": "hl-lecce-atalanta-r13",
+          "matchId": "hl-gaziantep-fk-kasimpasa-r11",
           "result": "W",
-          "opponentClubId": "lecce",
-          "opponentName": "Lecce",
-          "score": "1-2",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-borac-banja-luka-atalanta-r4",
-          "result": "W",
-          "opponentClubId": "borac-banja-luka",
-          "opponentName": "Borac Banja Luka",
-          "score": "2-3",
+          "opponentClubId": "gaziantep-fk",
+          "opponentName": "Gaziantep FK",
+          "score": "0-2",
           "isHome": false
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 5,
+          "points": 56,
+          "goalsFor": 62,
+          "goalsAgainst": 65,
+          "ppg": 1.47,
+          "xgDiff": -0.2
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 9,
+          "points": 47,
+          "goalsFor": 61,
+          "goalsAgainst": 61,
+          "ppg": 1.34,
+          "xgDiff": 0.0
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 13,
+          "points": 35,
+          "goalsFor": 33,
+          "goalsAgainst": 49,
+          "ppg": 1.03,
+          "xgDiff": -1.3
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 6,
-          "points": 10,
-          "goalsFor": 13,
-          "goalsAgainst": 7,
-          "ppg": 2.0,
-          "xgDiff": 0.9
+          "points": 27,
+          "goalsFor": 23,
+          "goalsAgainst": 16,
+          "ppg": 1.8,
+          "xgDiff": 1.1
         }
       ]
     },
     {
       "rank": 7,
-      "clubId": "fc-lugano",
-      "clubName": "FC Lugano",
-      "shortName": "FC ",
-      "logo": "https://highlightly.net/soccer/images/teams/516490.png",
+      "clubId": "kocaelispor",
+      "clubName": "Kocaelispor FK",
+      "shortName": "KOC",
+      "logo": "https://highlightly.net/soccer/images/teams/6307545.png",
       "overall": {
-        "played": 5,
-        "won": 3,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 12,
-        "goalsAgainst": 7,
-        "goalDifference": 5,
-        "points": 10
+        "played": 15,
+        "won": 8,
+        "drawn": 3,
+        "lost": 4,
+        "goalsFor": 20,
+        "goalsAgainst": 14,
+        "goalDifference": 6,
+        "points": 27
       },
       "home": {
-        "played": 2,
-        "won": 2,
-        "drawn": 0,
-        "lost": 0,
-        "goalsFor": 6,
-        "goalsAgainst": 2,
-        "goalDifference": 4,
-        "points": 6
+        "played": 7,
+        "won": 4,
+        "drawn": 2,
+        "lost": 1,
+        "goalsFor": 10,
+        "goalsAgainst": 5,
+        "goalDifference": 5,
+        "points": 14
       },
       "away": {
-        "played": 3,
-        "won": 1,
+        "played": 8,
+        "won": 4,
         "drawn": 1,
-        "lost": 1,
-        "goalsFor": 6,
-        "goalsAgainst": 5,
+        "lost": 3,
+        "goalsFor": 10,
+        "goalsAgainst": 9,
         "goalDifference": 1,
-        "points": 4
+        "points": 13
       },
       "form": [
+        "W",
         "D",
-        "L",
         "W",
-        "W",
+        "D",
         "W"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-fc-copenhagen-fc-lugano-r5",
+          "matchId": "hl-kocaelispor-genclerbirligi-r15",
+          "result": "W",
+          "opponentClubId": "genclerbirligi",
+          "opponentName": "Gençlerbirliği",
+          "score": "2-1",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-erzurumspor-kocaelispor-r14",
           "result": "D",
-          "opponentClubId": "fc-copenhagen",
-          "opponentName": "FC Copenhagen",
-          "score": "1-1",
+          "opponentClubId": "erzurumspor",
+          "opponentName": "Erzurumspor FK",
+          "score": "2-2",
           "isHome": false
         },
         {
-          "matchId": "hl-fk-jablonec-fc-lugano-r4",
-          "result": "L",
-          "opponentClubId": "fk-jablonec",
-          "opponentName": "FK Jablonec",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fc-lugano-kauno-zalgiris-r3",
+          "matchId": "hl-corumspor-kocaelispor-r13",
           "result": "W",
-          "opponentClubId": "kauno-zalgiris",
-          "opponentName": "Kauno Žalgiris",
-          "score": "3-0",
+          "opponentClubId": "corumspor",
+          "opponentName": "Çorum FK",
+          "score": "0-1",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-kocaelispor-fenerbahce-r12",
+          "result": "D",
+          "opponentClubId": "fenerbahce",
+          "opponentName": "Fenerbahçe",
+          "score": "2-2",
           "isHome": true
         },
         {
-          "matchId": "hl-getafe-fc-lugano-r2",
+          "matchId": "hl-eyupspor-kocaelispor-r11",
           "result": "W",
-          "opponentClubId": "getafe",
-          "opponentName": "Getafe",
-          "score": "2-5",
+          "opponentClubId": "eyupspor",
+          "opponentName": "Eyüpspor",
+          "score": "0-2",
           "isHome": false
-        },
-        {
-          "matchId": "hl-fc-lugano-fk-crvena-zvezda-r1",
-          "result": "W",
-          "opponentClubId": "fk-crvena-zvezda",
-          "opponentName": "FK Crvena zvezda",
-          "score": "3-2",
-          "isHome": true
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 12,
+          "points": 45,
+          "goalsFor": 42,
+          "goalsAgainst": 46,
+          "ppg": 1.18,
+          "xgDiff": -0.8
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 10,
+          "points": 50,
+          "goalsFor": 48,
+          "goalsAgainst": 44,
+          "ppg": 1.32,
+          "xgDiff": 0.4
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 10,
+          "points": 37,
+          "goalsFor": 26,
+          "goalsAgainst": 38,
+          "ppg": 1.09,
+          "xgDiff": -1.0
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 7,
-          "points": 10,
-          "goalsFor": 12,
-          "goalsAgainst": 7,
-          "ppg": 2.0,
-          "xgDiff": 0.8
+          "points": 27,
+          "goalsFor": 20,
+          "goalsAgainst": 14,
+          "ppg": 1.8,
+          "xgDiff": 0.9
         }
       ]
     },
     {
       "rank": 8,
-      "clubId": "universitatea-craiova",
-      "clubName": "Universitatea Craiova",
-      "shortName": "UNI",
-      "logo": "https://highlightly.net/soccer/images/teams/538616.png",
+      "clubId": "basaksehir",
+      "clubName": "Başakşehir",
+      "shortName": "BFK",
+      "logo": "https://highlightly.net/soccer/images/teams/480748.png",
       "overall": {
-        "played": 5,
-        "won": 3,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 9,
-        "goalsAgainst": 6,
-        "goalDifference": 3,
-        "points": 10
+        "played": 15,
+        "won": 7,
+        "drawn": 3,
+        "lost": 5,
+        "goalsFor": 30,
+        "goalsAgainst": 24,
+        "goalDifference": 6,
+        "points": 24
       },
       "home": {
-        "played": 2,
-        "won": 1,
-        "drawn": 1,
-        "lost": 0,
-        "goalsFor": 3,
-        "goalsAgainst": 1,
-        "goalDifference": 2,
-        "points": 4
+        "played": 8,
+        "won": 5,
+        "drawn": 2,
+        "lost": 1,
+        "goalsFor": 22,
+        "goalsAgainst": 11,
+        "goalDifference": 11,
+        "points": 17
       },
       "away": {
-        "played": 3,
+        "played": 7,
         "won": 2,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 6,
-        "goalsAgainst": 5,
-        "goalDifference": 1,
-        "points": 6
+        "drawn": 1,
+        "lost": 4,
+        "goalsFor": 8,
+        "goalsAgainst": 13,
+        "goalDifference": -5,
+        "points": 7
       },
       "form": [
-        "W",
         "L",
+        "D",
         "W",
         "W",
-        "D"
+        "W"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-kairat-almaty-universitatea-craiova-r5",
-          "result": "W",
-          "opponentClubId": "kairat-almaty",
-          "opponentName": "Kairat Almaty",
-          "score": "0-3",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-brighton-universitatea-craiova-r4",
+          "matchId": "hl-rizespor-basaksehir-r15",
           "result": "L",
-          "opponentClubId": "brighton",
-          "opponentName": "Brighton",
-          "score": "4-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-universitatea-craiova-egnatia-rrogozhine-r3",
-          "result": "W",
-          "opponentClubId": "egnatia-rrogozhine",
-          "opponentName": "Egnatia Rrogozhinë",
+          "opponentClubId": "rizespor",
+          "opponentName": "Çaykur Rizespor",
           "score": "2-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-inter-club-d'escaldes-universitatea-craiova-r2",
-          "result": "W",
-          "opponentClubId": "inter-club-d'escaldes",
-          "opponentName": "Inter Club d'Escaldes",
-          "score": "1-3",
           "isHome": false
         },
         {
-          "matchId": "hl-universitatea-craiova-getafe-r1",
+          "matchId": "hl-basaksehir-fenerbahce-r14",
           "result": "D",
-          "opponentClubId": "getafe",
-          "opponentName": "Getafe",
-          "score": "1-1",
+          "opponentClubId": "fenerbahce",
+          "opponentName": "Fenerbahçe",
+          "score": "2-2",
           "isHome": true
+        },
+        {
+          "matchId": "hl-eyupspor-basaksehir-r13",
+          "result": "W",
+          "opponentClubId": "eyupspor",
+          "opponentName": "Eyüpspor",
+          "score": "1-5",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-basaksehir-corumspor-r12",
+          "result": "W",
+          "opponentClubId": "corumspor",
+          "opponentName": "Çorum FK",
+          "score": "4-2",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-goztepe-basaksehir-r11",
+          "result": "W",
+          "opponentClubId": "goztepe",
+          "opponentName": "Göztepe",
+          "score": "1-2",
+          "isHome": false
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 4,
+          "points": 61,
+          "goalsFor": 57,
+          "goalsAgainst": 43,
+          "ppg": 1.61,
+          "xgDiff": 1.1
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 5,
+          "points": 54,
+          "goalsFor": 60,
+          "goalsAgainst": 54,
+          "ppg": 1.54,
+          "xgDiff": 0.5
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 5,
+          "points": 57,
+          "goalsFor": 58,
+          "goalsAgainst": 35,
+          "ppg": 1.68,
+          "xgDiff": 1.8
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 8,
-          "points": 10,
-          "goalsFor": 9,
-          "goalsAgainst": 6,
-          "ppg": 2.0,
-          "xgDiff": 0.4
+          "points": 24,
+          "goalsFor": 30,
+          "goalsAgainst": 24,
+          "ppg": 1.6,
+          "xgDiff": 0.9
         }
       ]
     },
     {
       "rank": 9,
-      "clubId": "brann",
-      "clubName": "Brann",
-      "shortName": "BRA",
-      "logo": "https://highlightly.net/soccer/images/teams/272253.png",
+      "clubId": "rizespor",
+      "clubName": "Çaykur Rizespor",
+      "shortName": "RİZ",
+      "logo": "https://highlightly.net/soccer/images/teams/857741.png",
       "overall": {
-        "played": 5,
-        "won": 3,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 9,
-        "goalsAgainst": 7,
-        "goalDifference": 2,
-        "points": 10
+        "played": 15,
+        "won": 7,
+        "drawn": 2,
+        "lost": 6,
+        "goalsFor": 22,
+        "goalsAgainst": 21,
+        "goalDifference": 1,
+        "points": 23
       },
       "home": {
-        "played": 3,
-        "won": 2,
+        "played": 7,
+        "won": 3,
         "drawn": 0,
-        "lost": 1,
-        "goalsFor": 4,
-        "goalsAgainst": 5,
-        "goalDifference": -1,
-        "points": 6
+        "lost": 4,
+        "goalsFor": 10,
+        "goalsAgainst": 13,
+        "goalDifference": -3,
+        "points": 9
       },
       "away": {
-        "played": 2,
-        "won": 1,
-        "drawn": 1,
-        "lost": 0,
-        "goalsFor": 5,
-        "goalsAgainst": 2,
-        "goalDifference": 3,
-        "points": 4
+        "played": 8,
+        "won": 4,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 12,
+        "goalsAgainst": 8,
+        "goalDifference": 4,
+        "points": 14
       },
       "form": [
         "W",
         "L",
-        "D",
+        "W",
         "W",
         "W"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-brann-sc-braga-r5",
+          "matchId": "hl-rizespor-basaksehir-r15",
           "result": "W",
-          "opponentClubId": "sc-braga",
-          "opponentName": "SC Braga",
-          "score": "1-0",
+          "opponentClubId": "basaksehir",
+          "opponentName": "Başakşehir",
+          "score": "2-0",
           "isHome": true
         },
         {
-          "matchId": "hl-brann-aarhus-gf-r4",
+          "matchId": "hl-galatasaray-rizespor-r14",
           "result": "L",
-          "opponentClubId": "aarhus-gf",
-          "opponentName": "Aarhus GF",
-          "score": "1-4",
+          "opponentClubId": "galatasaray",
+          "opponentName": "Galatasaray",
+          "score": "3-2",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-rizespor-kasimpasa-r13",
+          "result": "W",
+          "opponentClubId": "kasimpasa",
+          "opponentName": "Kasımpaşa",
+          "score": "3-2",
           "isHome": true
         },
         {
-          "matchId": "hl-st.-truiden-brann-r3",
-          "result": "D",
-          "opponentClubId": "st.-truiden",
-          "opponentName": "St. Truiden",
-          "score": "1-1",
+          "matchId": "hl-amed-rizespor-r12",
+          "result": "W",
+          "opponentClubId": "amed",
+          "opponentName": "Amed SK",
+          "score": "0-2",
           "isHome": false
         },
         {
-          "matchId": "hl-kauno-zalgiris-brann-r2",
+          "matchId": "hl-rizespor-erzurumspor-r11",
           "result": "W",
-          "opponentClubId": "kauno-zalgiris",
-          "opponentName": "Kauno Žalgiris",
-          "score": "1-4",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-brann-lincoln-red-imps-r1",
-          "result": "W",
-          "opponentClubId": "lincoln-red-imps",
-          "opponentName": "Lincoln Red Imps",
+          "opponentClubId": "erzurumspor",
+          "opponentName": "Erzurumspor FK",
           "score": "2-1",
           "isHome": true
         }
@@ -1083,619 +1083,619 @@
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 9,
+          "points": 50,
+          "goalsFor": 48,
+          "goalsAgainst": 58,
+          "ppg": 1.32,
+          "xgDiff": -0.8
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 11,
+          "points": 46,
+          "goalsFor": 47,
+          "goalsAgainst": 56,
+          "ppg": 1.31,
+          "xgDiff": -0.7
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
+          "rank": 8,
+          "points": 41,
+          "goalsFor": 46,
           "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "ppg": 1.21,
+          "xgDiff": -0.5
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 9,
-          "points": 10,
-          "goalsFor": 9,
-          "goalsAgainst": 7,
-          "ppg": 2.0,
-          "xgDiff": 0.3
+          "points": 23,
+          "goalsFor": 22,
+          "goalsAgainst": 21,
+          "ppg": 1.53,
+          "xgDiff": 0.1
         }
       ]
     },
     {
       "rank": 10,
-      "clubId": "ajax",
-      "clubName": "Ajax",
-      "shortName": "AJX",
-      "logo": "https://highlightly.net/soccer/images/teams/165878.png",
+      "clubId": "goztepe",
+      "clubName": "Göztepe",
+      "shortName": "GÖZ",
+      "logo": "https://highlightly.net/soccer/images/teams/846678.png",
       "overall": {
-        "played": 5,
-        "won": 3,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 13,
-        "goalsAgainst": 5,
-        "goalDifference": 8,
-        "points": 9
+        "played": 15,
+        "won": 6,
+        "drawn": 4,
+        "lost": 5,
+        "goalsFor": 27,
+        "goalsAgainst": 22,
+        "goalDifference": 5,
+        "points": 22
       },
       "home": {
-        "played": 2,
+        "played": 7,
         "won": 2,
-        "drawn": 0,
-        "lost": 0,
-        "goalsFor": 6,
-        "goalsAgainst": 0,
-        "goalDifference": 6,
-        "points": 6
+        "drawn": 1,
+        "lost": 4,
+        "goalsFor": 10,
+        "goalsAgainst": 11,
+        "goalDifference": -1,
+        "points": 7
       },
       "away": {
-        "played": 3,
-        "won": 1,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 7,
-        "goalsAgainst": 5,
-        "goalDifference": 2,
-        "points": 3
+        "played": 8,
+        "won": 4,
+        "drawn": 3,
+        "lost": 1,
+        "goalsFor": 17,
+        "goalsAgainst": 11,
+        "goalDifference": 6,
+        "points": 15
       },
       "form": [
+        "W",
+        "D",
         "L",
-        "W",
-        "W",
         "W",
         "L"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-st.-truiden-ajax-r5",
-          "result": "L",
-          "opponentClubId": "st.-truiden",
-          "opponentName": "St. Truiden",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-ajax-fc-thun-r4",
+          "matchId": "hl-goztepe-konyaspor-r15",
           "result": "W",
-          "opponentClubId": "fc-thun",
-          "opponentName": "FC Thun",
-          "score": "4-0",
+          "opponentClubId": "konyaspor",
+          "opponentName": "Konyaspor",
+          "score": "3-1",
           "isHome": true
         },
         {
-          "matchId": "hl-fc-midtjylland-ajax-r3",
-          "result": "W",
-          "opponentClubId": "fc-midtjylland",
-          "opponentName": "FC Midtjylland",
-          "score": "1-6",
+          "matchId": "hl-kasimpasa-goztepe-r14",
+          "result": "D",
+          "opponentClubId": "kasimpasa",
+          "opponentName": "Kasımpaşa",
+          "score": "1-1",
           "isHome": false
         },
         {
-          "matchId": "hl-ajax-atalanta-r2",
-          "result": "W",
-          "opponentClubId": "atalanta",
-          "opponentName": "Atalanta",
-          "score": "2-0",
+          "matchId": "hl-goztepe-trabzonspor-r13",
+          "result": "L",
+          "opponentClubId": "trabzonspor",
+          "opponentName": "Trabzonspor",
+          "score": "0-1",
           "isHome": true
         },
         {
-          "matchId": "hl-hnk-hajduk-split-ajax-r1",
-          "result": "L",
-          "opponentClubId": "hnk-hajduk-split",
-          "opponentName": "HNK Hajduk Split",
-          "score": "2-1",
+          "matchId": "hl-erzurumspor-goztepe-r12",
+          "result": "W",
+          "opponentClubId": "erzurumspor",
+          "opponentName": "Erzurumspor FK",
+          "score": "0-1",
           "isHome": false
+        },
+        {
+          "matchId": "hl-goztepe-basaksehir-r11",
+          "result": "L",
+          "opponentClubId": "basaksehir",
+          "opponentName": "Başakşehir",
+          "score": "1-2",
+          "isHome": true
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 8,
+          "points": 66,
+          "goalsFor": 61,
+          "goalsAgainst": 39,
+          "ppg": 1.74,
+          "xgDiff": 1.2
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 8,
+          "points": 47,
+          "goalsFor": 57,
+          "goalsAgainst": 49,
+          "ppg": 1.34,
+          "xgDiff": 0.6
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 6,
+          "points": 55,
+          "goalsFor": 42,
+          "goalsAgainst": 32,
+          "ppg": 1.62,
+          "xgDiff": 0.8
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 10,
-          "points": 9,
-          "goalsFor": 13,
-          "goalsAgainst": 5,
-          "ppg": 1.8,
-          "xgDiff": 1.2
+          "points": 22,
+          "goalsFor": 27,
+          "goalsAgainst": 22,
+          "ppg": 1.47,
+          "xgDiff": 0.8
         }
       ]
     },
     {
       "rank": 11,
-      "clubId": "panathinaikos",
-      "clubName": "Panathinaikos",
-      "shortName": "PAN",
-      "logo": "https://highlightly.net/soccer/images/teams/525851.png",
+      "clubId": "corumspor",
+      "clubName": "Çorum FK",
+      "shortName": "ÇOR",
+      "logo": "https://highlightly.net/soccer/images/teams/5398677.png",
       "overall": {
-        "played": 5,
-        "won": 3,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 12,
-        "goalsAgainst": 8,
-        "goalDifference": 4,
-        "points": 9
+        "played": 15,
+        "won": 5,
+        "drawn": 1,
+        "lost": 9,
+        "goalsFor": 23,
+        "goalsAgainst": 33,
+        "goalDifference": -10,
+        "points": 16
       },
       "home": {
-        "played": 2,
+        "played": 7,
         "won": 2,
         "drawn": 0,
-        "lost": 0,
-        "goalsFor": 4,
-        "goalsAgainst": 2,
-        "goalDifference": 2,
+        "lost": 5,
+        "goalsFor": 6,
+        "goalsAgainst": 14,
+        "goalDifference": -8,
         "points": 6
       },
       "away": {
-        "played": 3,
-        "won": 1,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 8,
-        "goalsAgainst": 6,
-        "goalDifference": 2,
-        "points": 3
+        "played": 8,
+        "won": 3,
+        "drawn": 1,
+        "lost": 4,
+        "goalsFor": 17,
+        "goalsAgainst": 19,
+        "goalDifference": -2,
+        "points": 10
       },
       "form": [
         "L",
         "L",
-        "W",
-        "W",
-        "W"
+        "L",
+        "L",
+        "L"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-sc-freiburg-panathinaikos-r5",
+          "matchId": "hl-corumspor-amed-r15",
           "result": "L",
-          "opponentClubId": "sc-freiburg",
-          "opponentName": "SC Freiburg",
-          "score": "2-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fc-nordsjaelland-panathinaikos-r4",
-          "result": "L",
-          "opponentClubId": "fc-nordsjaelland",
-          "opponentName": "FC Nordsjaelland",
-          "score": "3-2",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-panathinaikos-cska-sofia-r3",
-          "result": "W",
-          "opponentClubId": "cska-sofia",
-          "opponentName": "CSKA Sofia",
-          "score": "2-1",
+          "opponentClubId": "amed",
+          "opponentName": "Amed SK",
+          "score": "0-4",
           "isHome": true
         },
         {
-          "matchId": "hl-kairat-almaty-panathinaikos-r2",
-          "result": "W",
-          "opponentClubId": "kairat-almaty",
-          "opponentName": "Kairat Almaty",
-          "score": "1-5",
+          "matchId": "hl-trabzonspor-corumspor-r14",
+          "result": "L",
+          "opponentClubId": "trabzonspor",
+          "opponentName": "Trabzonspor",
+          "score": "3-0",
           "isHome": false
         },
         {
-          "matchId": "hl-panathinaikos-borac-banja-luka-r1",
-          "result": "W",
-          "opponentClubId": "borac-banja-luka",
-          "opponentName": "Borac Banja Luka",
-          "score": "2-1",
+          "matchId": "hl-corumspor-kocaelispor-r13",
+          "result": "L",
+          "opponentClubId": "kocaelispor",
+          "opponentName": "Kocaelispor FK",
+          "score": "0-1",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-basaksehir-corumspor-r12",
+          "result": "L",
+          "opponentClubId": "basaksehir",
+          "opponentName": "Başakşehir",
+          "score": "4-2",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-corumspor-fenerbahce-r11",
+          "result": "L",
+          "opponentClubId": "fenerbahce",
+          "opponentName": "Fenerbahçe",
+          "score": "0-5",
           "isHome": true
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 12,
+          "points": 45,
+          "goalsFor": 42,
+          "goalsAgainst": 46,
+          "ppg": 1.18,
+          "xgDiff": -0.8
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 10,
+          "points": 50,
+          "goalsFor": 48,
+          "goalsAgainst": 44,
+          "ppg": 1.32,
+          "xgDiff": 0.4
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 8,
+          "points": 54,
+          "goalsFor": 51,
+          "goalsAgainst": 41,
+          "ppg": 1.42,
+          "xgDiff": 1.1
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 11,
-          "points": 9,
-          "goalsFor": 12,
-          "goalsAgainst": 8,
-          "ppg": 1.8,
-          "xgDiff": 0.6
+          "points": 16,
+          "goalsFor": 23,
+          "goalsAgainst": 33,
+          "ppg": 1.07,
+          "xgDiff": -1.5
         }
       ]
     },
     {
       "rank": 12,
-      "clubId": "fc-twente",
-      "clubName": "FC Twente",
-      "shortName": "FC ",
-      "logo": "https://highlightly.net/soccer/images/teams/353949.png",
+      "clubId": "genclerbirligi",
+      "clubName": "Gençlerbirliği",
+      "shortName": "GB",
+      "logo": "https://highlightly.net/soccer/images/teams/849231.png",
       "overall": {
-        "played": 5,
-        "won": 3,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 9,
-        "goalsAgainst": 5,
-        "goalDifference": 4,
-        "points": 9
+        "played": 15,
+        "won": 4,
+        "drawn": 3,
+        "lost": 8,
+        "goalsFor": 15,
+        "goalsAgainst": 26,
+        "goalDifference": -11,
+        "points": 15
       },
       "home": {
-        "played": 2,
-        "won": 2,
-        "drawn": 0,
-        "lost": 0,
-        "goalsFor": 4,
-        "goalsAgainst": 1,
-        "goalDifference": 3,
-        "points": 6
+        "played": 8,
+        "won": 3,
+        "drawn": 3,
+        "lost": 2,
+        "goalsFor": 12,
+        "goalsAgainst": 7,
+        "goalDifference": 5,
+        "points": 12
       },
       "away": {
-        "played": 3,
+        "played": 7,
         "won": 1,
         "drawn": 0,
-        "lost": 2,
-        "goalsFor": 5,
-        "goalsAgainst": 4,
-        "goalDifference": 1,
+        "lost": 6,
+        "goalsFor": 3,
+        "goalsAgainst": 19,
+        "goalDifference": -16,
         "points": 3
       },
       "form": [
         "L",
+        "D",
         "L",
         "W",
-        "W",
-        "W"
+        "L"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-aarhus-gf-fc-twente-r5",
+          "matchId": "hl-kocaelispor-genclerbirligi-r15",
           "result": "L",
-          "opponentClubId": "aarhus-gf",
-          "opponentName": "Aarhus GF",
-          "score": "1-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-sc-freiburg-fc-twente-r4",
-          "result": "L",
-          "opponentClubId": "sc-freiburg",
-          "opponentName": "SC Freiburg",
+          "opponentClubId": "kocaelispor",
+          "opponentName": "Kocaelispor FK",
           "score": "2-1",
           "isHome": false
         },
         {
-          "matchId": "hl-fc-twente-pafos-fc-r3",
-          "result": "W",
-          "opponentClubId": "pafos-fc",
-          "opponentName": "Pafos FC",
-          "score": "3-1",
+          "matchId": "hl-genclerbirligi-eyupspor-r14",
+          "result": "D",
+          "opponentClubId": "eyupspor",
+          "opponentName": "Eyüpspor",
+          "score": "0-0",
           "isHome": true
         },
         {
-          "matchId": "hl-lincoln-red-imps-fc-twente-r2",
-          "result": "W",
-          "opponentClubId": "lincoln-red-imps",
-          "opponentName": "Lincoln Red Imps",
-          "score": "1-4",
+          "matchId": "hl-samsunspor-genclerbirligi-r13",
+          "result": "L",
+          "opponentClubId": "samsunspor",
+          "opponentName": "Samsunspor",
+          "score": "3-1",
           "isHome": false
         },
         {
-          "matchId": "hl-fc-twente-fc-thun-r1",
+          "matchId": "hl-genclerbirligi-gaziantep-fk-r12",
           "result": "W",
-          "opponentClubId": "fc-thun",
-          "opponentName": "FC Thun",
+          "opponentClubId": "gaziantep-fk",
+          "opponentName": "Gaziantep FK",
           "score": "1-0",
           "isHome": true
+        },
+        {
+          "matchId": "hl-besiktas-genclerbirligi-r11",
+          "result": "L",
+          "opponentClubId": "besiktas",
+          "opponentName": "Beşiktaş",
+          "score": "3-0",
+          "isHome": false
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 12,
+          "points": 45,
+          "goalsFor": 42,
+          "goalsAgainst": 46,
+          "ppg": 1.18,
+          "xgDiff": -0.8
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 10,
+          "points": 50,
+          "goalsFor": 48,
+          "goalsAgainst": 44,
+          "ppg": 1.32,
+          "xgDiff": 0.4
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
+          "rank": 14,
+          "points": 34,
+          "goalsFor": 36,
+          "goalsAgainst": 47,
           "ppg": 1.0,
-          "xgDiff": -1.5
+          "xgDiff": -0.9
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 12,
-          "points": 9,
-          "goalsFor": 9,
-          "goalsAgainst": 5,
-          "ppg": 1.8,
-          "xgDiff": 0.6
+          "points": 15,
+          "goalsFor": 15,
+          "goalsAgainst": 26,
+          "ppg": 1.0,
+          "xgDiff": -1.6
         }
       ]
     },
     {
       "rank": 13,
-      "clubId": "fc-nordsjaelland",
-      "clubName": "FC Nordsjaelland",
-      "shortName": "FC ",
-      "logo": "https://highlightly.net/soccer/images/teams/339482.png",
+      "clubId": "erzurumspor",
+      "clubName": "Erzurumspor FK",
+      "shortName": "ERZ",
+      "logo": "https://highlightly.net/soccer/images/teams/859443.png",
       "overall": {
-        "played": 5,
-        "won": 2,
-        "drawn": 2,
-        "lost": 1,
-        "goalsFor": 10,
-        "goalsAgainst": 7,
-        "goalDifference": 3,
-        "points": 8
+        "played": 15,
+        "won": 4,
+        "drawn": 3,
+        "lost": 8,
+        "goalsFor": 12,
+        "goalsAgainst": 24,
+        "goalDifference": -12,
+        "points": 15
       },
       "home": {
-        "played": 2,
-        "won": 1,
+        "played": 8,
+        "won": 3,
         "drawn": 1,
-        "lost": 0,
-        "goalsFor": 5,
-        "goalsAgainst": 4,
-        "goalDifference": 1,
-        "points": 4
+        "lost": 4,
+        "goalsFor": 7,
+        "goalsAgainst": 11,
+        "goalDifference": -4,
+        "points": 10
       },
       "away": {
-        "played": 3,
+        "played": 7,
         "won": 1,
-        "drawn": 1,
-        "lost": 1,
+        "drawn": 2,
+        "lost": 4,
         "goalsFor": 5,
-        "goalsAgainst": 3,
-        "goalDifference": 2,
-        "points": 4
+        "goalsAgainst": 13,
+        "goalDifference": -8,
+        "points": 5
       },
       "form": [
-        "W",
-        "W",
         "L",
         "D",
-        "D"
+        "L",
+        "L",
+        "L"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-hnk-hajduk-split-fc-nordsjaelland-r5",
-          "result": "W",
-          "opponentClubId": "hnk-hajduk-split",
-          "opponentName": "HNK Hajduk Split",
-          "score": "0-4",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fc-nordsjaelland-panathinaikos-r4",
-          "result": "W",
-          "opponentClubId": "panathinaikos",
-          "opponentName": "Panathinaikos",
-          "score": "3-2",
+          "matchId": "hl-erzurumspor-kasimpasa-r15",
+          "result": "L",
+          "opponentClubId": "kasimpasa",
+          "opponentName": "Kasımpaşa",
+          "score": "0-1",
           "isHome": true
         },
         {
-          "matchId": "hl-monaco-fc-nordsjaelland-r3",
-          "result": "L",
-          "opponentClubId": "monaco",
-          "opponentName": "Monaco",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fc-nordsjaelland-cska-sofia-r2",
+          "matchId": "hl-erzurumspor-kocaelispor-r14",
           "result": "D",
-          "opponentClubId": "cska-sofia",
-          "opponentName": "CSKA Sofia",
+          "opponentClubId": "kocaelispor",
+          "opponentName": "Kocaelispor FK",
           "score": "2-2",
           "isHome": true
         },
         {
-          "matchId": "hl-heart-of-midlothian-fc-nordsjaelland-r1",
-          "result": "D",
-          "opponentClubId": "heart-of-midlothian",
-          "opponentName": "Heart of Midlothian",
-          "score": "1-1",
+          "matchId": "hl-fenerbahce-erzurumspor-r13",
+          "result": "L",
+          "opponentClubId": "fenerbahce",
+          "opponentName": "Fenerbahçe",
+          "score": "3-0",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-erzurumspor-goztepe-r12",
+          "result": "L",
+          "opponentClubId": "goztepe",
+          "opponentName": "Göztepe",
+          "score": "0-1",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-rizespor-erzurumspor-r11",
+          "result": "L",
+          "opponentClubId": "rizespor",
+          "opponentName": "Çaykur Rizespor",
+          "score": "2-1",
           "isHome": false
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 12,
+          "points": 45,
+          "goalsFor": 42,
+          "goalsAgainst": 46,
+          "ppg": 1.18,
+          "xgDiff": -0.8
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 10,
+          "points": 50,
+          "goalsFor": 48,
+          "goalsAgainst": 44,
+          "ppg": 1.32,
+          "xgDiff": 0.4
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 8,
+          "points": 54,
+          "goalsFor": 51,
+          "goalsAgainst": 41,
+          "ppg": 1.42,
+          "xgDiff": 1.1
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 13,
-          "points": 8,
-          "goalsFor": 10,
-          "goalsAgainst": 7,
-          "ppg": 1.6,
-          "xgDiff": 0.4
+          "points": 15,
+          "goalsFor": 12,
+          "goalsAgainst": 24,
+          "ppg": 1.0,
+          "xgDiff": -1.8
         }
       ]
     },
     {
       "rank": 14,
-      "clubId": "aarhus-gf",
-      "clubName": "Aarhus GF",
-      "shortName": "AAR",
-      "logo": "https://highlightly.net/soccer/images/teams/346290.png",
+      "clubId": "konyaspor",
+      "clubName": "Konyaspor",
+      "shortName": "KON",
+      "logo": "https://highlightly.net/soccer/images/teams/517341.png",
       "overall": {
-        "played": 5,
-        "won": 2,
+        "played": 15,
+        "won": 4,
         "drawn": 2,
-        "lost": 1,
-        "goalsFor": 6,
-        "goalsAgainst": 3,
-        "goalDifference": 3,
-        "points": 8
+        "lost": 9,
+        "goalsFor": 13,
+        "goalsAgainst": 22,
+        "goalDifference": -9,
+        "points": 14
       },
       "home": {
-        "played": 3,
-        "won": 1,
-        "drawn": 2,
-        "lost": 0,
-        "goalsFor": 2,
-        "goalsAgainst": 1,
-        "goalDifference": 1,
-        "points": 5
+        "played": 8,
+        "won": 3,
+        "drawn": 1,
+        "lost": 4,
+        "goalsFor": 8,
+        "goalsAgainst": 11,
+        "goalDifference": -3,
+        "points": 10
       },
       "away": {
-        "played": 2,
+        "played": 7,
         "won": 1,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 4,
-        "goalsAgainst": 2,
-        "goalDifference": 2,
-        "points": 3
+        "drawn": 1,
+        "lost": 5,
+        "goalsFor": 5,
+        "goalsAgainst": 11,
+        "goalDifference": -6,
+        "points": 4
       },
       "form": [
+        "L",
         "W",
         "W",
-        "D",
-        "D",
+        "L",
         "L"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-aarhus-gf-fc-twente-r5",
-          "result": "W",
-          "opponentClubId": "fc-twente",
-          "opponentName": "FC Twente",
-          "score": "1-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-brann-aarhus-gf-r4",
-          "result": "W",
-          "opponentClubId": "brann",
-          "opponentName": "Brann",
-          "score": "1-4",
+          "matchId": "hl-goztepe-konyaspor-r15",
+          "result": "L",
+          "opponentClubId": "goztepe",
+          "opponentName": "Göztepe",
+          "score": "3-1",
           "isHome": false
         },
         {
-          "matchId": "hl-aarhus-gf-sc-braga-r3",
-          "result": "D",
-          "opponentClubId": "sc-braga",
-          "opponentName": "SC Braga",
-          "score": "0-0",
+          "matchId": "hl-konyaspor-gaziantep-fk-r14",
+          "result": "W",
+          "opponentClubId": "gaziantep-fk",
+          "opponentName": "Gaziantep FK",
+          "score": "2-0",
           "isHome": true
         },
         {
-          "matchId": "hl-aarhus-gf-egnatia-rrogozhine-r2",
-          "result": "D",
-          "opponentClubId": "egnatia-rrogozhine",
-          "opponentName": "Egnatia Rrogozhinë",
-          "score": "1-1",
-          "isHome": true
+          "matchId": "hl-alanyaspor-konyaspor-r13",
+          "result": "W",
+          "opponentClubId": "alanyaspor",
+          "opponentName": "Alanyaspor",
+          "score": "1-2",
+          "isHome": false
         },
         {
-          "matchId": "hl-gent-aarhus-gf-r1",
+          "matchId": "hl-konyaspor-besiktas-r12",
           "result": "L",
-          "opponentClubId": "gent",
-          "opponentName": "Gent",
+          "opponentClubId": "besiktas",
+          "opponentName": "Beşiktaş",
+          "score": "2-4",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-samsunspor-konyaspor-r11",
+          "result": "L",
+          "opponentClubId": "samsunspor",
+          "opponentName": "Samsunspor",
           "score": "1-0",
           "isHome": false
         }
@@ -1703,2767 +1703,535 @@
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 16,
+          "points": 41,
+          "goalsFor": 40,
+          "goalsAgainst": 53,
+          "ppg": 1.08,
+          "xgDiff": -1.0
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 10,
+          "points": 46,
+          "goalsFor": 44,
+          "goalsAgainst": 48,
+          "ppg": 1.31,
+          "xgDiff": -0.3
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 9,
+          "points": 40,
+          "goalsFor": 43,
+          "goalsAgainst": 50,
+          "ppg": 1.18,
+          "xgDiff": -0.6
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 14,
-          "points": 8,
-          "goalsFor": 6,
-          "goalsAgainst": 3,
-          "ppg": 1.6,
-          "xgDiff": 0.4
+          "points": 14,
+          "goalsFor": 13,
+          "goalsAgainst": 22,
+          "ppg": 0.93,
+          "xgDiff": -1.3
         }
       ]
     },
     {
       "rank": 15,
-      "clubId": "fc-copenhagen",
-      "clubName": "FC Copenhagen",
-      "shortName": "FC ",
-      "logo": "https://highlightly.net/soccer/images/teams/341184.png",
+      "clubId": "alanyaspor",
+      "clubName": "Alanyaspor",
+      "shortName": "ALA",
+      "logo": "https://highlightly.net/soccer/images/teams/848380.png",
       "overall": {
-        "played": 5,
-        "won": 2,
-        "drawn": 2,
-        "lost": 1,
-        "goalsFor": 8,
-        "goalsAgainst": 6,
-        "goalDifference": 2,
-        "points": 8
+        "played": 15,
+        "won": 3,
+        "drawn": 4,
+        "lost": 8,
+        "goalsFor": 13,
+        "goalsAgainst": 25,
+        "goalDifference": -12,
+        "points": 13
       },
       "home": {
-        "played": 3,
-        "won": 2,
-        "drawn": 1,
-        "lost": 0,
+        "played": 7,
+        "won": 1,
+        "drawn": 2,
+        "lost": 4,
         "goalsFor": 6,
-        "goalsAgainst": 2,
-        "goalDifference": 4,
-        "points": 7
+        "goalsAgainst": 10,
+        "goalDifference": -4,
+        "points": 5
       },
       "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 2,
-        "goalsAgainst": 4,
-        "goalDifference": -2,
-        "points": 1
+        "played": 8,
+        "won": 2,
+        "drawn": 2,
+        "lost": 4,
+        "goalsFor": 7,
+        "goalsAgainst": 15,
+        "goalDifference": -8,
+        "points": 8
       },
       "form": [
+        "L",
         "D",
         "L",
-        "W",
-        "D",
-        "W"
+        "L",
+        "L"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-fc-copenhagen-fc-lugano-r5",
-          "result": "D",
-          "opponentClubId": "fc-lugano",
-          "opponentName": "FC Lugano",
-          "score": "1-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-inter-club-d'escaldes-fc-copenhagen-r4",
+          "matchId": "hl-alanyaspor-samsunspor-r15",
           "result": "L",
-          "opponentClubId": "inter-club-d'escaldes",
-          "opponentName": "Inter Club d'Escaldes",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fc-copenhagen-saburtalo-r3",
-          "result": "W",
-          "opponentClubId": "saburtalo",
-          "opponentName": "Saburtalo",
-          "score": "2-1",
+          "opponentClubId": "samsunspor",
+          "opponentName": "Samsunspor",
+          "score": "1-2",
           "isHome": true
         },
         {
-          "matchId": "hl-fk-crvena-zvezda-fc-copenhagen-r2",
+          "matchId": "hl-amed-alanyaspor-r14",
           "result": "D",
-          "opponentClubId": "fk-crvena-zvezda",
-          "opponentName": "FK Crvena zvezda",
-          "score": "2-2",
+          "opponentClubId": "amed",
+          "opponentName": "Amed SK",
+          "score": "1-1",
           "isHome": false
         },
         {
-          "matchId": "hl-fc-copenhagen-sc-braga-r1",
-          "result": "W",
-          "opponentClubId": "sc-braga",
-          "opponentName": "SC Braga",
-          "score": "3-0",
+          "matchId": "hl-alanyaspor-konyaspor-r13",
+          "result": "L",
+          "opponentClubId": "konyaspor",
+          "opponentName": "Konyaspor",
+          "score": "1-2",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-kasimpasa-alanyaspor-r12",
+          "result": "L",
+          "opponentClubId": "kasimpasa",
+          "opponentName": "Kasımpaşa",
+          "score": "2-1",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-alanyaspor-trabzonspor-r11",
+          "result": "L",
+          "opponentClubId": "trabzonspor",
+          "opponentName": "Trabzonspor",
+          "score": "0-2",
           "isHome": true
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 8,
+          "points": 52,
+          "goalsFor": 53,
+          "goalsAgainst": 50,
+          "ppg": 1.37,
+          "xgDiff": 0.2
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 15,
+          "points": 42,
+          "goalsFor": 41,
+          "goalsAgainst": 50,
+          "ppg": 1.2,
+          "xgDiff": -0.7
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 11,
+          "points": 37,
+          "goalsFor": 41,
+          "goalsAgainst": 41,
+          "ppg": 1.09,
+          "xgDiff": 0.0
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 15,
-          "points": 8,
-          "goalsFor": 8,
-          "goalsAgainst": 6,
-          "ppg": 1.6,
-          "xgDiff": 0.3
+          "points": 13,
+          "goalsFor": 13,
+          "goalsAgainst": 25,
+          "ppg": 0.87,
+          "xgDiff": -1.8
         }
       ]
     },
     {
       "rank": 16,
-      "clubId": "fk-crvena-zvezda",
-      "clubName": "FK Crvena zvezda",
-      "shortName": "FK ",
-      "logo": "https://highlightly.net/soccer/images/teams/509682.png",
+      "clubId": "samsunspor",
+      "clubName": "Samsunspor",
+      "shortName": "SAM",
+      "logo": "https://highlightly.net/soccer/images/teams/3066937.png",
       "overall": {
-        "played": 5,
-        "won": 2,
-        "drawn": 2,
-        "lost": 1,
-        "goalsFor": 8,
-        "goalsAgainst": 7,
-        "goalDifference": 1,
-        "points": 8
+        "played": 15,
+        "won": 4,
+        "drawn": 1,
+        "lost": 10,
+        "goalsFor": 19,
+        "goalsAgainst": 36,
+        "goalDifference": -17,
+        "points": 13
       },
       "home": {
-        "played": 2,
-        "won": 1,
+        "played": 7,
+        "won": 2,
         "drawn": 1,
-        "lost": 0,
-        "goalsFor": 4,
-        "goalsAgainst": 3,
-        "goalDifference": 1,
-        "points": 4
+        "lost": 4,
+        "goalsFor": 9,
+        "goalsAgainst": 16,
+        "goalDifference": -7,
+        "points": 7
       },
       "away": {
-        "played": 3,
-        "won": 1,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 4,
-        "goalsAgainst": 4,
-        "goalDifference": 0,
-        "points": 4
+        "played": 8,
+        "won": 2,
+        "drawn": 0,
+        "lost": 6,
+        "goalsFor": 10,
+        "goalsAgainst": 20,
+        "goalDifference": -10,
+        "points": 6
       },
       "form": [
         "W",
-        "D",
+        "L",
         "W",
-        "D",
-        "L"
+        "L",
+        "W"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-saburtalo-fk-crvena-zvezda-r5",
+          "matchId": "hl-alanyaspor-samsunspor-r15",
           "result": "W",
-          "opponentClubId": "saburtalo",
-          "opponentName": "Saburtalo",
-          "score": "0-1",
+          "opponentClubId": "alanyaspor",
+          "opponentName": "Alanyaspor",
+          "score": "1-2",
           "isHome": false
         },
         {
-          "matchId": "hl-gent-fk-crvena-zvezda-r4",
-          "result": "D",
-          "opponentClubId": "gent",
-          "opponentName": "Gent",
-          "score": "1-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fk-crvena-zvezda-inter-club-d'escaldes-r3",
-          "result": "W",
-          "opponentClubId": "inter-club-d'escaldes",
-          "opponentName": "Inter Club d'Escaldes",
-          "score": "2-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fk-crvena-zvezda-fc-copenhagen-r2",
-          "result": "D",
-          "opponentClubId": "fc-copenhagen",
-          "opponentName": "FC Copenhagen",
-          "score": "2-2",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fc-lugano-fk-crvena-zvezda-r1",
+          "matchId": "hl-besiktas-samsunspor-r14",
           "result": "L",
-          "opponentClubId": "fc-lugano",
-          "opponentName": "FC Lugano",
-          "score": "3-2",
+          "opponentClubId": "besiktas",
+          "opponentName": "Beşiktaş",
+          "score": "6-2",
           "isHome": false
+        },
+        {
+          "matchId": "hl-samsunspor-genclerbirligi-r13",
+          "result": "W",
+          "opponentClubId": "genclerbirligi",
+          "opponentName": "Gençlerbirliği",
+          "score": "3-1",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-galatasaray-samsunspor-r12",
+          "result": "L",
+          "opponentClubId": "galatasaray",
+          "opponentName": "Galatasaray",
+          "score": "2-1",
+          "isHome": false
+        },
+        {
+          "matchId": "hl-samsunspor-konyaspor-r11",
+          "result": "W",
+          "opponentClubId": "konyaspor",
+          "opponentName": "Konyaspor",
+          "score": "1-0",
+          "isHome": true
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
+          "rank": 13,
+          "points": 43,
+          "goalsFor": 42,
           "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "ppg": 1.13,
+          "xgDiff": -0.8
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 3,
+          "points": 61,
+          "goalsFor": 53,
+          "goalsAgainst": 40,
+          "ppg": 1.74,
+          "xgDiff": 1.0
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 7,
+          "points": 51,
+          "goalsFor": 46,
+          "goalsAgainst": 45,
+          "ppg": 1.5,
+          "xgDiff": 0.1
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 16,
-          "points": 8,
-          "goalsFor": 8,
-          "goalsAgainst": 7,
-          "ppg": 1.6,
-          "xgDiff": 0.1
+          "points": 13,
+          "goalsFor": 19,
+          "goalsAgainst": 36,
+          "ppg": 0.87,
+          "xgDiff": -2.5
         }
       ]
     },
     {
       "rank": 17,
-      "clubId": "egnatia-rrogozhine",
-      "clubName": "Egnatia Rrogozhinë",
-      "shortName": "EGN",
-      "logo": "https://highlightly.net/soccer/images/teams/2832061.png",
+      "clubId": "gaziantep-fk",
+      "clubName": "Gaziantep FK",
+      "shortName": "GFK",
+      "logo": "https://highlightly.net/soccer/images/teams/3041407.png",
       "overall": {
-        "played": 5,
+        "played": 15,
         "won": 2,
         "drawn": 2,
-        "lost": 1,
-        "goalsFor": 7,
-        "goalsAgainst": 6,
-        "goalDifference": 1,
+        "lost": 11,
+        "goalsFor": 11,
+        "goalsAgainst": 27,
+        "goalDifference": -16,
         "points": 8
       },
       "home": {
-        "played": 3,
-        "won": 2,
-        "drawn": 1,
-        "lost": 0,
-        "goalsFor": 6,
-        "goalsAgainst": 3,
-        "goalDifference": 3,
-        "points": 7
+        "played": 8,
+        "won": 0,
+        "drawn": 2,
+        "lost": 6,
+        "goalsFor": 5,
+        "goalsAgainst": 16,
+        "goalDifference": -11,
+        "points": 2
       },
       "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 1,
-        "goalsAgainst": 3,
-        "goalDifference": -2,
-        "points": 1
+        "played": 7,
+        "won": 2,
+        "drawn": 0,
+        "lost": 5,
+        "goalsFor": 6,
+        "goalsAgainst": 11,
+        "goalDifference": -5,
+        "points": 6
       },
       "form": [
-        "W",
-        "W",
         "L",
-        "D",
-        "D"
+        "L",
+        "L",
+        "L",
+        "L"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-egnatia-rrogozhine-kauno-zalgiris-r5",
-          "result": "W",
-          "opponentClubId": "kauno-zalgiris",
-          "opponentName": "Kauno Žalgiris",
-          "score": "3-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-egnatia-rrogozhine-lincoln-red-imps-r4",
-          "result": "W",
-          "opponentClubId": "lincoln-red-imps",
-          "opponentName": "Lincoln Red Imps",
-          "score": "2-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-universitatea-craiova-egnatia-rrogozhine-r3",
+          "matchId": "hl-gaziantep-fk-besiktas-r15",
           "result": "L",
-          "opponentClubId": "universitatea-craiova",
-          "opponentName": "Universitatea Craiova",
+          "opponentClubId": "besiktas",
+          "opponentName": "Beşiktaş",
+          "score": "1-3",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-konyaspor-gaziantep-fk-r14",
+          "result": "L",
+          "opponentClubId": "konyaspor",
+          "opponentName": "Konyaspor",
           "score": "2-0",
           "isHome": false
         },
         {
-          "matchId": "hl-aarhus-gf-egnatia-rrogozhine-r2",
-          "result": "D",
-          "opponentClubId": "aarhus-gf",
-          "opponentName": "Aarhus GF",
-          "score": "1-1",
+          "matchId": "hl-gaziantep-fk-amed-r13",
+          "result": "L",
+          "opponentClubId": "amed",
+          "opponentName": "Amed SK",
+          "score": "1-2",
+          "isHome": true
+        },
+        {
+          "matchId": "hl-genclerbirligi-gaziantep-fk-r12",
+          "result": "L",
+          "opponentClubId": "genclerbirligi",
+          "opponentName": "Gençlerbirliği",
+          "score": "1-0",
           "isHome": false
         },
         {
-          "matchId": "hl-egnatia-rrogozhine-fc-midtjylland-r1",
-          "result": "D",
-          "opponentClubId": "fc-midtjylland",
-          "opponentName": "FC Midtjylland",
-          "score": "1-1",
+          "matchId": "hl-gaziantep-fk-kasimpasa-r11",
+          "result": "L",
+          "opponentClubId": "kasimpasa",
+          "opponentName": "Kasımpaşa",
+          "score": "0-2",
           "isHome": true
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 11,
+          "points": 44,
+          "goalsFor": 50,
+          "goalsAgainst": 57,
+          "ppg": 1.16,
+          "xgDiff": -0.6
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 13,
+          "points": 44,
+          "goalsFor": 43,
+          "goalsAgainst": 48,
+          "ppg": 1.26,
+          "xgDiff": -0.4
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 12,
+          "points": 37,
+          "goalsFor": 43,
+          "goalsAgainst": 58,
+          "ppg": 1.09,
+          "xgDiff": -1.2
         },
         {
-          "season": "2026 (5H)",
+          "season": "2026 (15H)",
           "rank": 17,
           "points": 8,
-          "goalsFor": 7,
-          "goalsAgainst": 6,
-          "ppg": 1.6,
-          "xgDiff": 0.1
+          "goalsFor": 11,
+          "goalsAgainst": 27,
+          "ppg": 0.53,
+          "xgDiff": -2.4
         }
       ]
     },
     {
       "rank": 18,
-      "clubId": "gent",
-      "clubName": "Gent",
-      "shortName": "GEN",
-      "logo": "https://highlightly.net/soccer/images/teams/537765.png",
+      "clubId": "eyupspor",
+      "clubName": "Eyüpspor",
+      "shortName": "EYP",
+      "logo": "https://highlightly.net/soccer/images/teams/3054172.png",
       "overall": {
-        "played": 5,
-        "won": 2,
-        "drawn": 2,
-        "lost": 1,
-        "goalsFor": 5,
-        "goalsAgainst": 5,
-        "goalDifference": 0,
-        "points": 8
-      },
-      "home": {
-        "played": 2,
+        "played": 15,
         "won": 1,
         "drawn": 1,
-        "lost": 0,
-        "goalsFor": 2,
-        "goalsAgainst": 1,
-        "goalDifference": 1,
+        "lost": 13,
+        "goalsFor": 4,
+        "goalsAgainst": 40,
+        "goalDifference": -36,
         "points": 4
-      },
-      "away": {
-        "played": 3,
-        "won": 1,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 3,
-        "goalsAgainst": 4,
-        "goalDifference": -1,
-        "points": 4
-      },
-      "form": [
-        "W",
-        "D",
-        "D",
-        "L",
-        "W"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-fc-thun-gent-r5",
-          "result": "W",
-          "opponentClubId": "fc-thun",
-          "opponentName": "FC Thun",
-          "score": "2-3",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-gent-fk-crvena-zvezda-r4",
-          "result": "D",
-          "opponentClubId": "fk-crvena-zvezda",
-          "opponentName": "FK Crvena zvezda",
-          "score": "1-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-kups-gent-r3",
-          "result": "D",
-          "opponentClubId": "kups",
-          "opponentName": "KuPS",
-          "score": "0-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-sc-braga-gent-r2",
-          "result": "L",
-          "opponentClubId": "sc-braga",
-          "opponentName": "SC Braga",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-gent-aarhus-gf-r1",
-          "result": "W",
-          "opponentClubId": "aarhus-gf",
-          "opponentName": "Aarhus GF",
-          "score": "1-0",
-          "isHome": true
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 18,
-          "points": 8,
-          "goalsFor": 5,
-          "goalsAgainst": 5,
-          "ppg": 1.6,
-          "xgDiff": 0.0
-        }
-      ]
-    },
-    {
-      "rank": 19,
-      "clubId": "sc-braga",
-      "clubName": "SC Braga",
-      "shortName": "SC ",
-      "logo": "https://highlightly.net/soccer/images/teams/185451.png",
-      "overall": {
-        "played": 5,
-        "won": 2,
-        "drawn": 1,
-        "lost": 2,
-        "goalsFor": 6,
-        "goalsAgainst": 4,
-        "goalDifference": 2,
-        "points": 7
       },
       "home": {
-        "played": 2,
-        "won": 2,
+        "played": 8,
+        "won": 1,
         "drawn": 0,
-        "lost": 0,
-        "goalsFor": 6,
-        "goalsAgainst": 0,
-        "goalDifference": 6,
-        "points": 6
+        "lost": 7,
+        "goalsFor": 3,
+        "goalsAgainst": 20,
+        "goalDifference": -17,
+        "points": 3
       },
       "away": {
-        "played": 3,
+        "played": 7,
         "won": 0,
         "drawn": 1,
-        "lost": 2,
-        "goalsFor": 0,
-        "goalsAgainst": 4,
-        "goalDifference": -4,
+        "lost": 6,
+        "goalsFor": 1,
+        "goalsAgainst": 20,
+        "goalDifference": -19,
         "points": 1
       },
       "form": [
         "L",
-        "W",
         "D",
-        "W",
+        "L",
+        "L",
         "L"
       ],
       "recentMatches": [
         {
-          "matchId": "hl-brann-sc-braga-r5",
+          "matchId": "hl-eyupspor-galatasaray-r15",
           "result": "L",
-          "opponentClubId": "brann",
-          "opponentName": "Brann",
-          "score": "1-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-sc-braga-kups-r4",
-          "result": "W",
-          "opponentClubId": "kups",
-          "opponentName": "KuPS",
-          "score": "4-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-aarhus-gf-sc-braga-r3",
-          "result": "D",
-          "opponentClubId": "aarhus-gf",
-          "opponentName": "Aarhus GF",
-          "score": "0-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-sc-braga-gent-r2",
-          "result": "W",
-          "opponentClubId": "gent",
-          "opponentName": "Gent",
-          "score": "2-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fc-copenhagen-sc-braga-r1",
-          "result": "L",
-          "opponentClubId": "fc-copenhagen",
-          "opponentName": "FC Copenhagen",
-          "score": "3-0",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 19,
-          "points": 7,
-          "goalsFor": 6,
-          "goalsAgainst": 4,
-          "ppg": 1.4,
-          "xgDiff": 0.3
-        }
-      ]
-    },
-    {
-      "rank": 20,
-      "clubId": "mjallby-aif",
-      "clubName": "Mjällby AIF",
-      "shortName": "MJÄ",
-      "logo": "https://highlightly.net/soccer/images/teams/1907024.png",
-      "overall": {
-        "played": 5,
-        "won": 2,
-        "drawn": 1,
-        "lost": 2,
-        "goalsFor": 5,
-        "goalsAgainst": 3,
-        "goalDifference": 2,
-        "points": 7
-      },
-      "home": {
-        "played": 3,
-        "won": 2,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 4,
-        "goalsAgainst": 1,
-        "goalDifference": 3,
-        "points": 6
-      },
-      "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 1,
-        "goalsAgainst": 2,
-        "goalDifference": -1,
-        "points": 1
-      },
-      "form": [
-        "L",
-        "L",
-        "W",
-        "D",
-        "W"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-mjallby-aif-pafos-fc-r5",
-          "result": "L",
-          "opponentClubId": "pafos-fc",
-          "opponentName": "Pafos FC",
-          "score": "0-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-kairat-almaty-mjallby-aif-r4",
-          "result": "L",
-          "opponentClubId": "kairat-almaty",
-          "opponentName": "Kairat Almaty",
-          "score": "1-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-mjallby-aif-borac-banja-luka-r3",
-          "result": "W",
-          "opponentClubId": "borac-banja-luka",
-          "opponentName": "Borac Banja Luka",
-          "score": "2-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-saburtalo-mjallby-aif-r2",
-          "result": "D",
-          "opponentClubId": "saburtalo",
-          "opponentName": "Saburtalo",
-          "score": "1-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-mjallby-aif-inter-club-d'escaldes-r1",
-          "result": "W",
-          "opponentClubId": "inter-club-d'escaldes",
-          "opponentName": "Inter Club d'Escaldes",
-          "score": "2-0",
-          "isHome": true
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 20,
-          "points": 7,
-          "goalsFor": 5,
-          "goalsAgainst": 3,
-          "ppg": 1.4,
-          "xgDiff": 0.3
-        }
-      ]
-    },
-    {
-      "rank": 21,
-      "clubId": "fc-midtjylland",
-      "clubName": "FC Midtjylland",
-      "shortName": "FC ",
-      "logo": "https://highlightly.net/soccer/images/teams/338631.png",
-      "overall": {
-        "played": 5,
-        "won": 2,
-        "drawn": 1,
-        "lost": 2,
-        "goalsFor": 8,
-        "goalsAgainst": 8,
-        "goalDifference": 0,
-        "points": 7
-      },
-      "home": {
-        "played": 2,
-        "won": 0,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 1,
-        "goalsAgainst": 7,
-        "goalDifference": -6,
-        "points": 0
-      },
-      "away": {
-        "played": 3,
-        "won": 2,
-        "drawn": 1,
-        "lost": 0,
-        "goalsFor": 7,
-        "goalsAgainst": 1,
-        "goalDifference": 6,
-        "points": 7
-      },
-      "form": [
-        "W",
-        "W",
-        "L",
-        "L",
-        "D"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-lincoln-red-imps-fc-midtjylland-r5",
-          "result": "W",
-          "opponentClubId": "lincoln-red-imps",
-          "opponentName": "Lincoln Red Imps",
-          "score": "0-4",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-pafos-fc-fc-midtjylland-r4",
-          "result": "W",
-          "opponentClubId": "pafos-fc",
-          "opponentName": "Pafos FC",
-          "score": "0-2",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fc-midtjylland-ajax-r3",
-          "result": "L",
-          "opponentClubId": "ajax",
-          "opponentName": "Ajax",
-          "score": "1-6",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fc-midtjylland-st.-truiden-r2",
-          "result": "L",
-          "opponentClubId": "st.-truiden",
-          "opponentName": "St. Truiden",
-          "score": "0-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-egnatia-rrogozhine-fc-midtjylland-r1",
-          "result": "D",
-          "opponentClubId": "egnatia-rrogozhine",
-          "opponentName": "Egnatia Rrogozhinë",
-          "score": "1-1",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 21,
-          "points": 7,
-          "goalsFor": 8,
-          "goalsAgainst": 8,
-          "ppg": 1.4,
-          "xgDiff": 0.0
-        }
-      ]
-    },
-    {
-      "rank": 22,
-      "clubId": "hnk-hajduk-split",
-      "clubName": "HNK Hajduk Split",
-      "shortName": "HNK",
-      "logo": "https://highlightly.net/soccer/images/teams/518192.png",
-      "overall": {
-        "played": 5,
-        "won": 2,
-        "drawn": 0,
-        "lost": 3,
-        "goalsFor": 3,
-        "goalsAgainst": 8,
-        "goalDifference": -5,
-        "points": 6
-      },
-      "home": {
-        "played": 3,
-        "won": 1,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 2,
-        "goalsAgainst": 7,
-        "goalDifference": -5,
-        "points": 3
-      },
-      "away": {
-        "played": 2,
-        "won": 1,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 1,
-        "goalsAgainst": 1,
-        "goalDifference": 0,
-        "points": 3
-      },
-      "form": [
-        "L",
-        "L",
-        "L",
-        "W",
-        "W"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-hnk-hajduk-split-fc-nordsjaelland-r5",
-          "result": "L",
-          "opponentClubId": "fc-nordsjaelland",
-          "opponentName": "FC Nordsjaelland",
+          "opponentClubId": "galatasaray",
+          "opponentName": "Galatasaray",
           "score": "0-4",
           "isHome": true
         },
         {
-          "matchId": "hl-hnk-hajduk-split-st.-truiden-r4",
-          "result": "L",
-          "opponentClubId": "st.-truiden",
-          "opponentName": "St. Truiden",
-          "score": "0-2",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-lincoln-red-imps-hnk-hajduk-split-r3",
-          "result": "L",
-          "opponentClubId": "lincoln-red-imps",
-          "opponentName": "Lincoln Red Imps",
-          "score": "1-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fc-thun-hnk-hajduk-split-r2",
-          "result": "W",
-          "opponentClubId": "fc-thun",
-          "opponentName": "FC Thun",
-          "score": "0-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-hnk-hajduk-split-ajax-r1",
-          "result": "W",
-          "opponentClubId": "ajax",
-          "opponentName": "Ajax",
-          "score": "2-1",
-          "isHome": true
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 22,
-          "points": 6,
-          "goalsFor": 3,
-          "goalsAgainst": 8,
-          "ppg": 1.2,
-          "xgDiff": -0.8
-        }
-      ]
-    },
-    {
-      "rank": 23,
-      "clubId": "fk-jablonec",
-      "clubName": "FK Jablonec",
-      "shortName": "FK ",
-      "logo": "https://highlightly.net/soccer/images/teams/955606.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 2,
-        "lost": 2,
-        "goalsFor": 5,
-        "goalsAgainst": 6,
-        "goalDifference": -1,
-        "points": 5
-      },
-      "home": {
-        "played": 2,
-        "won": 1,
-        "drawn": 1,
-        "lost": 0,
-        "goalsFor": 2,
-        "goalsAgainst": 0,
-        "goalDifference": 2,
-        "points": 4
-      },
-      "away": {
-        "played": 3,
-        "won": 0,
-        "drawn": 1,
-        "lost": 2,
-        "goalsFor": 3,
-        "goalsAgainst": 6,
-        "goalDifference": -3,
-        "points": 1
-      },
-      "form": [
-        "L",
-        "W",
-        "D",
-        "D",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-trabzonspor-fk-jablonec-r5",
-          "result": "L",
-          "opponentClubId": "trabzonspor",
-          "opponentName": "Trabzonspor",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fk-jablonec-fc-lugano-r4",
-          "result": "W",
-          "opponentClubId": "fc-lugano",
-          "opponentName": "FC Lugano",
-          "score": "2-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-riga-fc-fk-jablonec-r3",
+          "matchId": "hl-genclerbirligi-eyupspor-r14",
           "result": "D",
-          "opponentClubId": "riga-fc",
-          "opponentName": "Riga FC",
-          "score": "1-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fk-jablonec-brighton-r2",
-          "result": "D",
-          "opponentClubId": "brighton",
-          "opponentName": "Brighton",
+          "opponentClubId": "genclerbirligi",
+          "opponentName": "Gençlerbirliği",
           "score": "0-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-sc-freiburg-fk-jablonec-r1",
-          "result": "L",
-          "opponentClubId": "sc-freiburg",
-          "opponentName": "SC Freiburg",
-          "score": "3-2",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 23,
-          "points": 5,
-          "goalsFor": 5,
-          "goalsAgainst": 6,
-          "ppg": 1.0,
-          "xgDiff": -0.1
-        }
-      ]
-    },
-    {
-      "rank": 24,
-      "clubId": "kairat-almaty",
-      "clubName": "Kairat Almaty",
-      "shortName": "KAI",
-      "logo": "https://highlightly.net/soccer/images/teams/565848.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 2,
-        "lost": 2,
-        "goalsFor": 4,
-        "goalsAgainst": 10,
-        "goalDifference": -6,
-        "points": 5
-      },
-      "home": {
-        "played": 3,
-        "won": 1,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 2,
-        "goalsAgainst": 8,
-        "goalDifference": -6,
-        "points": 3
-      },
-      "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 2,
-        "lost": 0,
-        "goalsFor": 2,
-        "goalsAgainst": 2,
-        "goalDifference": 0,
-        "points": 2
-      },
-      "form": [
-        "L",
-        "W",
-        "D",
-        "L",
-        "D"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-kairat-almaty-universitatea-craiova-r5",
-          "result": "L",
-          "opponentClubId": "universitatea-craiova",
-          "opponentName": "Universitatea Craiova",
-          "score": "0-3",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-kairat-almaty-mjallby-aif-r4",
-          "result": "W",
-          "opponentClubId": "mjallby-aif",
-          "opponentName": "Mjällby AIF",
-          "score": "1-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-atalanta-kairat-almaty-r3",
-          "result": "D",
-          "opponentClubId": "atalanta",
-          "opponentName": "Atalanta",
-          "score": "1-1",
           "isHome": false
         },
         {
-          "matchId": "hl-kairat-almaty-panathinaikos-r2",
+          "matchId": "hl-eyupspor-basaksehir-r13",
           "result": "L",
-          "opponentClubId": "panathinaikos",
-          "opponentName": "Panathinaikos",
+          "opponentClubId": "basaksehir",
+          "opponentName": "Başakşehir",
           "score": "1-5",
           "isHome": true
         },
         {
-          "matchId": "hl-riga-fc-kairat-almaty-r1",
-          "result": "D",
-          "opponentClubId": "riga-fc",
-          "opponentName": "Riga FC",
-          "score": "1-1",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 24,
-          "points": 5,
-          "goalsFor": 4,
-          "goalsAgainst": 10,
-          "ppg": 1.0,
-          "xgDiff": -0.9
-        }
-      ]
-    },
-    {
-      "rank": 25,
-      "clubId": "getafe",
-      "clubName": "Getafe",
-      "shortName": "GET",
-      "logo": "https://highlightly.net/soccer/images/teams/465430.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 1,
-        "lost": 3,
-        "goalsFor": 7,
-        "goalsAgainst": 9,
-        "goalDifference": -2,
-        "points": 4
-      },
-      "home": {
-        "played": 3,
-        "won": 1,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 6,
-        "goalsAgainst": 7,
-        "goalDifference": -1,
-        "points": 3
-      },
-      "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 1,
-        "goalsAgainst": 2,
-        "goalDifference": -1,
-        "points": 1
-      },
-      "form": [
-        "L",
-        "W",
-        "L",
-        "D",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-real-sociedad-getafe-r16",
-          "result": "L",
-          "opponentClubId": "real-sociedad",
-          "opponentName": "Real Sociedad",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-getafe-inter-club-d'escaldes-r5",
-          "result": "W",
-          "opponentClubId": "inter-club-d'escaldes",
-          "opponentName": "Inter Club d'Escaldes",
-          "score": "4-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-getafe-valencia-r15",
-          "result": "L",
-          "opponentClubId": "valencia",
-          "opponentName": "Valencia",
-          "score": "0-3",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-espanyol-getafe-r14",
-          "result": "D",
-          "opponentClubId": "espanyol",
-          "opponentName": "Espanyol",
-          "score": "0-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-saburtalo-getafe-r4",
-          "result": "L",
-          "opponentClubId": "saburtalo",
-          "opponentName": "Saburtalo",
-          "score": "1-0",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 25,
-          "points": 4,
-          "goalsFor": 7,
-          "goalsAgainst": 9,
-          "ppg": 0.8,
-          "xgDiff": -0.3
-        }
-      ]
-    },
-    {
-      "rank": 26,
-      "clubId": "cska-sofia",
-      "clubName": "CSKA Sofia",
-      "shortName": "CSK",
-      "logo": "https://highlightly.net/soccer/images/teams/726687.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 1,
-        "lost": 3,
-        "goalsFor": 6,
-        "goalsAgainst": 8,
-        "goalDifference": -2,
-        "points": 4
-      },
-      "home": {
-        "played": 2,
-        "won": 0,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 2,
-        "goalsAgainst": 4,
-        "goalDifference": -2,
-        "points": 0
-      },
-      "away": {
-        "played": 3,
-        "won": 1,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 4,
-        "goalsAgainst": 4,
-        "goalDifference": 0,
-        "points": 4
-      },
-      "form": [
-        "W",
-        "L",
-        "L",
-        "D",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-kups-cska-sofia-r5",
-          "result": "W",
-          "opponentClubId": "kups",
-          "opponentName": "KuPS",
-          "score": "0-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-cska-sofia-trabzonspor-r4",
+          "matchId": "hl-trabzonspor-eyupspor-r12",
           "result": "L",
           "opponentClubId": "trabzonspor",
           "opponentName": "Trabzonspor",
-          "score": "1-2",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-panathinaikos-cska-sofia-r3",
-          "result": "L",
-          "opponentClubId": "panathinaikos",
-          "opponentName": "Panathinaikos",
-          "score": "2-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fc-nordsjaelland-cska-sofia-r2",
-          "result": "D",
-          "opponentClubId": "fc-nordsjaelland",
-          "opponentName": "FC Nordsjaelland",
-          "score": "2-2",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-cska-sofia-monaco-r1",
-          "result": "L",
-          "opponentClubId": "monaco",
-          "opponentName": "Monaco",
-          "score": "1-2",
-          "isHome": true
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 26,
-          "points": 4,
-          "goalsFor": 6,
-          "goalsAgainst": 8,
-          "ppg": 0.8,
-          "xgDiff": -0.3
-        }
-      ]
-    },
-    {
-      "rank": 27,
-      "clubId": "saburtalo",
-      "clubName": "Saburtalo",
-      "shortName": "SAB",
-      "logo": "https://highlightly.net/soccer/images/teams/2980986.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 1,
-        "lost": 3,
-        "goalsFor": 3,
-        "goalsAgainst": 6,
-        "goalDifference": -3,
-        "points": 4
-      },
-      "home": {
-        "played": 3,
-        "won": 1,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 2,
-        "goalsAgainst": 2,
-        "goalDifference": 0,
-        "points": 4
-      },
-      "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 1,
-        "goalsAgainst": 4,
-        "goalDifference": -3,
-        "points": 0
-      },
-      "form": [
-        "L",
-        "W",
-        "L",
-        "D",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-saburtalo-fk-crvena-zvezda-r5",
-          "result": "L",
-          "opponentClubId": "fk-crvena-zvezda",
-          "opponentName": "FK Crvena zvezda",
-          "score": "0-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-saburtalo-getafe-r4",
-          "result": "W",
-          "opponentClubId": "getafe",
-          "opponentName": "Getafe",
           "score": "1-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fc-copenhagen-saburtalo-r3",
-          "result": "L",
-          "opponentClubId": "fc-copenhagen",
-          "opponentName": "FC Copenhagen",
-          "score": "2-1",
           "isHome": false
         },
         {
-          "matchId": "hl-saburtalo-mjallby-aif-r2",
-          "result": "D",
-          "opponentClubId": "mjallby-aif",
-          "opponentName": "Mjällby AIF",
-          "score": "1-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-st.-truiden-saburtalo-r1",
+          "matchId": "hl-eyupspor-kocaelispor-r11",
           "result": "L",
-          "opponentClubId": "st.-truiden",
-          "opponentName": "St. Truiden",
-          "score": "2-0",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 27,
-          "points": 4,
-          "goalsFor": 3,
-          "goalsAgainst": 6,
-          "ppg": 0.8,
-          "xgDiff": -0.4
-        }
-      ]
-    },
-    {
-      "rank": 28,
-      "clubId": "heart-of-midlothian",
-      "clubName": "Heart of Midlothian",
-      "shortName": "HEA",
-      "logo": "https://highlightly.net/soccer/images/teams/216938.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 1,
-        "lost": 3,
-        "goalsFor": 5,
-        "goalsAgainst": 9,
-        "goalDifference": -4,
-        "points": 4
-      },
-      "home": {
-        "played": 3,
-        "won": 1,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 4,
-        "goalsAgainst": 4,
-        "goalDifference": 0,
-        "points": 4
-      },
-      "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 1,
-        "goalsAgainst": 5,
-        "goalDifference": -4,
-        "points": 0
-      },
-      "form": [
-        "W",
-        "L",
-        "L",
-        "L",
-        "D"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-heart-of-midlothian-borac-banja-luka-r5",
-          "result": "W",
-          "opponentClubId": "borac-banja-luka",
-          "opponentName": "Borac Banja Luka",
-          "score": "1-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-heart-of-midlothian-monaco-r4",
-          "result": "L",
-          "opponentClubId": "monaco",
-          "opponentName": "Monaco",
-          "score": "2-3",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fc-thun-heart-of-midlothian-r3",
-          "result": "L",
-          "opponentClubId": "fc-thun",
-          "opponentName": "FC Thun",
-          "score": "3-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-trabzonspor-heart-of-midlothian-r2",
-          "result": "L",
-          "opponentClubId": "trabzonspor",
-          "opponentName": "Trabzonspor",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-heart-of-midlothian-fc-nordsjaelland-r1",
-          "result": "D",
-          "opponentClubId": "fc-nordsjaelland",
-          "opponentName": "FC Nordsjaelland",
-          "score": "1-1",
-          "isHome": true
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 28,
-          "points": 4,
-          "goalsFor": 5,
-          "goalsAgainst": 9,
-          "ppg": 0.8,
-          "xgDiff": -0.6
-        }
-      ]
-    },
-    {
-      "rank": 29,
-      "clubId": "pafos-fc",
-      "clubName": "Pafos FC",
-      "shortName": "PAF",
-      "logo": "https://highlightly.net/soccer/images/teams/2896737.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 1,
-        "lost": 3,
-        "goalsFor": 4,
-        "goalsAgainst": 9,
-        "goalDifference": -5,
-        "points": 4
-      },
-      "home": {
-        "played": 2,
-        "won": 0,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 1,
-        "goalsAgainst": 3,
-        "goalDifference": -2,
-        "points": 1
-      },
-      "away": {
-        "played": 3,
-        "won": 1,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 3,
-        "goalsAgainst": 6,
-        "goalDifference": -3,
-        "points": 3
-      },
-      "form": [
-        "W",
-        "L",
-        "L",
-        "D",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-mjallby-aif-pafos-fc-r5",
-          "result": "W",
-          "opponentClubId": "mjallby-aif",
-          "opponentName": "Mjällby AIF",
-          "score": "0-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-pafos-fc-fc-midtjylland-r4",
-          "result": "L",
-          "opponentClubId": "fc-midtjylland",
-          "opponentName": "FC Midtjylland",
+          "opponentClubId": "kocaelispor",
+          "opponentName": "Kocaelispor FK",
           "score": "0-2",
           "isHome": true
-        },
-        {
-          "matchId": "hl-fc-twente-pafos-fc-r3",
-          "result": "L",
-          "opponentClubId": "fc-twente",
-          "opponentName": "FC Twente",
-          "score": "3-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-pafos-fc-riga-fc-r2",
-          "result": "D",
-          "opponentClubId": "riga-fc",
-          "opponentName": "Riga FC",
-          "score": "1-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-atalanta-pafos-fc-r1",
-          "result": "L",
-          "opponentClubId": "atalanta",
-          "opponentName": "Atalanta",
-          "score": "3-1",
-          "isHome": false
         }
       ],
       "seasonTrends": [
         {
           "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 2,
+          "points": 67,
+          "goalsFor": 56,
+          "goalsAgainst": 33,
+          "ppg": 1.76,
+          "xgDiff": 3.3
         },
         {
           "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 6,
+          "points": 53,
+          "goalsFor": 52,
+          "goalsAgainst": 47,
+          "ppg": 1.47,
+          "xgDiff": 0.4
         },
         {
           "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
+          "rank": 15,
+          "points": 33,
+          "goalsFor": 33,
+          "goalsAgainst": 48,
+          "ppg": 0.97,
+          "xgDiff": -1.2
         },
         {
-          "season": "2026 (5H)",
-          "rank": 29,
+          "season": "2026 (15H)",
+          "rank": 18,
           "points": 4,
           "goalsFor": 4,
-          "goalsAgainst": 9,
-          "ppg": 0.8,
-          "xgDiff": -0.8
-        }
-      ]
-    },
-    {
-      "rank": 30,
-      "clubId": "borac-banja-luka",
-      "clubName": "Borac Banja Luka",
-      "shortName": "BOR",
-      "logo": "https://highlightly.net/soccer/images/teams/2863548.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 0,
-        "lost": 4,
-        "goalsFor": 5,
-        "goalsAgainst": 8,
-        "goalDifference": -3,
-        "points": 3
-      },
-      "home": {
-        "played": 2,
-        "won": 1,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 4,
-        "goalsAgainst": 3,
-        "goalDifference": 1,
-        "points": 3
-      },
-      "away": {
-        "played": 3,
-        "won": 0,
-        "drawn": 0,
-        "lost": 3,
-        "goalsFor": 1,
-        "goalsAgainst": 5,
-        "goalDifference": -4,
-        "points": 0
-      },
-      "form": [
-        "L",
-        "L",
-        "L",
-        "W",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-heart-of-midlothian-borac-banja-luka-r5",
-          "result": "L",
-          "opponentClubId": "heart-of-midlothian",
-          "opponentName": "Heart of Midlothian",
-          "score": "1-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-borac-banja-luka-atalanta-r4",
-          "result": "L",
-          "opponentClubId": "atalanta",
-          "opponentName": "Atalanta",
-          "score": "2-3",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-mjallby-aif-borac-banja-luka-r3",
-          "result": "L",
-          "opponentClubId": "mjallby-aif",
-          "opponentName": "Mjällby AIF",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-borac-banja-luka-kups-r2",
-          "result": "W",
-          "opponentClubId": "kups",
-          "opponentName": "KuPS",
-          "score": "2-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-panathinaikos-borac-banja-luka-r1",
-          "result": "L",
-          "opponentClubId": "panathinaikos",
-          "opponentName": "Panathinaikos",
-          "score": "2-1",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 30,
-          "points": 3,
-          "goalsFor": 5,
-          "goalsAgainst": 8,
-          "ppg": 0.6,
-          "xgDiff": -0.4
-        }
-      ]
-    },
-    {
-      "rank": 31,
-      "clubId": "fc-thun",
-      "clubName": "FC Thun",
-      "shortName": "FC ",
-      "logo": "https://highlightly.net/soccer/images/teams/861996.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 0,
-        "lost": 4,
-        "goalsFor": 5,
-        "goalsAgainst": 10,
-        "goalDifference": -5,
-        "points": 3
-      },
-      "home": {
-        "played": 3,
-        "won": 1,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 5,
-        "goalsAgainst": 5,
-        "goalDifference": 0,
-        "points": 3
-      },
-      "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 0,
-        "goalsAgainst": 5,
-        "goalDifference": -5,
-        "points": 0
-      },
-      "form": [
-        "L",
-        "L",
-        "W",
-        "L",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-fc-thun-gent-r5",
-          "result": "L",
-          "opponentClubId": "gent",
-          "opponentName": "Gent",
-          "score": "2-3",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-ajax-fc-thun-r4",
-          "result": "L",
-          "opponentClubId": "ajax",
-          "opponentName": "Ajax",
-          "score": "4-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-fc-thun-heart-of-midlothian-r3",
-          "result": "W",
-          "opponentClubId": "heart-of-midlothian",
-          "opponentName": "Heart of Midlothian",
-          "score": "3-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fc-thun-hnk-hajduk-split-r2",
-          "result": "L",
-          "opponentClubId": "hnk-hajduk-split",
-          "opponentName": "HNK Hajduk Split",
-          "score": "0-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fc-twente-fc-thun-r1",
-          "result": "L",
-          "opponentClubId": "fc-twente",
-          "opponentName": "FC Twente",
-          "score": "1-0",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 31,
-          "points": 3,
-          "goalsFor": 5,
-          "goalsAgainst": 10,
-          "ppg": 0.6,
-          "xgDiff": -0.8
-        }
-      ]
-    },
-    {
-      "rank": 32,
-      "clubId": "inter-club-d'escaldes",
-      "clubName": "Inter Club d'Escaldes",
-      "shortName": "INT",
-      "logo": "https://highlightly.net/soccer/images/teams/2844826.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 0,
-        "lost": 4,
-        "goalsFor": 5,
-        "goalsAgainst": 11,
-        "goalDifference": -6,
-        "points": 3
-      },
-      "home": {
-        "played": 2,
-        "won": 1,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 3,
-        "goalsAgainst": 3,
-        "goalDifference": 0,
-        "points": 3
-      },
-      "away": {
-        "played": 3,
-        "won": 0,
-        "drawn": 0,
-        "lost": 3,
-        "goalsFor": 2,
-        "goalsAgainst": 8,
-        "goalDifference": -6,
-        "points": 0
-      },
-      "form": [
-        "L",
-        "W",
-        "L",
-        "L",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-getafe-inter-club-d'escaldes-r5",
-          "result": "L",
-          "opponentClubId": "getafe",
-          "opponentName": "Getafe",
-          "score": "4-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-inter-club-d'escaldes-fc-copenhagen-r4",
-          "result": "W",
-          "opponentClubId": "fc-copenhagen",
-          "opponentName": "FC Copenhagen",
-          "score": "2-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fk-crvena-zvezda-inter-club-d'escaldes-r3",
-          "result": "L",
-          "opponentClubId": "fk-crvena-zvezda",
-          "opponentName": "FK Crvena zvezda",
-          "score": "2-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-inter-club-d'escaldes-universitatea-craiova-r2",
-          "result": "L",
-          "opponentClubId": "universitatea-craiova",
-          "opponentName": "Universitatea Craiova",
-          "score": "1-3",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-mjallby-aif-inter-club-d'escaldes-r1",
-          "result": "L",
-          "opponentClubId": "mjallby-aif",
-          "opponentName": "Mjällby AIF",
-          "score": "2-0",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 32,
-          "points": 3,
-          "goalsFor": 5,
-          "goalsAgainst": 11,
-          "ppg": 0.6,
-          "xgDiff": -0.9
-        }
-      ]
-    },
-    {
-      "rank": 33,
-      "clubId": "riga-fc",
-      "clubName": "Riga FC",
-      "shortName": "RIG",
-      "logo": "https://highlightly.net/soccer/images/teams/8616308.png",
-      "overall": {
-        "played": 5,
-        "won": 0,
-        "drawn": 3,
-        "lost": 2,
-        "goalsFor": 4,
-        "goalsAgainst": 11,
-        "goalDifference": -7,
-        "points": 3
-      },
-      "home": {
-        "played": 3,
-        "won": 0,
-        "drawn": 2,
-        "lost": 1,
-        "goalsFor": 3,
-        "goalsAgainst": 8,
-        "goalDifference": -5,
-        "points": 2
-      },
-      "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 1,
-        "lost": 1,
-        "goalsFor": 1,
-        "goalsAgainst": 3,
-        "goalDifference": -2,
-        "points": 1
-      },
-      "form": [
-        "L",
-        "L",
-        "D",
-        "D",
-        "D"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-riga-fc-atalanta-r5",
-          "result": "L",
-          "opponentClubId": "atalanta",
-          "opponentName": "Atalanta",
-          "score": "1-6",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-kauno-zalgiris-riga-fc-r4",
-          "result": "L",
-          "opponentClubId": "kauno-zalgiris",
-          "opponentName": "Kauno Žalgiris",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-riga-fc-fk-jablonec-r3",
-          "result": "D",
-          "opponentClubId": "fk-jablonec",
-          "opponentName": "FK Jablonec",
-          "score": "1-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-pafos-fc-riga-fc-r2",
-          "result": "D",
-          "opponentClubId": "pafos-fc",
-          "opponentName": "Pafos FC",
-          "score": "1-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-riga-fc-kairat-almaty-r1",
-          "result": "D",
-          "opponentClubId": "kairat-almaty",
-          "opponentName": "Kairat Almaty",
-          "score": "1-1",
-          "isHome": true
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 33,
-          "points": 3,
-          "goalsFor": 4,
-          "goalsAgainst": 11,
-          "ppg": 0.6,
-          "xgDiff": -1.1
-        }
-      ]
-    },
-    {
-      "rank": 34,
-      "clubId": "lincoln-red-imps",
-      "clubName": "Lincoln Red Imps",
-      "shortName": "LIN",
-      "logo": "https://highlightly.net/soccer/images/teams/568401.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 0,
-        "lost": 4,
-        "goalsFor": 4,
-        "goalsAgainst": 12,
-        "goalDifference": -8,
-        "points": 3
-      },
-      "home": {
-        "played": 3,
-        "won": 1,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 2,
-        "goalsAgainst": 8,
-        "goalDifference": -6,
-        "points": 3
-      },
-      "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 2,
-        "goalsAgainst": 4,
-        "goalDifference": -2,
-        "points": 0
-      },
-      "form": [
-        "L",
-        "L",
-        "W",
-        "L",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-lincoln-red-imps-fc-midtjylland-r5",
-          "result": "L",
-          "opponentClubId": "fc-midtjylland",
-          "opponentName": "FC Midtjylland",
-          "score": "0-4",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-egnatia-rrogozhine-lincoln-red-imps-r4",
-          "result": "L",
-          "opponentClubId": "egnatia-rrogozhine",
-          "opponentName": "Egnatia Rrogozhinë",
-          "score": "2-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-lincoln-red-imps-hnk-hajduk-split-r3",
-          "result": "W",
-          "opponentClubId": "hnk-hajduk-split",
-          "opponentName": "HNK Hajduk Split",
-          "score": "1-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-lincoln-red-imps-fc-twente-r2",
-          "result": "L",
-          "opponentClubId": "fc-twente",
-          "opponentName": "FC Twente",
-          "score": "1-4",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-brann-lincoln-red-imps-r1",
-          "result": "L",
-          "opponentClubId": "brann",
-          "opponentName": "Brann",
-          "score": "2-1",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 34,
-          "points": 3,
-          "goalsFor": 4,
-          "goalsAgainst": 12,
-          "ppg": 0.6,
-          "xgDiff": -1.2
-        }
-      ]
-    },
-    {
-      "rank": 35,
-      "clubId": "kauno-zalgiris",
-      "clubName": "Kauno Žalgiris",
-      "shortName": "KAU",
-      "logo": "https://highlightly.net/soccer/images/teams/3295856.png",
-      "overall": {
-        "played": 5,
-        "won": 1,
-        "drawn": 0,
-        "lost": 4,
-        "goalsFor": 4,
-        "goalsAgainst": 14,
-        "goalDifference": -10,
-        "points": 3
-      },
-      "home": {
-        "played": 2,
-        "won": 1,
-        "drawn": 0,
-        "lost": 1,
-        "goalsFor": 3,
-        "goalsAgainst": 4,
-        "goalDifference": -1,
-        "points": 3
-      },
-      "away": {
-        "played": 3,
-        "won": 0,
-        "drawn": 0,
-        "lost": 3,
-        "goalsFor": 1,
-        "goalsAgainst": 10,
-        "goalDifference": -9,
-        "points": 0
-      },
-      "form": [
-        "L",
-        "W",
-        "L",
-        "L",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-egnatia-rrogozhine-kauno-zalgiris-r5",
-          "result": "L",
-          "opponentClubId": "egnatia-rrogozhine",
-          "opponentName": "Egnatia Rrogozhinë",
-          "score": "3-1",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-kauno-zalgiris-riga-fc-r4",
-          "result": "W",
-          "opponentClubId": "riga-fc",
-          "opponentName": "Riga FC",
-          "score": "2-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-fc-lugano-kauno-zalgiris-r3",
-          "result": "L",
-          "opponentClubId": "fc-lugano",
-          "opponentName": "FC Lugano",
-          "score": "3-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-kauno-zalgiris-brann-r2",
-          "result": "L",
-          "opponentClubId": "brann",
-          "opponentName": "Brann",
-          "score": "1-4",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-brighton-kauno-zalgiris-r1",
-          "result": "L",
-          "opponentClubId": "brighton",
-          "opponentName": "Brighton",
-          "score": "4-0",
-          "isHome": false
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 35,
-          "points": 3,
-          "goalsFor": 4,
-          "goalsAgainst": 14,
-          "ppg": 0.6,
-          "xgDiff": -1.5
-        }
-      ]
-    },
-    {
-      "rank": 36,
-      "clubId": "kups",
-      "clubName": "KuPS",
-      "shortName": "KUP",
-      "logo": "https://highlightly.net/soccer/images/teams/992199.png",
-      "overall": {
-        "played": 5,
-        "won": 0,
-        "drawn": 1,
-        "lost": 4,
-        "goalsFor": 2,
-        "goalsAgainst": 11,
-        "goalDifference": -9,
-        "points": 1
-      },
-      "home": {
-        "played": 3,
-        "won": 0,
-        "drawn": 1,
-        "lost": 2,
-        "goalsFor": 2,
-        "goalsAgainst": 5,
-        "goalDifference": -3,
-        "points": 1
-      },
-      "away": {
-        "played": 2,
-        "won": 0,
-        "drawn": 0,
-        "lost": 2,
-        "goalsFor": 0,
-        "goalsAgainst": 6,
-        "goalDifference": -6,
-        "points": 0
-      },
-      "form": [
-        "L",
-        "L",
-        "D",
-        "L",
-        "L"
-      ],
-      "recentMatches": [
-        {
-          "matchId": "hl-kups-cska-sofia-r5",
-          "result": "L",
-          "opponentClubId": "cska-sofia",
-          "opponentName": "CSKA Sofia",
-          "score": "0-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-sc-braga-kups-r4",
-          "result": "L",
-          "opponentClubId": "sc-braga",
-          "opponentName": "SC Braga",
-          "score": "4-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-kups-gent-r3",
-          "result": "D",
-          "opponentClubId": "gent",
-          "opponentName": "Gent",
-          "score": "0-0",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-borac-banja-luka-kups-r2",
-          "result": "L",
-          "opponentClubId": "borac-banja-luka",
-          "opponentName": "Borac Banja Luka",
-          "score": "2-0",
-          "isHome": false
-        },
-        {
-          "matchId": "hl-kups-trabzonspor-r1",
-          "result": "L",
-          "opponentClubId": "trabzonspor",
-          "opponentName": "Trabzonspor",
-          "score": "2-4",
-          "isHome": true
-        }
-      ],
-      "seasonTrends": [
-        {
-          "season": "2023",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2024",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2025",
-          "rank": 18,
-          "points": 38,
-          "goalsFor": 35,
-          "goalsAgainst": 52,
-          "ppg": 1.0,
-          "xgDiff": -1.5
-        },
-        {
-          "season": "2026 (5H)",
-          "rank": 36,
-          "points": 1,
-          "goalsFor": 2,
-          "goalsAgainst": 11,
-          "ppg": 0.2,
-          "xgDiff": -1.3
+          "goalsAgainst": 40,
+          "ppg": 0.27,
+          "xgDiff": -5.4
         }
       ]
     }
