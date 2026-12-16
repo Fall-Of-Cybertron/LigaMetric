@@ -94,6 +94,21 @@ def _read_cached_match_detail(mid: int) -> dict[str, Any] | None:
         return None
 
 
+def _read_cached_only(
+    client: HighlightlyClient,
+    cache_group: str,
+    cache_name: str,
+    params: dict[str, Any] | None = None,
+) -> Any:
+    path = client._cache_path(cache_group, cache_name, params)
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+    return None
+
+
 def harvest_single_league(
     league: dict[str, Any],
     client: HighlightlyClient,
@@ -109,20 +124,21 @@ def harvest_single_league(
     season = str(league.get("season") or "2026")
 
     # 1) Metadata (/leagues/{id}) - kalıcı önbellek
-    if not client.budget_stopped and client.total_remaining_safe_quota() > reserve_quota:
+    meta_raw = _read_cached_only(client, "leagues", f"league_{lid}")
+    if meta_raw is None and refresh_feeds and not client.budget_stopped and client.total_remaining_safe_quota() > reserve_quota:
         meta_raw = client.get(
             f"/leagues/{lid}",
             cache_group="leagues",
             cache_name=f"league_{lid}",
         )
-        meta_items = unwrap_data(meta_raw)
-        if meta_items and isinstance(meta_items[0], dict):
-            m0 = meta_items[0]
-            if m0.get("logo"):
-                league = {**league, "logo": m0["logo"]}
-            cty = m0.get("country") if isinstance(m0.get("country"), dict) else {}
-            if cty.get("logo"):
-                league = {**league, "flag": cty["logo"]}
+    meta_items = unwrap_data(meta_raw)
+    if meta_items and isinstance(meta_items[0], dict):
+        m0 = meta_items[0]
+        if m0.get("logo"):
+            league = {**league, "logo": m0["logo"]}
+        cty = m0.get("country") if isinstance(m0.get("country"), dict) else {}
+        if cty.get("logo"):
+            league = {**league, "flag": cty["logo"]}
 
     # 2) Standings + Matches (paginated) + Highlights (refresh_feeds=False reads Bronze with 0 API calls)
     standings_raw: Any = None
@@ -136,44 +152,59 @@ def harvest_single_league(
                 force_refresh=True,
             )
     else:
-        standings_raw = client.get(
-            "/standings",
-            params={"leagueId": lid, "season": season},
-            cache_group="standings",
-            cache_name=f"standings_{lid}_{season}",
-            force_refresh=False,
+        standings_raw = _read_cached_only(
+            client,
+            "standings",
+            f"standings_{lid}_{season}",
+            {"leagueId": lid, "season": season},
         )
 
     matches_list: list[dict[str, Any]] = []
-    can_read_matches = (
-        not refresh_feeds
-        or (not client.budget_stopped and client.total_remaining_safe_quota() > reserve_quota)
-    )
-    if can_read_matches:
-        p0 = client.get(
-            "/matches",
-            params={"leagueId": lid, "season": season},
-            cache_group="matches",
-            cache_name=f"matches_{lid}_{season}",
-            force_refresh=refresh_feeds,
+    if refresh_feeds:
+        if not client.budget_stopped and client.total_remaining_safe_quota() > reserve_quota:
+            p0 = client.get(
+                "/matches",
+                params={"leagueId": lid, "season": season},
+                cache_group="matches",
+                cache_name=f"matches_{lid}_{season}",
+                force_refresh=True,
+            )
+            matches_list.extend(m for m in unwrap_data(p0) if isinstance(m, dict))
+            total_count = 0
+            if isinstance(p0, dict) and isinstance(p0.get("pagination"), dict):
+                total_count = int(p0["pagination"].get("totalCount") or 0)
+            for offset in (100, 200, 300, 400):
+                if client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota:
+                    break
+                if total_count > 0 and offset >= total_count:
+                    break
+                if total_count == 0 and len(matches_list) < offset:
+                    break
+                p_off = client.get(
+                    "/matches",
+                    params={"leagueId": lid, "season": season, "offset": offset},
+                    cache_group="matches",
+                    cache_name=f"matches_{lid}_{season}_offset{offset}",
+                    force_refresh=True,
+                )
+                chunk = [m for m in unwrap_data(p_off) if isinstance(m, dict)]
+                if not chunk:
+                    break
+                matches_list.extend(chunk)
+    else:
+        p0 = _read_cached_only(
+            client,
+            "matches",
+            f"matches_{lid}_{season}",
+            {"leagueId": lid, "season": season},
         )
         matches_list.extend(m for m in unwrap_data(p0) if isinstance(m, dict))
-        total_count = 0
-        if isinstance(p0, dict) and isinstance(p0.get("pagination"), dict):
-            total_count = int(p0["pagination"].get("totalCount") or 0)
         for offset in (100, 200, 300, 400):
-            if refresh_feeds and (client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota):
-                break
-            if total_count > 0 and offset >= total_count:
-                break
-            if total_count == 0 and len(matches_list) < offset:
-                break
-            p_off = client.get(
-                "/matches",
-                params={"leagueId": lid, "season": season, "offset": offset},
-                cache_group="matches",
-                cache_name=f"matches_{lid}_{season}_offset{offset}",
-                force_refresh=refresh_feeds,
+            p_off = _read_cached_only(
+                client,
+                "matches",
+                f"matches_{lid}_{season}_offset{offset}",
+                {"leagueId": lid, "season": season, "offset": offset},
             )
             chunk = [m for m in unwrap_data(p_off) if isinstance(m, dict)]
             if not chunk:
@@ -191,12 +222,11 @@ def harvest_single_league(
                 force_refresh=True,
             )
     else:
-        highlights_raw = client.get(
-            "/highlights",
-            params={"leagueId": lid, "season": season},
-            cache_group="highlights",
-            cache_name=f"highlights_{lid}_{season}",
-            force_refresh=False,
+        highlights_raw = _read_cached_only(
+            client,
+            "highlights",
+            f"highlights_{lid}_{season}",
+            {"leagueId": lid, "season": season},
         )
 
     # Deduplicate matches by ID
@@ -486,9 +516,30 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="LigaMetric Çoklu Lig Veri Toplayıcı")
     parser.add_argument("--slug", type=str, default="premier-league", help="İndirilecek ikincil lig slug'ı")
     parser.add_argument("--all-enabled", action="store_true", help="Tüm etkin ikincil ligleri indir")
+    parser.add_argument("--rebuild-only", action="store_true", help="0 API isteği ile yerel Bronze'dan Turso Gold özetlerini yeniden üret")
     parser.add_argument("--budget", type=int, default=45, help="Bu çalıştırmadaki azami API isteği")
     parser.add_argument("--reserve", type=int, default=20, help="Günlük güvenli kotadan saklanacak rezerv")
     args = parser.parse_args()
+
+    if args.rebuild_only:
+        client = HighlightlyClient(max_requests_per_run=0)
+        targets = (
+            get_enabled_leagues(include_primary=False)
+            if args.all_enabled
+            else [lg for lg in [get_league_by_slug(args.slug)] if lg and not lg.get("primary")]
+        )
+        res = [
+            harvest_single_league(
+                lg,
+                client,
+                reserve_quota=args.reserve,
+                refresh_feeds=False,
+                harvest_details=False,
+            )
+            for lg in targets
+        ]
+        print("[MultiLeague] Rebuild Özet (0 API):", json.dumps(res, ensure_ascii=False))
+        return
 
     client = HighlightlyClient(max_requests_per_run=args.budget)
     if args.all_enabled:

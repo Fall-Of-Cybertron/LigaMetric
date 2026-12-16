@@ -108,7 +108,7 @@ class TursoClient:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as err:
             err_text = err.read().decode("utf-8", errors="ignore")
@@ -272,42 +272,89 @@ class TursoClient:
             [dataset_key, payload_text, ts],
         )
 
-    def pull_all_bronze_to_disk(self) -> int:
+    def pull_all_bronze_to_disk(self, batch_size: int = 25) -> int:
         if not self.enabled:
             return 0
         self.init_schema()
-        keys_rows = self.execute("SELECT cache_key FROM bronze_archive ORDER BY cache_key")
-        manifest: dict[str, Any] = {"updatedAt": datetime.now(timezone(timedelta(hours=3))).isoformat(), "files": {}}
+        keys_rows = self.execute(
+            "SELECT cache_key, sha256, byte_size, immutable, archived_at FROM bronze_archive ORDER BY cache_key"
+        )
+        manifest: dict[str, Any] = {
+            "updatedAt": datetime.now(timezone(timedelta(hours=3))).isoformat(),
+            "files": {},
+        }
         if MANIFEST_FILE.exists():
             try:
                 manifest = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
             except (json.JSONDecodeError, OSError):
                 pass
+        files_map = manifest.setdefault("files", {})
+
+        to_fetch: list[dict[str, Any]] = []
+        skipped = 0
+        for kr in keys_rows:
+            ckey = str(kr["cache_key"])
+            target = BRONZE_DIR / ckey
+            remote_sha = str(kr["sha256"] or "")
+            if target.exists():
+                local_sha = (files_map.get(ckey) or {}).get("sha256")
+                if not local_sha:
+                    local_sha = hashlib.sha256(target.read_bytes()).hexdigest()
+                if local_sha == remote_sha:
+                    files_map[ckey] = {
+                        "sha256": remote_sha,
+                        "bytes": int(kr["byte_size"]),
+                        "immutable": bool(kr["immutable"]),
+                        "archivedAt": kr["archived_at"],
+                    }
+                    skipped += 1
+                    continue
+            to_fetch.append(kr)
 
         pulled = 0
-        for kr in keys_rows:
-            ckey = kr["cache_key"]
-            target = BRONZE_DIR / ckey
-            rows = self.execute(
-                "SELECT sha256, byte_size, immutable, payload_json, archived_at FROM bronze_archive WHERE cache_key = ?",
-                [ckey],
-            )
-            if not rows:
-                continue
-            r = rows[0]
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(r["payload_json"], encoding="utf-8")
-            manifest.setdefault("files", {})[ckey] = {
-                "sha256": r["sha256"],
-                "bytes": int(r["byte_size"]),
-                "immutable": bool(r["immutable"]),
-                "archivedAt": r["archived_at"],
-            }
-            pulled += 1
 
+        def _fetch_chunk(chunk_rows: list[dict[str, Any]]) -> None:
+            nonlocal pulled
+            if not chunk_rows:
+                return
+            stmts: list[tuple[str, list[Any] | None]] = [
+                ("SELECT cache_key, payload_json FROM bronze_archive WHERE cache_key = ?", [str(r["cache_key"])])
+                for r in chunk_rows
+            ]
+            meta_by_key = {str(r["cache_key"]): r for r in chunk_rows}
+            results = self.execute_batch(stmts)
+            for res_rows in results:
+                if not res_rows:
+                    continue
+                row = res_rows[0]
+                ckey = str(row["cache_key"])
+                meta = meta_by_key.get(ckey)
+                if not meta:
+                    continue
+                target = BRONZE_DIR / ckey
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(row["payload_json"], encoding="utf-8")
+                files_map[ckey] = {
+                    "sha256": str(meta["sha256"]),
+                    "bytes": int(meta["byte_size"]),
+                    "immutable": bool(meta["immutable"]),
+                    "archivedAt": meta["archived_at"],
+                }
+                pulled += 1
+
+        step = max(1, batch_size)
+        for idx in range(0, len(to_fetch), step):
+            chunk = to_fetch[idx : idx + step]
+            try:
+                _fetch_chunk(chunk)
+            except Exception:
+                for sub_idx in range(0, len(chunk), 5):
+                    _fetch_chunk(chunk[sub_idx : sub_idx + 5])
+
+        manifest["updatedAt"] = datetime.now(timezone(timedelta(hours=3))).isoformat()
         MANIFEST_FILE.parent.mkdir(parents=True, exist_ok=True)
         MANIFEST_FILE.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-        return pulled
+        return pulled + skipped
 
     def pull_all_gold_to_disk(self) -> int:
         if not self.enabled:
