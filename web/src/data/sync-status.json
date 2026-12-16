@@ -1,13 +1,13 @@
 {
-  "lastSyncedAt": "16.12.2026 12:25 TSİ",
-  "lastSyncedIso": "2026-12-16T12:25:59.429352+03:00",
+  "lastSyncedAt": "16.12.2026 18:00 TSİ",
+  "lastSyncedIso": "2026-12-16T18:00:23.037931+03:00",
   "season": "2026/27",
   "currentRound": 15,
   "totalFinishedMatches": 135,
   "detailedMatchesCount": 135,
   "pendingMatchesCount": 0,
   "completionPercent": 100.0,
-  "highlightsCount": 106,
+  "highlightsCount": 111,
   "clubsWithRealSquads": 18,
   "totalPlayersCount": 524,
   "bronzeFilesCount": 1682,
@@ -490,7 +490,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 23,
           "eventsCount": 14
@@ -558,7 +558,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 23,
           "eventsCount": 19
@@ -616,7 +616,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 21,
           "eventsCount": 12
@@ -752,7 +752,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 27,
           "eventsCount": 18
@@ -810,7 +810,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 31,
           "eventsCount": 14
