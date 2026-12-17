@@ -1,13 +1,13 @@
 {
-  "lastSyncedAt": "17.12.2026 13:53 TSİ",
-  "lastSyncedIso": "2026-12-17T13:53:31.911190+03:00",
+  "lastSyncedAt": "17.12.2026 16:34 TSİ",
+  "lastSyncedIso": "2026-12-17T16:34:07.446270+03:00",
   "season": "2026/27",
   "currentRound": 15,
   "totalFinishedMatches": 135,
   "detailedMatchesCount": 135,
   "pendingMatchesCount": 0,
   "completionPercent": 100.0,
-  "highlightsCount": 111,
+  "highlightsCount": 135,
   "clubsWithRealSquads": 18,
   "totalPlayersCount": 524,
   "bronzeFilesCount": 1899,
@@ -456,7 +456,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 29,
           "eventsCount": 15
@@ -473,7 +473,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 26,
           "eventsCount": 17
@@ -507,7 +507,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 26,
           "eventsCount": 17
@@ -541,7 +541,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 32,
           "eventsCount": 17
@@ -575,7 +575,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 30,
           "eventsCount": 12
@@ -592,7 +592,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 0,
           "eventsCount": 17
@@ -633,7 +633,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 35,
           "eventsCount": 14
@@ -650,7 +650,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 26,
           "eventsCount": 18
@@ -667,7 +667,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 33,
           "eventsCount": 22
@@ -684,7 +684,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 25,
           "eventsCount": 16
@@ -701,7 +701,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 44,
           "eventsCount": 17
@@ -718,7 +718,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 21,
           "eventsCount": 20
@@ -735,7 +735,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 31,
           "eventsCount": 15
@@ -827,7 +827,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 21,
           "eventsCount": 17
@@ -844,7 +844,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 23,
           "eventsCount": 15
@@ -861,7 +861,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 33,
           "eventsCount": 15
@@ -878,7 +878,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 28,
           "eventsCount": 21
@@ -912,7 +912,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 22,
           "eventsCount": 20
@@ -936,7 +936,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 37,
           "eventsCount": 18
@@ -953,7 +953,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 31,
           "eventsCount": 10
@@ -970,7 +970,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 26,
           "eventsCount": 19
@@ -987,7 +987,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 21,
           "eventsCount": 20
@@ -1004,7 +1004,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 26,
           "eventsCount": 14
@@ -2655,7 +2655,7 @@
           "hasFullDetails": true,
           "hasLineup": true,
           "apiLineupMissing": false,
-          "hasHighlight": false,
+          "hasHighlight": true,
           "statsCount": 40,
           "shotsCount": 22,
           "eventsCount": 15

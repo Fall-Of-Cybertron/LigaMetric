@@ -7,8 +7,8 @@
     "kickoffTime": "17:00",
     "venue": "Gaziantep Stadium",
     "attendance": 33574,
-    "referee": "Turkmen, Mehmet",
-    "forecast": "4.58°C · cloudy",
+    "referee": "Mehmet Turkmen",
+    "forecast": "4.6°C · Bulutlu",
     "homeClubId": "gaziantep-fk",
     "homeClubName": "Gaziantep FK",
     "awayClubId": "besiktas",
@@ -1852,9 +1852,15 @@
         "awayWin": 90
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/KUVfinZdCEU",
+    "highlightImgUrl": "https://i.ytimg.com/vi/KUVfinZdCEU/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/KUVfinZdCEU",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-fenerbahce-trabzonspor-r15",
@@ -1864,8 +1870,8 @@
     "kickoffTime": "16:00",
     "venue": "Chobani Stadyumu FB Sukru Saracoglu Spor Kompleksi",
     "attendance": 47911,
-    "referee": "Taskinsoy, Abdullah Bugra",
-    "forecast": "4.47°C · clear night",
+    "referee": "Abdullah Bugra Taskinsoy",
+    "forecast": "4.5°C · Açık (Gece)",
     "homeClubId": "fenerbahce",
     "homeClubName": "Fenerbahçe",
     "awayClubId": "trabzonspor",
@@ -3643,9 +3649,15 @@
         "awayWin": 1
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/Z0YQ64-aslg",
+    "highlightImgUrl": "https://i.ytimg.com/vi/Z0YQ64-aslg/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/Z0YQ64-aslg",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-rizespor-basaksehir-r15",
@@ -3655,8 +3667,8 @@
     "kickoffTime": "13:00",
     "venue": "Caykur Didi Stadium",
     "attendance": 15558,
-    "referee": "Saglam, Kadir",
-    "forecast": "14.82°C · clear day",
+    "referee": "Kadir Saglam",
+    "forecast": "14.8°C · Açık",
     "homeClubId": "rizespor",
     "homeClubName": "Çaykur Rizespor",
     "awayClubId": "basaksehir",
@@ -5388,6 +5400,11 @@
         "title": "Çaykur Rizespor 2-0 Başakşehir | MAÇ ÖZETİ | Trendyol Süper ",
         "embedUrl": "https://www.youtube.com/embed/goR4NuZuq64",
         "category": "match-highlights"
+      },
+      {
+        "title": "Süper Lig: Rizespor vs İstanbul Başakşehir",
+        "embedUrl": "https://www.youtube.com/embed/92j538D8SHs",
+        "category": "match-highlights"
       }
     ]
   },
@@ -5399,8 +5416,8 @@
     "kickoffTime": "13:00",
     "venue": "Gursel Aksel Stadium",
     "attendance": 19713,
-    "referee": "Sansalan, Ali",
-    "forecast": "8.51°C · clear day",
+    "referee": "Ali Sansalan",
+    "forecast": "8.5°C · Açık",
     "homeClubId": "goztepe",
     "homeClubName": "Göztepe",
     "awayClubId": "konyaspor",
@@ -7167,9 +7184,15 @@
         "awayWin": 1
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/s3XtTu0SwPQ",
+    "highlightImgUrl": "https://i.ytimg.com/vi/s3XtTu0SwPQ/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/s3XtTu0SwPQ",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-kocaelispor-genclerbirligi-r15",
@@ -7179,8 +7202,8 @@
     "kickoffTime": "10:30",
     "venue": "Yildiz Entegre Kocaeli Stadyumu",
     "attendance": 34829,
-    "referee": "Dakul Celik, Davut",
-    "forecast": "5.11°C · rain",
+    "referee": "Davut Dakul Celik",
+    "forecast": "5.1°C · Yağmurlu",
     "homeClubId": "kocaelispor",
     "homeClubName": "Kocaelispor FK",
     "awayClubId": "genclerbirligi",
@@ -8857,9 +8880,14 @@
         "awayWin": 2
       }
     ],
-    "highlightEmbedUrl": "https://streama.in/76mGINHuCVE2Ek0/watch",
-    "highlightImgUrl": "https://i.ytimg.com/vi/eKVgc_zrBeA/hqdefault.jpg",
+    "highlightEmbedUrl": "https://www.youtube.com/embed/Iv1N1W5IZ0A",
+    "highlightImgUrl": "https://i.ytimg.com/vi/Iv1N1W5IZ0A/hqdefault.jpg",
     "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/Iv1N1W5IZ0A",
+        "category": "match-highlights"
+      },
       {
         "title": "Süper Lig: Kocaelispor FK vs Genclerbirligi",
         "embedUrl": "https://streama.in/76mGINHuCVE2Ek0/watch",
@@ -8885,8 +8913,8 @@
     "kickoffTime": "16:00",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Tokail, Fatih",
-    "forecast": "6.01°C · rain",
+    "referee": "Fatih Tokail",
+    "forecast": "6°C · Yağmurlu",
     "homeClubId": "eyupspor",
     "homeClubName": "Eyüpspor",
     "awayClubId": "galatasaray",
@@ -10758,9 +10786,20 @@
         "awayWin": 93
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/-pNKV5JE3ic",
+    "highlightImgUrl": "https://i.ytimg.com/vi/-pNKV5JE3ic/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/-pNKV5JE3ic",
+        "category": "match-highlights"
+      },
+      {
+        "title": "Deniz Gül'ün İptal Edilen Golü! | Eyüpspor - Galatasaray | Trendyol Süper Lig",
+        "embedUrl": "https://www.youtube.com/embed/SJYffuNrC68",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-alanyaspor-samsunspor-r15",
@@ -10770,8 +10809,8 @@
     "kickoffTime": "13:00",
     "venue": "Alanya Oba Stadyumu",
     "attendance": 9784,
-    "referee": "Akarsu, Alper",
-    "forecast": "12.37°C · rain",
+    "referee": "Alper Akarsu",
+    "forecast": "12.4°C · Yağmurlu",
     "homeClubId": "alanyaspor",
     "homeClubName": "Alanyaspor",
     "awayClubId": "samsunspor",
@@ -12544,6 +12583,11 @@
         "title": "beIN SPORTS Maç Özeti",
         "embedUrl": "https://www.youtube.com/embed/dJFmfmbQZec",
         "category": "match-highlights"
+      },
+      {
+        "title": "Süper Lig: Alanyaspor vs Samsunspor",
+        "embedUrl": "https://www.youtube.com/embed/Ac9mTPWfWws",
+        "category": "match-highlights"
       }
     ]
   },
@@ -12555,8 +12599,8 @@
     "kickoffTime": "10:30",
     "venue": "Kazim Karabekir Stadyumu",
     "attendance": 23700,
-    "referee": "Sen, Alpaslan",
-    "forecast": "-0.72°C · partly cloudy day",
+    "referee": "Alpaslan Sen",
+    "forecast": "-0.7°C · Parçalı Bulutlu",
     "homeClubId": "erzurumspor",
     "homeClubName": "Erzurumspor FK",
     "awayClubId": "kasimpasa",
@@ -14277,9 +14321,15 @@
         "awayWin": 91
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/Ou3permDqn0",
+    "highlightImgUrl": "https://i.ytimg.com/vi/Ou3permDqn0/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/Ou3permDqn0",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-corumspor-amed-r15",
@@ -14290,7 +14340,7 @@
     "venue": "Çorum Şehir Stadyumu",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "corumspor",
     "homeClubName": "Çorum FK",
     "awayClubId": "amed",
@@ -15673,9 +15723,15 @@
         "awayWin": 100
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/O6rzl797I_Y",
+    "highlightImgUrl": "https://i.ytimg.com/vi/O6rzl797I_Y/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/O6rzl797I_Y",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-kasimpasa-goztepe-r14",
@@ -15685,8 +15741,8 @@
     "kickoffTime": "17:00",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Karaoglan, Atilla",
-    "forecast": "1.72°C · cloudy",
+    "referee": "Atilla Karaoglan",
+    "forecast": "1.7°C · Bulutlu",
     "homeClubId": "kasimpasa",
     "homeClubName": "Kasımpaşa",
     "awayClubId": "goztepe",
@@ -17320,6 +17376,11 @@
         "title": "beIN SPORTS Maç Özeti",
         "embedUrl": "https://www.youtube.com/embed/GeaPXssoWTQ",
         "category": "match-highlights"
+      },
+      {
+        "title": "Kasımpaşa - Göztepe - Highlights/Özet | Trendyol Süper Lig - 2026/27",
+        "embedUrl": "https://www.youtube.com/embed/nNI6V7pZblY",
+        "category": "match-highlights"
       }
     ]
   },
@@ -17331,8 +17392,8 @@
     "kickoffTime": "16:00",
     "venue": "Papara Park",
     "attendance": 40980,
-    "referee": "Kolak, Batuhan",
-    "forecast": "5.14°C · rain",
+    "referee": "Batuhan Kolak",
+    "forecast": "5.1°C · Yağmurlu",
     "homeClubId": "trabzonspor",
     "homeClubName": "Trabzonspor",
     "awayClubId": "corumspor",
@@ -19220,9 +19281,15 @@
         "awayWin": 1
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/2tvaVTrc7NM",
+    "highlightImgUrl": "https://i.ytimg.com/vi/2tvaVTrc7NM/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/2tvaVTrc7NM",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-genclerbirligi-eyupspor-r14",
@@ -19232,8 +19299,8 @@
     "kickoffTime": "13:00",
     "venue": "Eryaman Stadyumu",
     "attendance": 22000,
-    "referee": "Guldibi, Omer Tolga",
-    "forecast": "2.33°C · cloudy",
+    "referee": "Omer Tolga Guldibi",
+    "forecast": "2.3°C · Bulutlu",
     "homeClubId": "genclerbirligi",
     "homeClubName": "Gençlerbirliği",
     "awayClubId": "eyupspor",
@@ -21061,9 +21128,15 @@
         "awayWin": 2
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/fK3SaAAEwHY",
+    "highlightImgUrl": "https://i.ytimg.com/vi/fK3SaAAEwHY/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/fK3SaAAEwHY",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-besiktas-samsunspor-r14",
@@ -21073,8 +21146,8 @@
     "kickoffTime": "13:00",
     "venue": "Tupras Stadium",
     "attendance": 42590,
-    "referee": "Aydin, Cihan",
-    "forecast": "5.54°C · wind",
+    "referee": "Cihan Aydin",
+    "forecast": "5.5°C · Rüzgarlı",
     "homeClubId": "besiktas",
     "homeClubName": "Beşiktaş",
     "awayClubId": "samsunspor",
@@ -23053,9 +23126,15 @@
         "awayWin": 1
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/z6GIOJL7Jo8",
+    "highlightImgUrl": "https://i.ytimg.com/vi/z6GIOJL7Jo8/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/z6GIOJL7Jo8",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-erzurumspor-kocaelispor-r14",
@@ -23065,8 +23144,8 @@
     "kickoffTime": "10:30",
     "venue": "Kazim Karabekir Stadyumu",
     "attendance": 23700,
-    "referee": "Ozturk, Umit",
-    "forecast": "-1.25°C · fog",
+    "referee": "Umit Ozturk",
+    "forecast": "-1.2°C · Sisli",
     "homeClubId": "erzurumspor",
     "homeClubName": "Erzurumspor FK",
     "awayClubId": "kocaelispor",
@@ -24823,9 +24902,15 @@
         "awayWin": 2
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/2rn8jsrr0qI",
+    "highlightImgUrl": "https://i.ytimg.com/vi/2rn8jsrr0qI/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/2rn8jsrr0qI",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-basaksehir-fenerbahce-r14",
@@ -24835,8 +24920,8 @@
     "kickoffTime": "16:00",
     "venue": "Basaksehir Fatih Terim Stadium",
     "attendance": 17156,
-    "referee": "Hasova, Gurcan",
-    "forecast": "5.51°C · cloudy",
+    "referee": "Gurcan Hasova",
+    "forecast": "5.5°C · Bulutlu",
     "homeClubId": "basaksehir",
     "homeClubName": "Başakşehir",
     "awayClubId": "fenerbahce",
@@ -26887,9 +26972,15 @@
         "awayWin": 6
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/x7qFSBC9ZNY",
+    "highlightImgUrl": "https://i.ytimg.com/vi/x7qFSBC9ZNY/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/x7qFSBC9ZNY",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-amed-alanyaspor-r14",
@@ -26899,8 +26990,8 @@
     "kickoffTime": "13:00",
     "venue": "Diyarbakir Stadium",
     "attendance": 33000,
-    "referee": "Meler, Halil Umut",
-    "forecast": "9.02°C · cloudy",
+    "referee": "Halil Umut Meler",
+    "forecast": "9°C · Bulutlu",
     "homeClubId": "amed",
     "homeClubName": "Amed SK",
     "awayClubId": "alanyaspor",
@@ -28615,9 +28706,15 @@
         "awayWin": 3
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/M2c9-dt6K6s",
+    "highlightImgUrl": "https://i.ytimg.com/vi/M2c9-dt6K6s/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/M2c9-dt6K6s",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-konyaspor-gaziantep-fk-r14",
@@ -28627,8 +28724,8 @@
     "kickoffTime": "10:30",
     "venue": "Konya Büyüksehir Belediyesi Stadium",
     "attendance": 42000,
-    "referee": "Tonusluoglu, Direnc",
-    "forecast": "2.01°C · cloudy",
+    "referee": "Direnc Tonusluoglu",
+    "forecast": "2°C · Bulutlu",
     "homeClubId": "konyaspor",
     "homeClubName": "Konyaspor",
     "awayClubId": "gaziantep-fk",
@@ -30491,9 +30588,15 @@
         "awayWin": 1
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/gFYiOoND5xI",
+    "highlightImgUrl": "https://i.ytimg.com/vi/gFYiOoND5xI/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/gFYiOoND5xI",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-galatasaray-rizespor-r14",
@@ -30503,8 +30606,8 @@
     "kickoffTime": "17:00",
     "venue": "Rams Park",
     "attendance": 52650,
-    "referee": "Ergun, Ozan",
-    "forecast": "6.45°C · cloudy",
+    "referee": "Ozan Ergun",
+    "forecast": "6.5°C · Bulutlu",
     "homeClubId": "galatasaray",
     "homeClubName": "Galatasaray",
     "awayClubId": "rizespor",
@@ -32364,6 +32467,11 @@
         "title": "beIN SPORTS Maç Özeti",
         "embedUrl": "https://www.youtube.com/embed/J_24rx4ZfRo",
         "category": "match-highlights"
+      },
+      {
+        "title": "Süper Lig: Galatasaray vs Rizespor",
+        "embedUrl": "https://www.youtube.com/embed/ZZnY_snvE_A",
+        "category": "match-highlights"
       }
     ]
   },
@@ -32375,8 +32483,8 @@
     "kickoffTime": "18:00",
     "venue": "Tupras Stadium",
     "attendance": 42590,
-    "referee": "Cakir, Oguzhan",
-    "forecast": "5.49°C · wind",
+    "referee": "Oguzhan Cakir",
+    "forecast": "5.5°C · Rüzgarlı",
     "homeClubId": "besiktas",
     "homeClubName": "Beşiktaş",
     "awayClubId": "galatasaray",
@@ -34142,9 +34250,14 @@
         "awayWin": 8
       }
     ],
-    "highlightEmbedUrl": "https://streama.in/tCTiECRKAl0USZX/watch",
-    "highlightImgUrl": "https://i.ytimg.com/vi/IXBeWPAqBGk/hqdefault.jpg",
+    "highlightEmbedUrl": "https://www.youtube.com/embed/Ql1__Gshc6c",
+    "highlightImgUrl": "https://i.ytimg.com/vi/Ql1__Gshc6c/hqdefault.jpg",
     "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/Ql1__Gshc6c",
+        "category": "match-highlights"
+      },
       {
         "title": "Süper Lig: Besiktas vs Galatasaray",
         "embedUrl": "https://streama.in/tCTiECRKAl0USZX/watch",
@@ -34165,8 +34278,8 @@
     "kickoffTime": "16:00",
     "venue": "Gursel Aksel Stadium",
     "attendance": 19713,
-    "referee": "Aydin, Cihan",
-    "forecast": "9.06°C · clear night",
+    "referee": "Cihan Aydin",
+    "forecast": "9.1°C · Açık (Gece)",
     "homeClubId": "goztepe",
     "homeClubName": "Göztepe",
     "awayClubId": "trabzonspor",
@@ -35904,9 +36017,14 @@
         "awayWin": 84
       }
     ],
-    "highlightEmbedUrl": "https://streama.in/qHIxBO9OJbdAg6E/watch",
-    "highlightImgUrl": "https://i.ytimg.com/vi/sK6wKmGCRLE/hqdefault.jpg",
+    "highlightEmbedUrl": "https://www.youtube.com/embed/wNZuUJbEqS8",
+    "highlightImgUrl": "https://i.ytimg.com/vi/wNZuUJbEqS8/hqdefault.jpg",
     "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/wNZuUJbEqS8",
+        "category": "match-highlights"
+      },
       {
         "title": "Süper Lig: Goztepe vs Trabzonspor",
         "embedUrl": "https://streama.in/qHIxBO9OJbdAg6E/watch",
@@ -35922,8 +36040,8 @@
     "kickoffTime": "16:00",
     "venue": "Chobani Stadyumu FB Sukru Saracoglu Spor Kompleksi",
     "attendance": 47911,
-    "referee": "Kolak, Batuhan",
-    "forecast": "8.44°C · wind",
+    "referee": "Batuhan Kolak",
+    "forecast": "8.4°C · Rüzgarlı",
     "homeClubId": "fenerbahce",
     "homeClubName": "Fenerbahçe",
     "awayClubId": "erzurumspor",
@@ -37810,8 +37928,8 @@
     "kickoffTime": "13:00",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Turkmen, Mehmet",
-    "forecast": "9.79°C · wind",
+    "referee": "Mehmet Turkmen",
+    "forecast": "9.8°C · Rüzgarlı",
     "homeClubId": "eyupspor",
     "homeClubName": "Eyüpspor",
     "awayClubId": "basaksehir",
@@ -39545,9 +39663,15 @@
         "awayWin": 94
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/sFv2dt-0-to",
+    "highlightImgUrl": "https://i.ytimg.com/vi/sFv2dt-0-to/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/sFv2dt-0-to",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-corumspor-kocaelispor-r13",
@@ -39557,8 +39681,8 @@
     "kickoffTime": "10:30",
     "venue": "Corum City Stadium",
     "attendance": 15000,
-    "referee": "Mertoglu, Erdem",
-    "forecast": "9.67°C · partly cloudy day",
+    "referee": "Erdem Mertoglu",
+    "forecast": "9.7°C · Parçalı Bulutlu",
     "homeClubId": "corumspor",
     "homeClubName": "Çorum FK",
     "awayClubId": "kocaelispor",
@@ -41292,9 +41416,15 @@
         "awayWin": 86
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/1sQRDtnH1_E",
+    "highlightImgUrl": "https://i.ytimg.com/vi/1sQRDtnH1_E/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/1sQRDtnH1_E",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-gaziantep-fk-amed-r13",
@@ -41305,7 +41435,7 @@
     "venue": "Kalyon Stadyumu",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "gaziantep-fk",
     "homeClubName": "Gaziantep FK",
     "awayClubId": "amed",
@@ -43123,9 +43253,15 @@
         "awayWin": 100
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/m4TldreT6YE",
+    "highlightImgUrl": "https://i.ytimg.com/vi/m4TldreT6YE/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/m4TldreT6YE",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-samsunspor-genclerbirligi-r13",
@@ -43136,7 +43272,7 @@
     "venue": "Samsun 19 Mayis",
     "attendance": 33919,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "13.97°C · cloudy",
+    "forecast": "14°C · Bulutlu",
     "homeClubId": "samsunspor",
     "homeClubName": "Samsunspor",
     "awayClubId": "genclerbirligi",
@@ -45022,9 +45158,15 @@
         "awayWin": 1
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/cwVTtd1FZ3U",
+    "highlightImgUrl": "https://i.ytimg.com/vi/cwVTtd1FZ3U/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/cwVTtd1FZ3U",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-rizespor-kasimpasa-r13",
@@ -45035,7 +45177,7 @@
     "venue": "Caykur Didi Stadium",
     "attendance": 15558,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "12.75°C · cloudy",
+    "forecast": "12.8°C · Bulutlu",
     "homeClubId": "rizespor",
     "homeClubName": "Çaykur Rizespor",
     "awayClubId": "kasimpasa",
@@ -46883,9 +47025,14 @@
         "awayWin": 16
       }
     ],
-    "highlightEmbedUrl": "https://streama.in/QdGSDvEJZvKtSBX/watch",
-    "highlightImgUrl": "https://i.ytimg.com/vi/s5xJFz-isTc/hqdefault.jpg",
+    "highlightEmbedUrl": "https://www.youtube.com/embed/vHIP92FDAoc",
+    "highlightImgUrl": "https://i.ytimg.com/vi/vHIP92FDAoc/hqdefault.jpg",
     "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/vHIP92FDAoc",
+        "category": "match-highlights"
+      },
       {
         "title": "Süper Lig: Rizespor vs Kasımpaşa",
         "embedUrl": "https://streama.in/QdGSDvEJZvKtSBX/watch",
@@ -46922,7 +47069,7 @@
     "venue": "Alanya Oba Stadyumu",
     "attendance": 9784,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "13.93°C · cloudy",
+    "forecast": "13.9°C · Bulutlu",
     "homeClubId": "alanyaspor",
     "homeClubName": "Alanyaspor",
     "awayClubId": "konyaspor",
@@ -48667,9 +48814,15 @@
         "awayWin": 15
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/QvXePO2PrqE",
+    "highlightImgUrl": "https://i.ytimg.com/vi/QvXePO2PrqE/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/QvXePO2PrqE",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-basaksehir-corumspor-r12",
@@ -48680,7 +48833,7 @@
     "venue": "Başakşehir Fatih Terim",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "basaksehir",
     "homeClubName": "Başakşehir",
     "awayClubId": "corumspor",
@@ -50582,9 +50735,15 @@
         "awayWin": 0
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/aqf0sg52WXY",
+    "highlightImgUrl": "https://i.ytimg.com/vi/aqf0sg52WXY/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/aqf0sg52WXY",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-trabzonspor-eyupspor-r12",
@@ -50594,8 +50753,8 @@
     "kickoffTime": "16:00",
     "venue": "Papara Park",
     "attendance": 40980,
-    "referee": "Hasova, Gurcan",
-    "forecast": "11.09°C · clear night",
+    "referee": "Gurcan Hasova",
+    "forecast": "11.1°C · Açık (Gece)",
     "homeClubId": "trabzonspor",
     "homeClubName": "Trabzonspor",
     "awayClubId": "eyupspor",
@@ -52350,9 +52509,15 @@
         "awayWin": 0
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/oTIG7YPVuRg",
+    "highlightImgUrl": "https://i.ytimg.com/vi/oTIG7YPVuRg/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/oTIG7YPVuRg",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-konyaspor-besiktas-r12",
@@ -52362,8 +52527,8 @@
     "kickoffTime": "13:00",
     "venue": "Konya Büyüksehir Belediyesi Stadium",
     "attendance": 42000,
-    "referee": "Altay, Cagdas",
-    "forecast": "13.05°C · clear day",
+    "referee": "Cagdas Altay",
+    "forecast": "13.1°C · Açık",
     "homeClubId": "konyaspor",
     "homeClubName": "Konyaspor",
     "awayClubId": "besiktas",
@@ -54191,9 +54356,15 @@
         "awayWin": 92
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/FgVyuPI3rRI",
+    "highlightImgUrl": "https://i.ytimg.com/vi/FgVyuPI3rRI/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/FgVyuPI3rRI",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-kasimpasa-alanyaspor-r12",
@@ -54203,8 +54374,8 @@
     "kickoffTime": "13:00",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Dakul Celik, Davut",
-    "forecast": "15.77°C · clear day",
+    "referee": "Davut Dakul Celik",
+    "forecast": "15.8°C · Açık",
     "homeClubId": "kasimpasa",
     "homeClubName": "Kasımpaşa",
     "awayClubId": "alanyaspor",
@@ -55985,9 +56156,15 @@
         "awayWin": 3
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/NEosopM1KQg",
+    "highlightImgUrl": "https://i.ytimg.com/vi/NEosopM1KQg/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/NEosopM1KQg",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-erzurumspor-goztepe-r12",
@@ -55997,8 +56174,8 @@
     "kickoffTime": "10:30",
     "venue": "Kazim Karabekir Stadyumu",
     "attendance": 23700,
-    "referee": "Akarsu, Alper",
-    "forecast": "6.4°C · cloudy",
+    "referee": "Alper Akarsu",
+    "forecast": "6.4°C · Bulutlu",
     "homeClubId": "erzurumspor",
     "homeClubName": "Erzurumspor FK",
     "awayClubId": "goztepe",
@@ -57791,9 +57968,15 @@
         "awayWin": 88
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/h4j-GovevYU",
+    "highlightImgUrl": "https://i.ytimg.com/vi/h4j-GovevYU/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/h4j-GovevYU",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-kocaelispor-fenerbahce-r12",
@@ -57803,8 +57986,8 @@
     "kickoffTime": "16:00",
     "venue": "Yildiz Entegre Kocaeli Stadyumu",
     "attendance": 34829,
-    "referee": "Saglam, Kadir",
-    "forecast": "12.97°C · rain",
+    "referee": "Kadir Saglam",
+    "forecast": "13°C · Yağmurlu",
     "homeClubId": "kocaelispor",
     "homeClubName": "Kocaelispor FK",
     "awayClubId": "fenerbahce",
@@ -59684,8 +59867,8 @@
     "kickoffTime": "13:00",
     "venue": "Basaksehir Fatih Terim Stadium",
     "attendance": 17156,
-    "referee": "Sansalan, Ali",
-    "forecast": "14.7°C · cloudy",
+    "referee": "Ali Sansalan",
+    "forecast": "14.7°C · Bulutlu",
     "homeClubId": "galatasaray",
     "homeClubName": "Galatasaray",
     "awayClubId": "samsunspor",
@@ -61563,8 +61746,8 @@
     "kickoffTime": "13:00",
     "venue": "Diyarbakir Stadium",
     "attendance": 33000,
-    "referee": "Ozturk, Umit",
-    "forecast": "17.33°C · partly cloudy day",
+    "referee": "Umit Ozturk",
+    "forecast": "17.3°C · Parçalı Bulutlu",
     "homeClubId": "amed",
     "homeClubName": "Amed SK",
     "awayClubId": "rizespor",
@@ -63396,8 +63579,8 @@
     "kickoffTime": "10:30",
     "venue": "Eryaman Stadyumu",
     "attendance": 22000,
-    "referee": "Meler, Halil Umut",
-    "forecast": "13.82°C · rain",
+    "referee": "Halil Umut Meler",
+    "forecast": "13.8°C · Yağmurlu",
     "homeClubId": "genclerbirligi",
     "homeClubName": "Gençlerbirliği",
     "awayClubId": "gaziantep-fk",
@@ -65166,8 +65349,8 @@
     "kickoffTime": "18:00",
     "venue": "Tupras Stadium",
     "attendance": 42590,
-    "referee": "Karaoglan, Atilla",
-    "forecast": "7.92°C · clear night",
+    "referee": "Atilla Karaoglan",
+    "forecast": "7.9°C · Açık (Gece)",
     "homeClubId": "besiktas",
     "homeClubName": "Beşiktaş",
     "awayClubId": "genclerbirligi",
@@ -66956,8 +67139,8 @@
     "kickoffTime": "15:30",
     "venue": "Alanya Oba Stadyumu",
     "attendance": 9784,
-    "referee": "Cakir, Oguzhan",
-    "forecast": "10.68°C · clear night",
+    "referee": "Oguzhan Cakir",
+    "forecast": "10.7°C · Açık (Gece)",
     "homeClubId": "alanyaspor",
     "homeClubName": "Alanyaspor",
     "awayClubId": "trabzonspor",
@@ -68746,8 +68929,8 @@
     "kickoffTime": "13:00",
     "venue": "Corum City Stadium",
     "attendance": 15000,
-    "referee": "Taskinsoy, Abdullah Bugra",
-    "forecast": "5.46°C · cloudy",
+    "referee": "Abdullah Bugra Taskinsoy",
+    "forecast": "5.5°C · Bulutlu",
     "homeClubId": "corumspor",
     "homeClubName": "Çorum FK",
     "awayClubId": "fenerbahce",
@@ -70590,8 +70773,8 @@
     "kickoffTime": "10:30",
     "venue": "Caykur Didi Stadium",
     "attendance": 15558,
-    "referee": "Tonusluoglu, Direnc",
-    "forecast": "8.39°C · rain",
+    "referee": "Direnc Tonusluoglu",
+    "forecast": "8.4°C · Yağmurlu",
     "homeClubId": "rizespor",
     "homeClubName": "Çaykur Rizespor",
     "awayClubId": "erzurumspor",
@@ -72489,8 +72672,8 @@
     "kickoffTime": "16:00",
     "venue": "Gursel Aksel Stadium",
     "attendance": 19713,
-    "referee": "Altay, Cagdas",
-    "forecast": "11.09°C · clear night",
+    "referee": "Cagdas Altay",
+    "forecast": "11.1°C · Açık (Gece)",
     "homeClubId": "goztepe",
     "homeClubName": "Göztepe",
     "awayClubId": "basaksehir",
@@ -74398,8 +74581,8 @@
     "kickoffTime": "16:00",
     "venue": "Rams Park",
     "attendance": 52650,
-    "referee": "Meler, Halil Umut",
-    "forecast": "8.9°C · partly cloudy night",
+    "referee": "Halil Umut Meler",
+    "forecast": "8.9°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "galatasaray",
     "homeClubName": "Galatasaray",
     "awayClubId": "amed",
@@ -76322,8 +76505,8 @@
     "kickoffTime": "13:00",
     "venue": "Samsun 19 Mayis",
     "attendance": 33919,
-    "referee": "Hasova, Gurcan",
-    "forecast": "10.85°C · partly cloudy day",
+    "referee": "Gurcan Hasova",
+    "forecast": "10.8°C · Parçalı Bulutlu",
     "homeClubId": "samsunspor",
     "homeClubName": "Samsunspor",
     "awayClubId": "konyaspor",
@@ -77925,8 +78108,8 @@
     "kickoffTime": "10:30",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Dakan, Melek",
-    "forecast": "11.68°C · partly cloudy day",
+    "referee": "Melek Dakan",
+    "forecast": "11.7°C · Parçalı Bulutlu",
     "homeClubId": "eyupspor",
     "homeClubName": "Eyüpspor",
     "awayClubId": "kocaelispor",
@@ -79617,8 +79800,8 @@
     "kickoffTime": "17:00",
     "venue": "Gaziantep Stadium",
     "attendance": 33574,
-    "referee": "Ozturk, Umit",
-    "forecast": "10.79°C · cloudy",
+    "referee": "Umit Ozturk",
+    "forecast": "10.8°C · Bulutlu",
     "homeClubId": "gaziantep-fk",
     "homeClubName": "Gaziantep FK",
     "awayClubId": "kasimpasa",
@@ -81417,8 +81600,8 @@
     "kickoffTime": "17:00",
     "venue": "Eryaman Stadyumu",
     "attendance": 22000,
-    "referee": "Tokail, Fatih",
-    "forecast": "12.35°C · cloudy",
+    "referee": "Fatih Tokail",
+    "forecast": "12.3°C · Bulutlu",
     "homeClubId": "genclerbirligi",
     "homeClubName": "Gençlerbirliği",
     "awayClubId": "alanyaspor",
@@ -83197,8 +83380,8 @@
     "kickoffTime": "16:00",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Coskunses, Resat Onur",
-    "forecast": "16.6°C · cloudy",
+    "referee": "Resat Onur Coskunses",
+    "forecast": "16.6°C · Bulutlu",
     "homeClubId": "kasimpasa",
     "homeClubName": "Kasımpaşa",
     "awayClubId": "besiktas",
@@ -84993,8 +85176,8 @@
     "kickoffTime": "13:00",
     "venue": "Papara Park",
     "attendance": 40980,
-    "referee": "Taskinsoy, Abdullah Bugra",
-    "forecast": "17.74°C · cloudy",
+    "referee": "Abdullah Bugra Taskinsoy",
+    "forecast": "17.7°C · Bulutlu",
     "homeClubId": "trabzonspor",
     "homeClubName": "Trabzonspor",
     "awayClubId": "gaziantep-fk",
@@ -86868,8 +87051,8 @@
     "kickoffTime": "13:00",
     "venue": "Basaksehir Fatih Terim Stadium",
     "attendance": 17156,
-    "referee": "Ergun, Ozan",
-    "forecast": "17.7°C · cloudy",
+    "referee": "Ozan Ergun",
+    "forecast": "17.7°C · Bulutlu",
     "homeClubId": "basaksehir",
     "homeClubName": "Başakşehir",
     "awayClubId": "samsunspor",
@@ -88829,8 +89012,8 @@
     "kickoffTime": "10:30",
     "venue": "Diyarbakir Stadium",
     "attendance": 33000,
-    "referee": "Sen, Alpaslan",
-    "forecast": "19.14°C · cloudy",
+    "referee": "Alpaslan Sen",
+    "forecast": "19.1°C · Bulutlu",
     "homeClubId": "amed",
     "homeClubName": "Amed SK",
     "awayClubId": "eyupspor",
@@ -90708,8 +90891,8 @@
     "kickoffTime": "16:00",
     "venue": "Chobani Stadyumu FB Sukru Saracoglu Spor Kompleksi",
     "attendance": 47911,
-    "referee": "Cakir, Oguzhan",
-    "forecast": "14.3°C · cloudy",
+    "referee": "Oguzhan Cakir",
+    "forecast": "14.3°C · Bulutlu",
     "homeClubId": "fenerbahce",
     "homeClubName": "Fenerbahçe",
     "awayClubId": "goztepe",
@@ -92597,8 +92780,8 @@
     "kickoffTime": "13:00",
     "venue": "Yildiz Entegre Kocaeli Stadyumu",
     "attendance": 34829,
-    "referee": "Kolak, Batuhan",
-    "forecast": "15.81°C · cloudy",
+    "referee": "Batuhan Kolak",
+    "forecast": "15.8°C · Bulutlu",
     "homeClubId": "kocaelispor",
     "homeClubName": "Kocaelispor FK",
     "awayClubId": "rizespor",
@@ -94501,8 +94684,8 @@
     "kickoffTime": "10:30",
     "venue": "Kazim Karabekir Stadyumu",
     "attendance": 23700,
-    "referee": "Saglam, Kadir",
-    "forecast": "10.51°C · cloudy",
+    "referee": "Kadir Saglam",
+    "forecast": "10.5°C · Bulutlu",
     "homeClubId": "erzurumspor",
     "homeClubName": "Erzurumspor FK",
     "awayClubId": "corumspor",
@@ -96006,7 +96189,7 @@
     "venue": "Konya Büyüksehir Belediyesi Stadium",
     "attendance": 42000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "11.79°C · partly cloudy night",
+    "forecast": "11.8°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "konyaspor",
     "homeClubName": "Konyaspor",
     "awayClubId": "galatasaray",
@@ -97897,8 +98080,8 @@
     "kickoffTime": "18:30",
     "venue": "Rams Park",
     "attendance": 52650,
-    "referee": "Karaoglan, Atilla",
-    "forecast": "16.55°C · cloudy",
+    "referee": "Atilla Karaoglan",
+    "forecast": "16.6°C · Bulutlu",
     "homeClubId": "galatasaray",
     "homeClubName": "Galatasaray",
     "awayClubId": "fenerbahce",
@@ -99794,8 +99977,8 @@
     "kickoffTime": "16:00",
     "venue": "Caykur Didi Stadium",
     "attendance": 15558,
-    "referee": "Meler, Halil Umut",
-    "forecast": "17.89°C · clear night",
+    "referee": "Halil Umut Meler",
+    "forecast": "17.9°C · Açık (Gece)",
     "homeClubId": "rizespor",
     "homeClubName": "Çaykur Rizespor",
     "awayClubId": "trabzonspor",
@@ -101641,8 +101824,8 @@
     "kickoffTime": "16:00",
     "venue": "Tupras Stadium",
     "attendance": 42590,
-    "referee": "Ozturk, Umit",
-    "forecast": "16.85°C · cloudy",
+    "referee": "Umit Ozturk",
+    "forecast": "16.9°C · Bulutlu",
     "homeClubId": "besiktas",
     "homeClubName": "Beşiktaş",
     "awayClubId": "basaksehir",
@@ -103382,8 +103565,8 @@
     "kickoffTime": "16:00",
     "venue": "Gursel Aksel Stadium",
     "attendance": 19713,
-    "referee": "Turkmen, Mehmet",
-    "forecast": "19.52°C · cloudy",
+    "referee": "Mehmet Turkmen",
+    "forecast": "19.5°C · Bulutlu",
     "homeClubId": "goztepe",
     "homeClubName": "Göztepe",
     "awayClubId": "corumspor",
@@ -105181,8 +105364,8 @@
     "kickoffTime": "13:00",
     "venue": "Konya Büyüksehir Belediyesi Stadium",
     "attendance": 42000,
-    "referee": "Cakir, Oguzhan",
-    "forecast": "21.77°C · clear day",
+    "referee": "Oguzhan Cakir",
+    "forecast": "21.8°C · Açık",
     "homeClubId": "konyaspor",
     "homeClubName": "Konyaspor",
     "awayClubId": "genclerbirligi",
@@ -106988,8 +107171,8 @@
     "kickoffTime": "16:00",
     "venue": "Samsun 19 Mayis",
     "attendance": 33919,
-    "referee": "Saglam, Kadir",
-    "forecast": "17.09°C · cloudy",
+    "referee": "Kadir Saglam",
+    "forecast": "17.1°C · Bulutlu",
     "homeClubId": "samsunspor",
     "homeClubName": "Samsunspor",
     "awayClubId": "amed",
@@ -108942,8 +109125,8 @@
     "kickoffTime": "13:00",
     "venue": "Gaziantep Stadium",
     "attendance": 33574,
-    "referee": "Dakan, Melek",
-    "forecast": "21.91°C · cloudy",
+    "referee": "Melek Dakan",
+    "forecast": "21.9°C · Bulutlu",
     "homeClubId": "gaziantep-fk",
     "homeClubName": "Gaziantep FK",
     "awayClubId": "erzurumspor",
@@ -110385,8 +110568,8 @@
     "kickoffTime": "10:30",
     "venue": "Esenyurt Necmi Kadioglu Stadium",
     "attendance": 4500,
-    "referee": "Akarsu, Alper",
-    "forecast": "18.36°C · clear day",
+    "referee": "Alper Akarsu",
+    "forecast": "18.4°C · Açık",
     "homeClubId": "eyupspor",
     "homeClubName": "Eyüpspor",
     "awayClubId": "kasimpasa",
@@ -112130,8 +112313,8 @@
     "kickoffTime": "17:00",
     "venue": "Alanya Oba Stadyumu",
     "attendance": 9784,
-    "referee": "Sansalan, Ali",
-    "forecast": "19.06°C · clear night",
+    "referee": "Ali Sansalan",
+    "forecast": "19.1°C · Açık (Gece)",
     "homeClubId": "alanyaspor",
     "homeClubName": "Alanyaspor",
     "awayClubId": "kocaelispor",
@@ -114034,8 +114217,8 @@
     "kickoffTime": "17:00",
     "venue": "Papara Park",
     "attendance": 40980,
-    "referee": "Aydin, Cihan",
-    "forecast": "16.17°C · cloudy",
+    "referee": "Cihan Aydin",
+    "forecast": "16.2°C · Bulutlu",
     "homeClubId": "trabzonspor",
     "homeClubName": "Trabzonspor",
     "awayClubId": "besiktas",
@@ -115932,7 +116115,7 @@
     "venue": "Başakşehir Fatih Terim",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "basaksehir",
     "homeClubName": "Başakşehir",
     "awayClubId": "gaziantep-fk",
@@ -117751,8 +117934,8 @@
     "kickoffTime": "13:00",
     "venue": "Yildiz Entegre Kocaeli Stadyumu",
     "attendance": 34829,
-    "referee": "Akarsu, Alper",
-    "forecast": "15.88°C · cloudy",
+    "referee": "Alper Akarsu",
+    "forecast": "15.9°C · Bulutlu",
     "homeClubId": "kocaelispor",
     "homeClubName": "Kocaelispor FK",
     "awayClubId": "goztepe",
@@ -119538,8 +119721,8 @@
     "kickoffTime": "10:30",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Tokail, Fatih",
-    "forecast": "14.79°C · cloudy",
+    "referee": "Fatih Tokail",
+    "forecast": "14.8°C · Bulutlu",
     "homeClubId": "kasimpasa",
     "homeClubName": "Kasımpaşa",
     "awayClubId": "samsunspor",
@@ -121508,8 +121691,8 @@
     "kickoffTime": "16:00",
     "venue": "Chobani Stadyumu FB Sukru Saracoglu Spor Kompleksi",
     "attendance": 47911,
-    "referee": "Altay, Cagdas",
-    "forecast": "12.51°C · rain",
+    "referee": "Cagdas Altay",
+    "forecast": "12.5°C · Yağmurlu",
     "homeClubId": "fenerbahce",
     "homeClubName": "Fenerbahçe",
     "awayClubId": "alanyaspor",
@@ -123462,8 +123645,8 @@
     "kickoffTime": "13:00",
     "venue": "Eryaman Stadyumu",
     "attendance": 22000,
-    "referee": "Coskunses, Resat Onur",
-    "forecast": "12.1°C · rain",
+    "referee": "Resat Onur Coskunses",
+    "forecast": "12.1°C · Yağmurlu",
     "homeClubId": "genclerbirligi",
     "homeClubName": "Gençlerbirliği",
     "awayClubId": "galatasaray",
@@ -125420,8 +125603,8 @@
     "kickoffTime": "13:00",
     "venue": "Diyarbakir Stadium",
     "attendance": 33000,
-    "referee": "Ergun, Ozan",
-    "forecast": "24.28°C · partly cloudy day",
+    "referee": "Ozan Ergun",
+    "forecast": "24.3°C · Parçalı Bulutlu",
     "homeClubId": "amed",
     "homeClubName": "Amed SK",
     "awayClubId": "konyaspor",
@@ -127118,8 +127301,8 @@
     "kickoffTime": "10:30",
     "venue": "Kazim Karabekir Stadyumu",
     "attendance": 23700,
-    "referee": "Mertoglu, Erdem",
-    "forecast": "17.96°C · partly cloudy day",
+    "referee": "Erdem Mertoglu",
+    "forecast": "18°C · Parçalı Bulutlu",
     "homeClubId": "erzurumspor",
     "homeClubName": "Erzurumspor FK",
     "awayClubId": "eyupspor",
@@ -128806,7 +128989,7 @@
     "venue": "Çorum Şehir Stadyumu",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "corumspor",
     "homeClubName": "Çorum FK",
     "awayClubId": "rizespor",
@@ -130585,8 +130768,8 @@
     "kickoffTime": "17:00",
     "venue": "Esenyurt Necmi Kadioglu Stadium",
     "attendance": 4500,
-    "referee": "Karaoglan, Atilla",
-    "forecast": "19.09°C · partly cloudy night",
+    "referee": "Atilla Karaoglan",
+    "forecast": "19.1°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "eyupspor",
     "homeClubName": "Eyüpspor",
     "awayClubId": "goztepe",
@@ -132438,8 +132621,8 @@
     "kickoffTime": "16:00",
     "venue": "Tupras Stadium",
     "attendance": 42590,
-    "referee": "Taskinsoy, Abdullah Bugra",
-    "forecast": "21.82°C · partly cloudy night",
+    "referee": "Abdullah Bugra Taskinsoy",
+    "forecast": "21.8°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "besiktas",
     "homeClubName": "Beşiktaş",
     "awayClubId": "kocaelispor",
@@ -134288,7 +134471,7 @@
     "venue": "Kalyon Stadyumu",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "gaziantep-fk",
     "homeClubName": "Gaziantep FK",
     "awayClubId": "corumspor",
@@ -135746,8 +135929,8 @@
     "kickoffTime": "10:30",
     "venue": "Konya Büyüksehir Belediyesi Stadium",
     "attendance": 42000,
-    "referee": "Kolak, Batuhan",
-    "forecast": "22.52°C · clear day",
+    "referee": "Batuhan Kolak",
+    "forecast": "22.5°C · Açık",
     "homeClubId": "konyaspor",
     "homeClubName": "Konyaspor",
     "awayClubId": "basaksehir",
@@ -137324,8 +137507,8 @@
     "kickoffTime": "16:00",
     "venue": "Caykur Didi Stadium",
     "attendance": 15558,
-    "referee": "Ergun, Ozan",
-    "forecast": "18.9°C · clear night",
+    "referee": "Ozan Ergun",
+    "forecast": "18.9°C · Açık (Gece)",
     "homeClubId": "rizespor",
     "homeClubName": "Çaykur Rizespor",
     "awayClubId": "fenerbahce",
@@ -139129,8 +139312,8 @@
     "kickoffTime": "13:00",
     "venue": "Samsun 19 Mayis",
     "attendance": 33919,
-    "referee": "Cakir, Oguzhan",
-    "forecast": "22.52°C · clear day",
+    "referee": "Oguzhan Cakir",
+    "forecast": "22.5°C · Açık",
     "homeClubId": "samsunspor",
     "homeClubName": "Samsunspor",
     "awayClubId": "trabzonspor",
@@ -141036,8 +141219,8 @@
     "kickoffTime": "13:00",
     "venue": "Alanya Oba Stadyumu",
     "attendance": 9784,
-    "referee": "Dakul Celik, Davut",
-    "forecast": "26.24°C · clear day",
+    "referee": "Davut Dakul Celik",
+    "forecast": "26.2°C · Açık",
     "homeClubId": "alanyaspor",
     "homeClubName": "Alanyaspor",
     "awayClubId": "erzurumspor",
@@ -142757,8 +142940,8 @@
     "kickoffTime": "10:30",
     "venue": "Eryaman Stadyumu",
     "attendance": 22000,
-    "referee": "Ozturk, Umit",
-    "forecast": "21.89°C · clear day",
+    "referee": "Umit Ozturk",
+    "forecast": "21.9°C · Açık",
     "homeClubId": "genclerbirligi",
     "homeClubName": "Gençlerbirliği",
     "awayClubId": "amed",
@@ -144644,8 +144827,8 @@
     "kickoffTime": "17:00",
     "venue": "Rams Park",
     "attendance": 52650,
-    "referee": "Meler, Halil Umut",
-    "forecast": "19.03°C · clear night",
+    "referee": "Halil Umut Meler",
+    "forecast": "19°C · Açık (Gece)",
     "homeClubId": "galatasaray",
     "homeClubName": "Galatasaray",
     "awayClubId": "kasimpasa",
@@ -146602,8 +146785,8 @@
     "kickoffTime": "17:00",
     "venue": "Gursel Aksel Stadium",
     "attendance": 19713,
-    "referee": "Cakir, Oguzhan",
-    "forecast": "25.75°C · partly cloudy night",
+    "referee": "Oguzhan Cakir",
+    "forecast": "25.8°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "goztepe",
     "homeClubName": "Göztepe",
     "awayClubId": "rizespor",
@@ -148595,8 +148778,8 @@
     "kickoffTime": "17:00",
     "venue": "Diyarbakir Stadium",
     "attendance": 33000,
-    "referee": "Sansalan, Ali",
-    "forecast": "25.54°C · clear night",
+    "referee": "Ali Sansalan",
+    "forecast": "25.5°C · Açık (Gece)",
     "homeClubId": "amed",
     "homeClubName": "Amed SK",
     "awayClubId": "besiktas",
@@ -150594,8 +150777,8 @@
     "kickoffTime": "14:00",
     "venue": "Chobani Stadyumu FB Sukru Saracoglu Spor Kompleksi",
     "attendance": 47911,
-    "referee": "Saglam, Kadir",
-    "forecast": "24.1°C · partly cloudy day",
+    "referee": "Kadir Saglam",
+    "forecast": "24.1°C · Parçalı Bulutlu",
     "homeClubId": "fenerbahce",
     "homeClubName": "Fenerbahçe",
     "awayClubId": "eyupspor",
@@ -152635,8 +152818,8 @@
     "kickoffTime": "14:00",
     "venue": "Kazim Karabekir Stadyumu",
     "attendance": 23700,
-    "referee": "Taskinsoy, Abdullah Bugra",
-    "forecast": "21.04°C · clear day",
+    "referee": "Abdullah Bugra Taskinsoy",
+    "forecast": "21°C · Açık",
     "homeClubId": "erzurumspor",
     "homeClubName": "Erzurumspor FK",
     "awayClubId": "samsunspor",
@@ -154215,8 +154398,8 @@
     "kickoffTime": "17:00",
     "venue": "Papara Park",
     "attendance": 40980,
-    "referee": "Kolak, Batuhan",
-    "forecast": "20.02°C · cloudy",
+    "referee": "Batuhan Kolak",
+    "forecast": "20°C · Bulutlu",
     "homeClubId": "trabzonspor",
     "homeClubName": "Trabzonspor",
     "awayClubId": "galatasaray",
@@ -156010,8 +156193,8 @@
     "kickoffTime": "17:00",
     "venue": "Basaksehir Fatih Terim Stadium",
     "attendance": 17156,
-    "referee": "Karaoglan, Atilla",
-    "forecast": "20.45°C · clear night",
+    "referee": "Atilla Karaoglan",
+    "forecast": "20.4°C · Açık (Gece)",
     "homeClubId": "basaksehir",
     "homeClubName": "Başakşehir",
     "awayClubId": "genclerbirligi",
@@ -157830,8 +158013,8 @@
     "kickoffTime": "14:00",
     "venue": "Yildiz Entegre Kocaeli Stadyumu",
     "attendance": 34829,
-    "referee": "Meler, Halil Umut",
-    "forecast": "23.43°C · partly cloudy day",
+    "referee": "Halil Umut Meler",
+    "forecast": "23.4°C · Parçalı Bulutlu",
     "homeClubId": "kocaelispor",
     "homeClubName": "Kocaelispor FK",
     "awayClubId": "gaziantep-fk",
@@ -159748,8 +159931,8 @@
     "kickoffTime": "14:00",
     "venue": "Corum City Stadium",
     "attendance": 15000,
-    "referee": "Akarsu, Alper",
-    "forecast": "23.24°C · cloudy",
+    "referee": "Alper Akarsu",
+    "forecast": "23.2°C · Bulutlu",
     "homeClubId": "corumspor",
     "homeClubName": "Çorum FK",
     "awayClubId": "alanyaspor",
@@ -161485,8 +161668,8 @@
     "kickoffTime": "17:00",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Dakul Celik, Davut",
-    "forecast": "20.99°C · clear night",
+    "referee": "Davut Dakul Celik",
+    "forecast": "21°C · Açık (Gece)",
     "homeClubId": "kasimpasa",
     "homeClubName": "Kasımpaşa",
     "awayClubId": "konyaspor",
@@ -163235,8 +163418,8 @@
     "kickoffTime": "17:00",
     "venue": "Gaziantep Stadium",
     "attendance": 33574,
-    "referee": "Turkmen, Mehmet",
-    "forecast": "25.07°C · clear night",
+    "referee": "Mehmet Turkmen",
+    "forecast": "25.1°C · Açık (Gece)",
     "homeClubId": "gaziantep-fk",
     "homeClubName": "Gaziantep FK",
     "awayClubId": "fenerbahce",
@@ -164795,7 +164978,7 @@
     "venue": "RAMS Park",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "galatasaray",
     "homeClubName": "Galatasaray",
     "awayClubId": "kocaelispor",
@@ -166795,8 +166978,8 @@
     "kickoffTime": "17:00",
     "venue": "Seyrantepe Spor Kompleksi Stadyumu 1",
     "attendance": 18000,
-    "referee": "Aydin, Cihan",
-    "forecast": "None · None",
+    "referee": "Cihan Aydin",
+    "forecast": "—",
     "homeClubId": "amed",
     "homeClubName": "Amed SK",
     "awayClubId": "basaksehir",
@@ -168682,7 +168865,7 @@
     "venue": "Eryaman Stadyumu",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "genclerbirligi",
     "homeClubName": "Gençlerbirliği",
     "awayClubId": "kasimpasa",
@@ -170559,8 +170742,8 @@
     "kickoffTime": "17:00",
     "venue": "Konya Büyüksehir Belediyesi Stadium",
     "attendance": 42000,
-    "referee": "Coskunses, Resat Onur",
-    "forecast": "24.59°C · clear night",
+    "referee": "Resat Onur Coskunses",
+    "forecast": "24.6°C · Açık (Gece)",
     "homeClubId": "konyaspor",
     "homeClubName": "Konyaspor",
     "awayClubId": "trabzonspor",
@@ -172251,8 +172434,8 @@
     "kickoffTime": "17:00",
     "venue": "Alanya Oba Stadyumu",
     "attendance": 9784,
-    "referee": "Ergun, Ozan",
-    "forecast": "25.26°C · clear night",
+    "referee": "Ozan Ergun",
+    "forecast": "25.3°C · Açık (Gece)",
     "homeClubId": "alanyaspor",
     "homeClubName": "Alanyaspor",
     "awayClubId": "goztepe",
@@ -174136,7 +174319,7 @@
     "venue": "Samsun 19 Mayıs",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "samsunspor",
     "homeClubName": "Samsunspor",
     "awayClubId": "corumspor",
@@ -175962,8 +176145,8 @@
     "kickoffTime": "14:00",
     "venue": "Esenyurt Necmi Kadioglu Stadium",
     "attendance": 4500,
-    "referee": "Aksu, Oguzhan",
-    "forecast": "26.72°C · clear day",
+    "referee": "Oguzhan Aksu",
+    "forecast": "26.7°C · Açık",
     "homeClubId": "eyupspor",
     "homeClubName": "Eyüpspor",
     "awayClubId": "rizespor",
@@ -177833,8 +178016,8 @@
     "kickoffTime": "17:00",
     "venue": "Tupras Stadium",
     "attendance": 42590,
-    "referee": "Hasova, Gurcan",
-    "forecast": "22.87°C · clear night",
+    "referee": "Gurcan Hasova",
+    "forecast": "22.9°C · Açık (Gece)",
     "homeClubId": "besiktas",
     "homeClubName": "Beşiktaş",
     "awayClubId": "erzurumspor",
@@ -179317,8 +179500,8 @@
     "kickoffTime": "17:00",
     "venue": "Caykur Didi Stadium",
     "attendance": 15558,
-    "referee": "Taskinsoy, Abdullah Bugra",
-    "forecast": "19.43°C · clear night",
+    "referee": "Abdullah Bugra Taskinsoy",
+    "forecast": "19.4°C · Açık (Gece)",
     "homeClubId": "rizespor",
     "homeClubName": "Çaykur Rizespor",
     "awayClubId": "alanyaspor",
@@ -181178,8 +181361,8 @@
     "kickoffTime": "17:00",
     "venue": "Gursel Aksel Stadium",
     "attendance": 19713,
-    "referee": "Ozturk, Umit",
-    "forecast": "28.33°C · clear night",
+    "referee": "Umit Ozturk",
+    "forecast": "28.3°C · Açık (Gece)",
     "homeClubId": "goztepe",
     "homeClubName": "Göztepe",
     "awayClubId": "gaziantep-fk",
@@ -183138,8 +183321,8 @@
     "kickoffTime": "17:00",
     "venue": "Papara Park",
     "attendance": 40980,
-    "referee": "Altay, Cagdas",
-    "forecast": "22.46°C · clear night",
+    "referee": "Cagdas Altay",
+    "forecast": "22.5°C · Açık (Gece)",
     "homeClubId": "trabzonspor",
     "homeClubName": "Trabzonspor",
     "awayClubId": "genclerbirligi",
@@ -185079,8 +185262,8 @@
     "kickoffTime": "17:00",
     "venue": "Yildiz Entegre Kocaeli Stadyumu",
     "attendance": 34829,
-    "referee": "Coskunses, Resat Onur",
-    "forecast": "23.59°C · partly cloudy night",
+    "referee": "Resat Onur Coskunses",
+    "forecast": "23.6°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "kocaelispor",
     "homeClubName": "Kocaelispor FK",
     "awayClubId": "samsunspor",
@@ -186776,7 +186959,7 @@
     "venue": "Recep Tayyip Erdoğan",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "kasimpasa",
     "homeClubName": "Kasımpaşa",
     "awayClubId": "amed",
@@ -188589,8 +188772,8 @@
     "kickoffTime": "14:00",
     "venue": "Corum City Stadium",
     "attendance": 15000,
-    "referee": "Dakul Celik, Davut",
-    "forecast": "29.11°C · clear day",
+    "referee": "Davut Dakul Celik",
+    "forecast": "29.1°C · Açık",
     "homeClubId": "corumspor",
     "homeClubName": "Çorum FK",
     "awayClubId": "eyupspor",
@@ -190371,8 +190554,8 @@
     "kickoffTime": "17:00",
     "venue": "Chobani Stadyumu FB Sukru Saracoglu Spor Kompleksi",
     "attendance": 47911,
-    "referee": "Meler, Halil Umut",
-    "forecast": "24.62°C · clear night",
+    "referee": "Halil Umut Meler",
+    "forecast": "24.6°C · Açık (Gece)",
     "homeClubId": "fenerbahce",
     "homeClubName": "Fenerbahçe",
     "awayClubId": "besiktas",
@@ -192167,8 +192350,8 @@
     "kickoffTime": "14:00",
     "venue": "Kazim Karabekir Stadyumu",
     "attendance": 23700,
-    "referee": "Kol, Yasin",
-    "forecast": "24.02°C · clear day",
+    "referee": "Yasin Kol",
+    "forecast": "24°C · Açık",
     "homeClubId": "erzurumspor",
     "homeClubName": "Erzurumspor FK",
     "awayClubId": "konyaspor",
@@ -193936,8 +194119,8 @@
     "kickoffTime": "17:00",
     "venue": "Basaksehir Fatih Terim Stadium",
     "attendance": 17156,
-    "referee": "Saglam, Kadir",
-    "forecast": "23.31°C · clear night",
+    "referee": "Kadir Saglam",
+    "forecast": "23.3°C · Açık (Gece)",
     "homeClubId": "basaksehir",
     "homeClubName": "Başakşehir",
     "awayClubId": "galatasaray",
@@ -195805,8 +195988,8 @@
     "kickoffTime": "18:30",
     "venue": "Tupras Stadium",
     "attendance": 42590,
-    "referee": "Altay, Cagdas",
-    "forecast": "23.29°C · clear night",
+    "referee": "Cagdas Altay",
+    "forecast": "23.3°C · Açık (Gece)",
     "homeClubId": "besiktas",
     "homeClubName": "Beşiktaş",
     "awayClubId": "corumspor",
@@ -197754,8 +197937,8 @@
     "kickoffTime": "18:30",
     "venue": "Seyrantepe Spor Kompleksi Stadyumu 1",
     "attendance": 18000,
-    "referee": "Karaoglan, Atilla",
-    "forecast": "25.06°C · clear night",
+    "referee": "Atilla Karaoglan",
+    "forecast": "25.1°C · Açık (Gece)",
     "homeClubId": "amed",
     "homeClubName": "Amed SK",
     "awayClubId": "trabzonspor",
@@ -199573,8 +199756,8 @@
     "kickoffTime": "18:30",
     "venue": "Samsun 19 Mayis",
     "attendance": 33919,
-    "referee": "Kol, Yasin",
-    "forecast": "21.49°C · cloudy",
+    "referee": "Yasin Kol",
+    "forecast": "21.5°C · Bulutlu",
     "homeClubId": "samsunspor",
     "homeClubName": "Samsunspor",
     "awayClubId": "fenerbahce",
@@ -201316,8 +201499,8 @@
     "kickoffTime": "18:30",
     "venue": "Basaksehir Fatih Terim Stadium",
     "attendance": 17156,
-    "referee": "Meler, Halil Umut",
-    "forecast": "22.77°C · partly cloudy night",
+    "referee": "Halil Umut Meler",
+    "forecast": "22.8°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "basaksehir",
     "homeClubName": "Başakşehir",
     "awayClubId": "kasimpasa",
@@ -203063,8 +203246,8 @@
     "kickoffTime": "16:00",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Aydin, Cihan",
-    "forecast": "25.37°C · partly cloudy day",
+    "referee": "Cihan Aydin",
+    "forecast": "25.4°C · Parçalı Bulutlu",
     "homeClubId": "eyupspor",
     "homeClubName": "Eyüpspor",
     "awayClubId": "alanyaspor",
@@ -204675,7 +204858,7 @@
     "venue": "Kalyon Stadyumu",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "gaziantep-fk",
     "homeClubName": "Gaziantep FK",
     "awayClubId": "rizespor",
@@ -206058,8 +206241,8 @@
     "kickoffTime": "18:30",
     "venue": "Rams Park",
     "attendance": 52650,
-    "referee": "Turkmen, Mehmet",
-    "forecast": "22.19°C · clear night",
+    "referee": "Mehmet Turkmen",
+    "forecast": "22.2°C · Açık (Gece)",
     "homeClubId": "galatasaray",
     "homeClubName": "Galatasaray",
     "awayClubId": "goztepe",
@@ -208158,8 +208341,8 @@
     "kickoffTime": "16:00",
     "venue": "Konya Büyüksehir Belediyesi Stadium",
     "attendance": 42000,
-    "referee": "Hasova, Gurcan",
-    "forecast": "21.31°C · wind",
+    "referee": "Gurcan Hasova",
+    "forecast": "21.3°C · Rüzgarlı",
     "homeClubId": "konyaspor",
     "homeClubName": "Konyaspor",
     "awayClubId": "kocaelispor",
@@ -209986,8 +210169,8 @@
     "kickoffTime": "18:30",
     "venue": "Eryaman Stadyumu",
     "attendance": 22000,
-    "referee": "Ozturk, Umit",
-    "forecast": "17.33°C · clear night",
+    "referee": "Umit Ozturk",
+    "forecast": "17.3°C · Açık (Gece)",
     "homeClubId": "genclerbirligi",
     "homeClubName": "Gençlerbirliği",
     "awayClubId": "erzurumspor",
@@ -211769,8 +211952,8 @@
     "kickoffTime": "18:30",
     "venue": "Yildiz Entegre Kocaeli Stadyumu",
     "attendance": 34829,
-    "referee": "Ozturk, Umit",
-    "forecast": "23.49°C · partly cloudy night",
+    "referee": "Umit Ozturk",
+    "forecast": "23.5°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "kocaelispor",
     "homeClubName": "Kocaelispor FK",
     "awayClubId": "amed",
@@ -213488,8 +213671,8 @@
     "kickoffTime": "18:30",
     "venue": "Gursel Aksel Stadium",
     "attendance": 19713,
-    "referee": "Kolak, Batuhan",
-    "forecast": "30.66°C · clear night",
+    "referee": "Batuhan Kolak",
+    "forecast": "30.7°C · Açık (Gece)",
     "homeClubId": "goztepe",
     "homeClubName": "Göztepe",
     "awayClubId": "genclerbirligi",
@@ -215248,8 +215431,8 @@
     "kickoffTime": "18:30",
     "venue": "Alanya Oba Stadyumu",
     "attendance": 9784,
-    "referee": "Kayatepe, Adnan Deniz",
-    "forecast": "27.12°C · clear night",
+    "referee": "Adnan Deniz Kayatepe",
+    "forecast": "27.1°C · Açık (Gece)",
     "homeClubId": "alanyaspor",
     "homeClubName": "Alanyaspor",
     "awayClubId": "besiktas",
@@ -216974,8 +217157,8 @@
     "kickoffTime": "16:00",
     "venue": "Papara Park",
     "attendance": 40980,
-    "referee": "Sansalan, Ali",
-    "forecast": "24.58°C · cloudy",
+    "referee": "Ali Sansalan",
+    "forecast": "24.6°C · Bulutlu",
     "homeClubId": "trabzonspor",
     "homeClubName": "Trabzonspor",
     "awayClubId": "basaksehir",
@@ -218839,8 +219022,8 @@
     "kickoffTime": "16:00",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Coskunses, Resat Onur",
-    "forecast": "26.91°C · clear day",
+    "referee": "Resat Onur Coskunses",
+    "forecast": "26.9°C · Açık",
     "homeClubId": "eyupspor",
     "homeClubName": "Eyüpspor",
     "awayClubId": "gaziantep-fk",
@@ -220465,8 +220648,8 @@
     "kickoffTime": "18:30",
     "venue": "Sukru Saracoglu Stadium",
     "attendance": 50530,
-    "referee": "Karaoglan, Atilla",
-    "forecast": "24.17°C · clear night",
+    "referee": "Atilla Karaoglan",
+    "forecast": "24.2°C · Açık (Gece)",
     "homeClubId": "fenerbahce",
     "homeClubName": "Fenerbahçe",
     "awayClubId": "konyaspor",
@@ -222533,7 +222716,7 @@
     "venue": "Çaykur Didi",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "rizespor",
     "homeClubName": "Çaykur Rizespor",
     "awayClubId": "samsunspor",
@@ -224380,7 +224563,7 @@
     "venue": "Çorum Şehir Stadyumu",
     "attendance": 18000,
     "referee": "TFF Hakem Kurulu",
-    "forecast": "None · None",
+    "forecast": "—",
     "homeClubId": "corumspor",
     "homeClubName": "Çorum FK",
     "awayClubId": "kasimpasa",
@@ -226106,9 +226289,15 @@
         "awayWin": 91
       }
     ],
-    "highlightEmbedUrl": "",
-    "highlightImgUrl": "",
-    "highlightClips": []
+    "highlightEmbedUrl": "https://www.youtube.com/embed/Hr_gLh2sxxs",
+    "highlightImgUrl": "https://i.ytimg.com/vi/Hr_gLh2sxxs/hqdefault.jpg",
+    "highlightClips": [
+      {
+        "title": "beIN SPORTS Maç Özeti",
+        "embedUrl": "https://www.youtube.com/embed/Hr_gLh2sxxs",
+        "category": "match-highlights"
+      }
+    ]
   },
   {
     "id": "hl-erzurumspor-galatasaray-r2",
@@ -226118,8 +226307,8 @@
     "kickoffTime": "18:30",
     "venue": "Kazim Karabekir Stadyumu",
     "attendance": 23700,
-    "referee": "Altay, Cagdas",
-    "forecast": "20.16°C · clear night",
+    "referee": "Cagdas Altay",
+    "forecast": "20.2°C · Açık (Gece)",
     "homeClubId": "erzurumspor",
     "homeClubName": "Erzurumspor FK",
     "awayClubId": "galatasaray",
@@ -227868,8 +228057,8 @@
     "kickoffTime": "18:30",
     "venue": "Samsun 19 Mayis",
     "attendance": 33919,
-    "referee": "Saglam, Kadir",
-    "forecast": "22.5°C · partly cloudy night",
+    "referee": "Kadir Saglam",
+    "forecast": "22.5°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "samsunspor",
     "homeClubName": "Samsunspor",
     "awayClubId": "goztepe",
@@ -229852,8 +230041,8 @@
     "kickoffTime": "18:30",
     "venue": "Tupras Stadium",
     "attendance": 42590,
-    "referee": "Cakir, Oguzhan",
-    "forecast": "22.95°C · partly cloudy night",
+    "referee": "Oguzhan Cakir",
+    "forecast": "22.9°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "besiktas",
     "homeClubName": "Beşiktaş",
     "awayClubId": "eyupspor",
@@ -231605,8 +231794,8 @@
     "kickoffTime": "18:30",
     "venue": "Seyrantepe Spor Kompleksi Stadyumu 1",
     "attendance": 18000,
-    "referee": "Meler, Halil Umut",
-    "forecast": "28.34°C · partly cloudy night",
+    "referee": "Halil Umut Meler",
+    "forecast": "28.3°C · Parçalı Bulutlu (Gece)",
     "homeClubId": "amed",
     "homeClubName": "Amed SK",
     "awayClubId": "erzurumspor",
@@ -233301,8 +233490,8 @@
     "kickoffTime": "16:00",
     "venue": "Basaksehir Fatih Terim Stadium",
     "attendance": 17156,
-    "referee": "Turkmen, Mehmet",
-    "forecast": "23.78°C · cloudy",
+    "referee": "Mehmet Turkmen",
+    "forecast": "23.8°C · Bulutlu",
     "homeClubId": "basaksehir",
     "homeClubName": "Başakşehir",
     "awayClubId": "kocaelispor",
@@ -235068,8 +235257,8 @@
     "kickoffTime": "18:30",
     "venue": "Eryaman Stadyumu",
     "attendance": 22000,
-    "referee": "Aksu, Oguzhan",
-    "forecast": "22.44°C · clear night",
+    "referee": "Oguzhan Aksu",
+    "forecast": "22.4°C · Açık (Gece)",
     "homeClubId": "genclerbirligi",
     "homeClubName": "Gençlerbirliği",
     "awayClubId": "fenerbahce",
@@ -237022,8 +237211,8 @@
     "kickoffTime": "18:30",
     "venue": "Gaziantep Stadium",
     "attendance": 33574,
-    "referee": "Kol, Yasin",
-    "forecast": "24.89°C · clear night",
+    "referee": "Yasin Kol",
+    "forecast": "24.9°C · Açık (Gece)",
     "homeClubId": "gaziantep-fk",
     "homeClubName": "Gaziantep FK",
     "awayClubId": "alanyaspor",
@@ -238825,8 +239014,8 @@
     "kickoffTime": "16:00",
     "venue": "Konya Büyüksehir Belediyesi Stadium",
     "attendance": 42000,
-    "referee": "Aydin, Cihan",
-    "forecast": "25.28°C · clear day",
+    "referee": "Cihan Aydin",
+    "forecast": "25.3°C · Açık",
     "homeClubId": "konyaspor",
     "homeClubName": "Konyaspor",
     "awayClubId": "rizespor",
@@ -240537,8 +240726,8 @@
     "kickoffTime": "16:00",
     "venue": "Recep Tayyip Erdogan Stadium",
     "attendance": 14234,
-    "referee": "Hasova, Gurcan",
-    "forecast": "24.66°C · wind",
+    "referee": "Gurcan Hasova",
+    "forecast": "24.7°C · Rüzgarlı",
     "homeClubId": "kasimpasa",
     "homeClubName": "Kasımpaşa",
     "awayClubId": "trabzonspor",
@@ -242220,8 +242409,8 @@
     "kickoffTime": "18:30",
     "venue": "Rams Park",
     "attendance": 52650,
-    "referee": "Kolak, Batuhan",
-    "forecast": "23.35°C · clear night",
+    "referee": "Batuhan Kolak",
+    "forecast": "23.4°C · Açık (Gece)",
     "homeClubId": "galatasaray",
     "homeClubName": "Galatasaray",
     "awayClubId": "corumspor",

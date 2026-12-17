@@ -252,10 +252,20 @@ def extract_youtube_id(url: str) -> str | None:
     return None
 
 
+def _is_youtube_oembed_alive(video_id: str) -> bool:
+    """oEmbed üzerinden videonun YouTube'da aktif ve gömülebilir olduğunu doğrular."""
+    status, body = _http_get_text(
+        f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={video_id}&format=json",
+        headers={"User-Agent": BROWSER_UA, "Accept": "application/json"},
+        timeout=8,
+    )
+    return status == 200 and '"title"' in body
+
+
 def is_youtube_playable_in_tr(
     video_id: str, cache: dict[str, Any], lock: threading.Lock
-) -> bool:
-    """YouTube sayfasındaki availableCountries bilgisinden videonun TR'de açık olup olmadığını doğrular."""
+) -> bool | None:
+    """Videonun TR'de açık olup olmadığını doğrular. Bot duvarı varsa None döner ve cache'i False ile zehirlemez."""
     with lock:
         cached = cache["yt_tr_checks"].get(video_id)
     if isinstance(cached, bool):
@@ -267,22 +277,26 @@ def is_youtube_playable_in_tr(
         timeout=9,
     )
     if status != 200 or not html:
-        return False
+        return None
 
-    playable = True
     lower_html = html.lower()
     if (
         "not available in your country" in lower_html
         or "ülkenizde kullanılamıyor" in lower_html
         or "videoyu ülkenizde oynatılamıyor" in lower_html
     ):
-        playable = False
+        playable: bool | None = False
     else:
         m_countries = re.search(r'"availableCountries":\[([^\]]+)\]', html)
         if m_countries:
             playable = '"TR"' in m_countries.group(1)
-        elif '"status":"UNPLAYABLE"' in html or '"status":"LOGIN_REQUIRED"' in html:
+        elif '"status":"LOGIN_REQUIRED"' in html:
+            # Datacenter IP'lerde YouTube oturum duvarı; gerçek TR engel sinyali değil
+            return None
+        elif '"status":"UNPLAYABLE"' in html:
             playable = False
+        else:
+            playable = True
 
     with lock:
         cache["yt_tr_checks"][video_id] = playable
@@ -402,9 +416,26 @@ def _search_youtube_tr_highlight(
 
     candidates.sort(key=lambda x: x[0], reverse=True)
     for score, vid, title_raw, channel_raw in candidates[:5]:
-        if is_youtube_playable_in_tr(vid, cache, lock):
+        playable = is_youtube_playable_in_tr(vid, cache, lock)
+        if playable is True:
+            return vid, title_raw, channel_raw
+        if playable is None and score >= 60 and _is_youtube_oembed_alive(vid):
             return vid, title_raw, channel_raw
     return None
+
+
+def _is_full_summary_clip(clip: dict[str, Any]) -> bool:
+    if clip.get("category") != "match-highlights":
+        return False
+    t_norm = _norm_ascii(str(clip.get("title") or ""))
+    if any(k in t_norm for k in ("ozet", "ozeti", "highlight", "highlights")):
+        return True
+    if any(
+        k in t_norm
+        for k in ("iptal", "golu", "gol klibi", "penalti", "kirmizi kart", "kurtaris", "direkten", "kacirdi")
+    ):
+        return False
+    return True
 
 
 def resolve_tr_open_highlights(
@@ -455,30 +486,55 @@ def resolve_tr_open_highlights(
                     )
 
     lock = threading.Lock()
-    sorted_matches = sorted(
+    sorted_all = sorted(
         matches_gold,
         key=lambda m: (int(m.get("round") or 0), str(m.get("date") or "")),
         reverse=True,
     )
-    if max_matches:
-        sorted_matches = sorted_matches[:max_matches]
 
     stats = {"checked": 0, "resolved": 0, "already_cached": 0, "goal_clips": 0, "blocked_replaced": 0}
 
+    # Önce özeti henüz önbellekte bulunmayan eksik maçları öne al (gecikmeli yüklenen özetleri yakalar)
+    def _has_valid_cached_hl(m: dict[str, Any]) -> bool:
+        mid = m["id"]
+        existing = cache["match_highlights"].get(mid)
+        if not (
+            existing
+            and isinstance(existing, dict)
+            and existing.get("embedUrl")
+            and "jfKfPfyJRdk" not in existing["embedUrl"]
+        ):
+            return False
+        cur_embed = str(existing["embedUrl"])
+        # Eğer Bronze/pair_clips bu URL'yi kısa gol/iptal klibi olarak etiketlediyse yeniden tam özet ara
+        for pc in hl_clips_by_pair.get((m["homeClubId"], m["awayClubId"]), []):
+            if pc.get("embedUrl") == cur_embed and not _is_full_summary_clip(pc):
+                return False
+        clips = existing.get("clips")
+        if isinstance(clips, list) and clips and isinstance(clips[0], dict):
+            return _is_full_summary_clip(clips[0])
+        return True
+
+    if force_recheck_blocked:
+        target_matches = sorted_all
+        # Eski bot duvarı kaynaklı sahte False kayıtlarını temizle ki tekrar denenebilsin
+        for vid_k, val_k in list(cache["yt_tr_checks"].items()):
+            if val_k is False:
+                cache["yt_tr_checks"].pop(vid_k, None)
+    else:
+        missing_matches: list[dict[str, Any]] = []
+        for m in sorted_all:
+            if _has_valid_cached_hl(m):
+                stats["already_cached"] += 1
+            else:
+                missing_matches.append(m)
+        target_matches = missing_matches
+
+    if max_matches:
+        target_matches = target_matches[:max_matches]
+
     def process_match(m: dict[str, Any]) -> None:
         mid = m["id"]
-        with lock:
-            existing = cache["match_highlights"].get(mid)
-            if (
-                existing
-                and isinstance(existing, dict)
-                and existing.get("embedUrl")
-                and "jfKfPfyJRdk" not in existing["embedUrl"]
-                and not force_recheck_blocked
-            ):
-                stats["already_cached"] += 1
-                return
-
         stats["checked"] += 1
         h_id = m["homeClubId"]
         a_id = m["awayClubId"]
@@ -494,23 +550,29 @@ def resolve_tr_open_highlights(
         for clip in pair_clips:
             vid = extract_youtube_id(clip["embedUrl"])
             is_open = is_youtube_playable_in_tr(vid, cache, lock) if vid else True
-            if not is_open:
-                had_blocked_hl = True
+            if is_open is not True:
+                if is_open is False:
+                    had_blocked_hl = True
                 continue
             item = {
                 "title": clip["title"],
                 "embedUrl": clip["embedUrl"],
                 "category": clip["category"],
             }
-            if clip["category"] == "match-highlights":
+            if _is_full_summary_clip(clip):
                 tr_open_summaries.append(item)
             else:
                 tr_open_goals.append(item)
 
-        # Mevcut embedUrl cache dışı ama TR açıksa kontrol et
+        # Mevcut embedUrl cache dışı ama TR açıksa ve kısa gol/an klibi değilse kontrol et
         if not tr_open_summaries and m.get("highlightEmbedUrl") and "jfKfPfyJRdk" not in m["highlightEmbedUrl"]:
-            cur_vid = extract_youtube_id(m["highlightEmbedUrl"])
-            if cur_vid and is_youtube_playable_in_tr(cur_vid, cache, lock):
+            cur_embed_url = str(m["highlightEmbedUrl"])
+            cur_is_non_summary = any(
+                pc.get("embedUrl") == cur_embed_url and not _is_full_summary_clip(pc)
+                for pc in pair_clips
+            )
+            cur_vid = extract_youtube_id(cur_embed_url)
+            if not cur_is_non_summary and cur_vid and is_youtube_playable_in_tr(cur_vid, cache, lock) is True:
                 tr_open_summaries.append(
                     {
                         "title": "Maç Özeti",
@@ -518,7 +580,7 @@ def resolve_tr_open_highlights(
                         "category": "match-highlights",
                     }
                 )
-            elif cur_vid:
+            elif cur_vid and not cur_is_non_summary:
                 had_blocked_hl = True
 
         # TR'de açık ana özet yoksa beIN SPORTS Türkiye YouTube araması yap
@@ -563,7 +625,7 @@ def resolve_tr_open_highlights(
                 stats["goal_clips"] += len(tr_open_goals)
 
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futures = [pool.submit(process_match, m) for m in sorted_matches]
+        futures = [pool.submit(process_match, m) for m in target_matches]
         for fut in as_completed(futures):
             fut.result()
 
@@ -749,11 +811,16 @@ def run_enrichment(
     skip_photos: bool = False,
     retry_missing_photos: bool = False,
     force_recheck_blocked: bool = False,
+    clear_false_yt_checks: bool = False,
     max_matches: int | None = None,
     max_players: int | None = None,
 ) -> dict[str, Any]:
     """Highlightly dışı tüm medya zenginleştirme adımlarını çalıştırır ve cache'i kaydeder."""
     cache = load_media_cache()
+    if clear_false_yt_checks:
+        cache["yt_tr_checks"] = {
+            k: v for k, v in (cache.get("yt_tr_checks") or {}).items() if v is True
+        }
     result: dict[str, Any] = {}
 
     if not skip_highlights:
@@ -793,6 +860,7 @@ def main() -> None:
     parser.add_argument("--skip-photos", action="store_true", help="Wikipedia oyuncu fotoğrafı taramasını atla")
     parser.add_argument("--retry-missing-photos", action="store_true", help="Daha önce None kaydedilen oyuncuları yeniden dene")
     parser.add_argument("--force-recheck-blocked", action="store_true", help="Önbellekteki özetleri TR erişimi için yeniden doğrula")
+    parser.add_argument("--clear-false-yt-checks", action="store_true", help="Eski False YouTube TR kontrol önbelleğini temizle")
     parser.add_argument("--max-matches", type=int, default=None, help="En fazla kaç maç kontrol edilsin")
     parser.add_argument("--max-players", type=int, default=None, help="En fazla kaç oyuncu kontrol edilsin")
     args = parser.parse_args()
@@ -803,6 +871,7 @@ def main() -> None:
         skip_photos=args.skip_photos,
         retry_missing_photos=args.retry_missing_photos,
         force_recheck_blocked=args.force_recheck_blocked,
+        clear_false_yt_checks=args.clear_false_yt_checks,
         max_matches=args.max_matches,
         max_players=args.max_players,
     )

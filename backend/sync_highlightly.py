@@ -1396,6 +1396,77 @@ def _normalize_goal_target(raw_target: str | None, outcome: str) -> str:
     return t if t in valid else "Low Center"
 
 
+_WEATHER_STATUS_TR_MAP: dict[str, str] = {
+    "rain": "Yağmurlu",
+    "light rain": "Hafif Yağmurlu",
+    "moderate rain": "Yağmurlu",
+    "heavy rain": "Sağanak Yağışlı",
+    "drizzle": "Çisenti",
+    "showers": "Sağanak Yağışlı",
+    "thunderstorm": "Fırtınalı",
+    "clear": "Açık",
+    "clear day": "Açık",
+    "sunny": "Güneşli",
+    "clear night": "Açık (Gece)",
+    "cloudy": "Bulutlu",
+    "overcast": "Kapalı",
+    "partly cloudy": "Parçalı Bulutlu",
+    "partly cloudy day": "Parçalı Bulutlu",
+    "partly cloudy night": "Parçalı Bulutlu (Gece)",
+    "wind": "Rüzgarlı",
+    "windy": "Rüzgarlı",
+    "fog": "Sisli",
+    "mist": "Puslu",
+    "haze": "Puslu",
+    "snow": "Karlı",
+    "sleet": "Karla Karışık Yağmur",
+}
+
+
+def _format_forecast_tr(fc_obj: dict[str, Any] | None) -> str:
+    if not isinstance(fc_obj, dict) or not fc_obj:
+        return "—"
+    raw_temp = fc_obj.get("temperature")
+    raw_status = fc_obj.get("status")
+
+    temp_str = ""
+    if raw_temp is not None:
+        s_temp = str(raw_temp).strip()
+        if s_temp and s_temp.lower() not in ("none", "null", "n/a", "—", "-"):
+            m_num = re.search(r"-?\d+(?:\.\d+)?", s_temp)
+            if m_num:
+                val = round(float(m_num.group(0)), 1)
+                num_fmt = str(int(val)) if val == int(val) else f"{val:.1f}"
+                temp_str = f"{num_fmt}°C"
+            else:
+                temp_str = s_temp
+
+    status_str = ""
+    if raw_status is not None:
+        s_stat = str(raw_status).strip()
+        if s_stat and s_stat.lower() not in ("none", "null", "n/a", "—", "-"):
+            status_str = _WEATHER_STATUS_TR_MAP.get(s_stat.lower(), s_stat)
+
+    if temp_str and status_str:
+        return f"{temp_str} · {status_str}"
+    return temp_str or status_str or "—"
+
+
+def _format_referee_name(raw_name: Any) -> str:
+    if not raw_name:
+        return "TFF Hakem Kurulu"
+    cleaned = _fix_mojibake(str(raw_name)).strip()
+    if not cleaned or cleaned.lower() in ("none", "null", "n/a", "—", "-"):
+        return "TFF Hakem Kurulu"
+    if "," in cleaned:
+        last_part, first_part = cleaned.split(",", 1)
+        first_clean = first_part.strip()
+        last_clean = last_part.strip()
+        if first_clean and last_clean:
+            return f"{first_clean} {last_clean}"
+    return cleaned
+
+
 def _parse_pct(val: Any) -> int:
     if isinstance(val, (int, float)):
         return int(round(val * 100 if val <= 1 else val))
@@ -2636,8 +2707,8 @@ def merge_bronze_into_gold() -> dict[str, int]:
             "kickoffTime": time_str,
             "venue": venue_obj.get("name") or h_club["stadium"],
             "attendance": cap_int,
-            "referee": ref_obj.get("name") or "TFF Hakem Kurulu",
-            "forecast": f"{fc_obj.get('temperature', '14°C')} · {fc_obj.get('status', 'Açık')}".strip(" ·"),
+            "referee": _format_referee_name(ref_obj.get("name")),
+            "forecast": _format_forecast_tr(fc_obj),
             "homeClubId": h_id,
             "homeClubName": h_club["name"],
             "awayClubId": a_id,

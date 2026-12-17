@@ -659,6 +659,23 @@ const EXACT_TRANSLATIONS: Record<string, { en: string; de: string }> = {
   'Son Maç Sonuçları & Özetler': { en: 'Recent Results & Highlights', de: 'Letzte Ergebnisse & Highlights' },
   'Süper Lig Ana Sayfasına Dön →': { en: 'Back to Süper Lig Home →', de: 'Zurück zur Süper Lig Startseite →' },
   'Özet': { en: 'Highlights', de: 'Highlights' },
+  'Yağmurlu': { en: 'Rain', de: 'Regen' },
+  'Hafif Yağmurlu': { en: 'Light Rain', de: 'Leichter Regen' },
+  'Sağanak Yağışlı': { en: 'Heavy Rain', de: 'Starkregen' },
+  'Çisenti': { en: 'Drizzle', de: 'Nieselregen' },
+  'Fırtınalı': { en: 'Thunderstorm', de: 'Gewitter' },
+  'Açık': { en: 'Clear', de: 'Klar' },
+  'Güneşli': { en: 'Sunny', de: 'Sonnig' },
+  'Açık (Gece)': { en: 'Clear (Night)', de: 'Klar (Nacht)' },
+  'Bulutlu': { en: 'Cloudy', de: 'Bewölkt' },
+  'Kapalı': { en: 'Overcast', de: 'Bedeckt' },
+  'Parçalı Bulutlu': { en: 'Partly Cloudy', de: 'Teilweise bewölkt' },
+  'Parçalı Bulutlu (Gece)': { en: 'Partly Cloudy (Night)', de: 'Teilweise bewölkt (Nacht)' },
+  'Rüzgarlı': { en: 'Windy', de: 'Windig' },
+  'Sisli': { en: 'Foggy', de: 'Neblig' },
+  'Puslu': { en: 'Misty', de: 'Diesig' },
+  'Karlı': { en: 'Snow', de: 'Schnee' },
+  'Karla Karışık Yağmur': { en: 'Sleet', de: 'Schneeregen' },
 
   // Nationalities (TR -> EN / DE)
   'ABD': { en: 'United States', de: 'USA' },
@@ -925,6 +942,11 @@ function translateSegment(seg: string, lang: Exclude<Locale, 'tr'>): string {
   // Dynamic round / age / count / date patterns
   let m: RegExpMatchArray | null;
 
+  if ((m = seg.match(/^(\d+(?:\.\d+)?|-?\d+(?:\.\d+)?)°C\s*·\s*(.+)$/))) {
+    const condRaw = m[2].trim();
+    const condTranslated = EXACT_TRANSLATIONS[condRaw]?.[lang] ?? condRaw;
+    return `${m[1]}°C · ${condTranslated}`;
+  }
   if ((m = seg.match(/^(\d+)\.\s*Hafta$/))) {
     return lang === 'en' ? `Round ${m[1]}` : `${m[1]}. Spieltag`;
   }

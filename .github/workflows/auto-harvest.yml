@@ -64,7 +64,7 @@ jobs:
             PROFILE_FLAG="--harvest-profiles"
           fi
           python backend/auto_harvester.py --batch-budget "$BUDGET" --refresh-feeds $PROFILE_FLAG
-          python backend/media_enrichment.py --max-matches 25 --max-players 50
+          python backend/media_enrichment.py --max-matches 35 --max-players 50
           python backend/sync_highlightly.py merge
 
       - name: Statik Site Derleme Testi (output export)
