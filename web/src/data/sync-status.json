@@ -1,51 +1,17 @@
 {
-  "lastSyncedAt": "19.12.2026 12:56 TSİ",
-  "lastSyncedIso": "2026-12-19T12:56:03.950706+03:00",
+  "lastSyncedAt": "19.12.2026 18:23 TSİ",
+  "lastSyncedIso": "2026-12-19T18:23:41.614912+03:00",
   "season": "2026/27",
   "currentRound": 16,
-  "totalFinishedMatches": 137,
-  "detailedMatchesCount": 137,
+  "totalFinishedMatches": 139,
+  "detailedMatchesCount": 139,
   "pendingMatchesCount": 0,
   "completionPercent": 100.0,
-  "highlightsCount": 137,
+  "highlightsCount": 139,
   "clubsWithRealSquads": 18,
-  "totalPlayersCount": 524,
-  "bronzeFilesCount": 2329,
+  "totalPlayersCount": 525,
+  "bronzeFilesCount": 2333,
   "upcomingKickoffs": [
-    {
-      "id": 1348417092,
-      "round": 16,
-      "dateUtc": "2026-12-19T10:30:00.000Z",
-      "date": "2026-12-19",
-      "kickoffTime": "13:30",
-      "homeClubId": "konyaspor",
-      "homeClubName": "Konyaspor",
-      "home": "Konyaspor",
-      "awayClubId": "eyupspor",
-      "awayClubName": "Eyüpspor",
-      "away": "Eyüpspor",
-      "homeScore": 0,
-      "awayScore": 0,
-      "state": "Not started",
-      "clock": null
-    },
-    {
-      "id": 1348412837,
-      "round": 16,
-      "dateUtc": "2026-12-19T13:00:00.000Z",
-      "date": "2026-12-19",
-      "kickoffTime": "16:00",
-      "homeClubId": "basaksehir",
-      "homeClubName": "Başakşehir",
-      "home": "İstanbul Başakşehir",
-      "awayClubId": "erzurumspor",
-      "awayClubName": "Erzurumspor FK",
-      "away": "Erzurum BB",
-      "homeScore": 0,
-      "awayScore": 0,
-      "state": "Not started",
-      "clock": null
-    },
     {
       "id": 1348414539,
       "round": 16,
@@ -436,14 +402,82 @@
       "awayScore": 0,
       "state": "Not started",
       "clock": null
+    },
+    {
+      "id": 1348441771,
+      "round": 19,
+      "dateUtc": "2027-01-31T12:00:00.000Z",
+      "date": "2027-01-31",
+      "kickoffTime": "15:00",
+      "homeClubId": "samsunspor",
+      "homeClubName": "Samsunspor",
+      "home": "Samsunspor",
+      "awayClubId": "rizespor",
+      "awayClubName": "Çaykur Rizespor",
+      "away": "Rizespor",
+      "homeScore": 0,
+      "awayScore": 0,
+      "state": "Not started",
+      "clock": null
+    },
+    {
+      "id": 1348440920,
+      "round": 19,
+      "dateUtc": "2027-01-31T12:00:00.000Z",
+      "date": "2027-01-31",
+      "kickoffTime": "15:00",
+      "homeClubId": "konyaspor",
+      "homeClubName": "Konyaspor",
+      "home": "Konyaspor",
+      "awayClubId": "fenerbahce",
+      "awayClubName": "Fenerbahçe",
+      "away": "Fenerbahce",
+      "homeScore": 0,
+      "awayScore": 0,
+      "state": "Not started",
+      "clock": null
     }
   ],
   "rounds": [
     {
       "round": 16,
-      "totalMatches": 2,
-      "detailedMatches": 2,
+      "totalMatches": 4,
+      "detailedMatches": 4,
       "matches": [
+        {
+          "id": "hl-basaksehir-erzurumspor-r16",
+          "date": "2026-12-19",
+          "homeClubId": "basaksehir",
+          "homeClubName": "Başakşehir",
+          "awayClubId": "erzurumspor",
+          "awayClubName": "Erzurumspor FK",
+          "homeScore": 1,
+          "awayScore": 1,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "apiLineupMissing": false,
+          "hasHighlight": true,
+          "statsCount": 40,
+          "shotsCount": 15,
+          "eventsCount": 15
+        },
+        {
+          "id": "hl-konyaspor-eyupspor-r16",
+          "date": "2026-12-19",
+          "homeClubId": "konyaspor",
+          "homeClubName": "Konyaspor",
+          "awayClubId": "eyupspor",
+          "awayClubName": "Eyüpspor",
+          "homeScore": 1,
+          "awayScore": 0,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "apiLineupMissing": false,
+          "hasHighlight": true,
+          "statsCount": 40,
+          "shotsCount": 17,
+          "eventsCount": 13
+        },
         {
           "id": "hl-kasimpasa-fenerbahce-r16",
           "date": "2026-12-18",
@@ -2941,10 +2975,10 @@
     {
       "clubId": "basaksehir",
       "clubName": "Başakşehir",
-      "squadCount": 28,
+      "squadCount": 29,
       "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
+      "playedMatches": 16,
+      "detailedMatches": 16
     },
     {
       "clubId": "rizespor",
@@ -2963,17 +2997,17 @@
       "detailedMatches": 16
     },
     {
+      "clubId": "konyaspor",
+      "clubName": "Konyaspor",
+      "squadCount": 29,
+      "hasRealSquad": true,
+      "playedMatches": 16,
+      "detailedMatches": 16
+    },
+    {
       "clubId": "corumspor",
       "clubName": "Çorum FK",
       "squadCount": 30,
-      "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
-    },
-    {
-      "clubId": "genclerbirligi",
-      "clubName": "Gençlerbirliği",
-      "squadCount": 35,
       "hasRealSquad": true,
       "playedMatches": 15,
       "detailedMatches": 15
@@ -2983,13 +3017,13 @@
       "clubName": "Erzurumspor FK",
       "squadCount": 28,
       "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
+      "playedMatches": 16,
+      "detailedMatches": 16
     },
     {
-      "clubId": "konyaspor",
-      "clubName": "Konyaspor",
-      "squadCount": 29,
+      "clubId": "genclerbirligi",
+      "clubName": "Gençlerbirliği",
+      "squadCount": 35,
       "hasRealSquad": true,
       "playedMatches": 15,
       "detailedMatches": 15
@@ -3023,8 +3057,8 @@
       "clubName": "Eyüpspor",
       "squadCount": 28,
       "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
+      "playedMatches": 16,
+      "detailedMatches": 16
     }
   ]
 }
