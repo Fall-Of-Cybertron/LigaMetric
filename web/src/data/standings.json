@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
   "currentRound": 16,
-  "updatedAt": "2026-12-19T18:23:41.614912+03:00",
+  "updatedAt": "2026-12-19T22:16:10.957036+03:00",
   "standings": [
     {
       "rank": 1,
@@ -10,24 +10,24 @@
       "shortName": "GS",
       "logo": "https://highlightly.net/soccer/images/teams/549679.png",
       "overall": {
-        "played": 15,
+        "played": 16,
         "won": 12,
-        "drawn": 2,
+        "drawn": 3,
         "lost": 1,
-        "goalsFor": 37,
-        "goalsAgainst": 19,
+        "goalsFor": 38,
+        "goalsAgainst": 20,
         "goalDifference": 18,
-        "points": 38
+        "points": 39
       },
       "home": {
-        "played": 8,
+        "played": 9,
         "won": 7,
-        "drawn": 1,
+        "drawn": 2,
         "lost": 0,
-        "goalsFor": 20,
-        "goalsAgainst": 12,
+        "goalsFor": 21,
+        "goalsAgainst": 13,
         "goalDifference": 8,
-        "points": 22
+        "points": 23
       },
       "away": {
         "played": 7,
@@ -40,13 +40,21 @@
         "points": 16
       },
       "form": [
+        "D",
         "W",
         "W",
         "D",
-        "W",
         "W"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-galatasaray-alanyaspor-r16",
+          "result": "D",
+          "opponentClubId": "alanyaspor",
+          "opponentName": "Alanyaspor",
+          "score": "1-1",
+          "isHome": true
+        },
         {
           "matchId": "hl-eyupspor-galatasaray-r15",
           "result": "W",
@@ -77,14 +85,6 @@
           "opponentClubId": "samsunspor",
           "opponentName": "Samsunspor",
           "score": "2-1",
-          "isHome": true
-        },
-        {
-          "matchId": "hl-galatasaray-amed-r11",
-          "result": "W",
-          "opponentClubId": "amed",
-          "opponentName": "Amed SK",
-          "score": "4-3",
           "isHome": true
         }
       ],
@@ -117,12 +117,12 @@
           "xgDiff": 3.8
         },
         {
-          "season": "2026 (15H)",
+          "season": "2026 (16H)",
           "rank": 1,
-          "points": 38,
-          "goalsFor": 37,
-          "goalsAgainst": 19,
-          "ppg": 2.53,
+          "points": 39,
+          "goalsFor": 38,
+          "goalsAgainst": 20,
+          "ppg": 2.44,
           "xgDiff": 2.7
         }
       ]
@@ -1746,14 +1746,14 @@
       "shortName": "ALA",
       "logo": "https://highlightly.net/soccer/images/teams/848380.png",
       "overall": {
-        "played": 15,
+        "played": 16,
         "won": 3,
-        "drawn": 4,
+        "drawn": 5,
         "lost": 8,
-        "goalsFor": 13,
-        "goalsAgainst": 25,
+        "goalsFor": 14,
+        "goalsAgainst": 26,
         "goalDifference": -12,
-        "points": 13
+        "points": 14
       },
       "home": {
         "played": 7,
@@ -1766,23 +1766,31 @@
         "points": 5
       },
       "away": {
-        "played": 8,
+        "played": 9,
         "won": 2,
-        "drawn": 2,
+        "drawn": 3,
         "lost": 4,
-        "goalsFor": 7,
-        "goalsAgainst": 15,
+        "goalsFor": 8,
+        "goalsAgainst": 16,
         "goalDifference": -8,
-        "points": 8
+        "points": 9
       },
       "form": [
-        "L",
         "D",
         "L",
+        "D",
         "L",
         "L"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-galatasaray-alanyaspor-r16",
+          "result": "D",
+          "opponentClubId": "galatasaray",
+          "opponentName": "Galatasaray",
+          "score": "1-1",
+          "isHome": false
+        },
         {
           "matchId": "hl-alanyaspor-samsunspor-r15",
           "result": "L",
@@ -1814,14 +1822,6 @@
           "opponentName": "Kasımpaşa",
           "score": "2-1",
           "isHome": false
-        },
-        {
-          "matchId": "hl-alanyaspor-trabzonspor-r11",
-          "result": "L",
-          "opponentClubId": "trabzonspor",
-          "opponentName": "Trabzonspor",
-          "score": "0-2",
-          "isHome": true
         }
       ],
       "seasonTrends": [
@@ -1853,12 +1853,12 @@
           "xgDiff": 0.0
         },
         {
-          "season": "2026 (15H)",
+          "season": "2026 (16H)",
           "rank": 15,
-          "points": 13,
-          "goalsFor": 13,
-          "goalsAgainst": 25,
-          "ppg": 0.87,
+          "points": 14,
+          "goalsFor": 14,
+          "goalsAgainst": 26,
+          "ppg": 0.88,
           "xgDiff": -1.8
         }
       ]
