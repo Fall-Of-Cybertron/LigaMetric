@@ -1,51 +1,17 @@
 {
-  "lastSyncedAt": "20.12.2026 12:59 TSİ",
-  "lastSyncedIso": "2026-12-20T12:59:21.837392+03:00",
+  "lastSyncedAt": "20.12.2026 18:33 TSİ",
+  "lastSyncedIso": "2026-12-20T18:33:50.494549+03:00",
   "season": "2026/27",
   "currentRound": 16,
-  "totalFinishedMatches": 140,
-  "detailedMatchesCount": 140,
+  "totalFinishedMatches": 142,
+  "detailedMatchesCount": 142,
   "pendingMatchesCount": 0,
   "completionPercent": 100.0,
-  "highlightsCount": 140,
+  "highlightsCount": 142,
   "clubsWithRealSquads": 18,
-  "totalPlayersCount": 525,
-  "bronzeFilesCount": 2548,
+  "totalPlayersCount": 526,
+  "bronzeFilesCount": 2552,
   "upcomingKickoffs": [
-    {
-      "id": 1348415390,
-      "round": 16,
-      "dateUtc": "2026-12-20T10:30:00.000Z",
-      "date": "2026-12-20",
-      "kickoffTime": "13:30",
-      "homeClubId": "genclerbirligi",
-      "homeClubName": "Gençlerbirliği",
-      "home": "Genclerbirligi",
-      "awayClubId": "corumspor",
-      "awayClubName": "Çorum FK",
-      "away": "Yeni Çorumspor",
-      "homeScore": 0,
-      "awayScore": 0,
-      "state": "Not started",
-      "clock": null
-    },
-    {
-      "id": 1348417943,
-      "round": 16,
-      "dateUtc": "2026-12-20T13:00:00.000Z",
-      "date": "2026-12-20",
-      "kickoffTime": "16:00",
-      "homeClubId": "samsunspor",
-      "homeClubName": "Samsunspor",
-      "home": "Samsunspor",
-      "awayClubId": "gaziantep-fk",
-      "awayClubName": "Gaziantep FK",
-      "away": "Gazişehir Gaziantep",
-      "homeScore": 0,
-      "awayScore": 0,
-      "state": "Not started",
-      "clock": null
-    },
     {
       "id": 1348413688,
       "round": 16,
@@ -436,14 +402,82 @@
       "awayScore": 0,
       "state": "Not started",
       "clock": null
+    },
+    {
+      "id": 1348439218,
+      "round": 19,
+      "dateUtc": "2027-01-31T12:00:00.000Z",
+      "date": "2027-01-31",
+      "kickoffTime": "15:00",
+      "homeClubId": "genclerbirligi",
+      "homeClubName": "Gençlerbirliği",
+      "home": "Genclerbirligi",
+      "awayClubId": "goztepe",
+      "awayClubName": "Göztepe",
+      "away": "Goztepe",
+      "homeScore": 0,
+      "awayScore": 0,
+      "state": "Not started",
+      "clock": null
+    },
+    {
+      "id": 1348438367,
+      "round": 19,
+      "dateUtc": "2027-01-31T12:00:00.000Z",
+      "date": "2027-01-31",
+      "kickoffTime": "15:00",
+      "homeClubId": "gaziantep-fk",
+      "homeClubName": "Gaziantep FK",
+      "home": "Gazişehir Gaziantep",
+      "awayClubId": "eyupspor",
+      "awayClubName": "Eyüpspor",
+      "away": "Eyüpspor",
+      "homeScore": 0,
+      "awayScore": 0,
+      "state": "Not started",
+      "clock": null
     }
   ],
   "rounds": [
     {
       "round": 16,
-      "totalMatches": 5,
-      "detailedMatches": 5,
+      "totalMatches": 7,
+      "detailedMatches": 7,
       "matches": [
+        {
+          "id": "hl-samsunspor-gaziantep-fk-r16",
+          "date": "2026-12-20",
+          "homeClubId": "samsunspor",
+          "homeClubName": "Samsunspor",
+          "awayClubId": "gaziantep-fk",
+          "awayClubName": "Gaziantep FK",
+          "homeScore": 1,
+          "awayScore": 1,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "apiLineupMissing": false,
+          "hasHighlight": true,
+          "statsCount": 40,
+          "shotsCount": 20,
+          "eventsCount": 16
+        },
+        {
+          "id": "hl-genclerbirligi-corumspor-r16",
+          "date": "2026-12-20",
+          "homeClubId": "genclerbirligi",
+          "homeClubName": "Gençlerbirliği",
+          "awayClubId": "corumspor",
+          "awayClubName": "Çorum FK",
+          "homeScore": 2,
+          "awayScore": 1,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "apiLineupMissing": false,
+          "hasHighlight": true,
+          "statsCount": 40,
+          "shotsCount": 28,
+          "eventsCount": 20
+        },
         {
           "id": "hl-galatasaray-alanyaspor-r16",
           "date": "2026-12-19",
@@ -3014,6 +3048,14 @@
       "detailedMatches": 16
     },
     {
+      "clubId": "genclerbirligi",
+      "clubName": "Gençlerbirliği",
+      "squadCount": 36,
+      "hasRealSquad": true,
+      "playedMatches": 16,
+      "detailedMatches": 16
+    },
+    {
       "clubId": "konyaspor",
       "clubName": "Konyaspor",
       "squadCount": 29,
@@ -3026,8 +3068,8 @@
       "clubName": "Çorum FK",
       "squadCount": 30,
       "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
+      "playedMatches": 16,
+      "detailedMatches": 16
     },
     {
       "clubId": "erzurumspor",
@@ -3038,12 +3080,12 @@
       "detailedMatches": 16
     },
     {
-      "clubId": "genclerbirligi",
-      "clubName": "Gençlerbirliği",
-      "squadCount": 35,
+      "clubId": "samsunspor",
+      "clubName": "Samsunspor",
+      "squadCount": 32,
       "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
+      "playedMatches": 16,
+      "detailedMatches": 16
     },
     {
       "clubId": "alanyaspor",
@@ -3054,20 +3096,12 @@
       "detailedMatches": 16
     },
     {
-      "clubId": "samsunspor",
-      "clubName": "Samsunspor",
-      "squadCount": 32,
-      "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
-    },
-    {
       "clubId": "gaziantep-fk",
       "clubName": "Gaziantep FK",
       "squadCount": 32,
       "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
+      "playedMatches": 16,
+      "detailedMatches": 16
     },
     {
       "clubId": "eyupspor",
