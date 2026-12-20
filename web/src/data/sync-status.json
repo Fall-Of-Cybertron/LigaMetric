@@ -1,34 +1,17 @@
 {
-  "lastSyncedAt": "20.12.2026 18:33 TSİ",
-  "lastSyncedIso": "2026-12-20T18:33:50.494549+03:00",
+  "lastSyncedAt": "20.12.2026 22:38 TSİ",
+  "lastSyncedIso": "2026-12-20T22:38:25.450023+03:00",
   "season": "2026/27",
   "currentRound": 16,
-  "totalFinishedMatches": 142,
-  "detailedMatchesCount": 142,
+  "totalFinishedMatches": 143,
+  "detailedMatchesCount": 143,
   "pendingMatchesCount": 0,
   "completionPercent": 100.0,
-  "highlightsCount": 142,
+  "highlightsCount": 143,
   "clubsWithRealSquads": 18,
-  "totalPlayersCount": 526,
-  "bronzeFilesCount": 2552,
+  "totalPlayersCount": 527,
+  "bronzeFilesCount": 2554,
   "upcomingKickoffs": [
-    {
-      "id": 1348413688,
-      "round": 16,
-      "dateUtc": "2026-12-20T16:00:00.000Z",
-      "date": "2026-12-20",
-      "kickoffTime": "19:00",
-      "homeClubId": "besiktas",
-      "homeClubName": "Beşiktaş",
-      "home": "Besiktas",
-      "awayClubId": "rizespor",
-      "awayClubName": "Çaykur Rizespor",
-      "away": "Rizespor",
-      "homeScore": 0,
-      "awayScore": 0,
-      "state": "Not started",
-      "clock": null
-    },
     {
       "id": 1348418794,
       "round": 16,
@@ -436,14 +419,48 @@
       "awayScore": 0,
       "state": "Not started",
       "clock": null
+    },
+    {
+      "id": 1348437516,
+      "round": 19,
+      "dateUtc": "2027-01-31T12:00:00.000Z",
+      "date": "2027-01-31",
+      "kickoffTime": "15:00",
+      "homeClubId": "galatasaray",
+      "homeClubName": "Galatasaray",
+      "home": "Galatasaray",
+      "awayClubId": "erzurumspor",
+      "awayClubName": "Erzurumspor FK",
+      "away": "Erzurum BB",
+      "homeScore": 0,
+      "awayScore": 0,
+      "state": "Not started",
+      "clock": null
     }
   ],
   "rounds": [
     {
       "round": 16,
-      "totalMatches": 7,
-      "detailedMatches": 7,
+      "totalMatches": 8,
+      "detailedMatches": 8,
       "matches": [
+        {
+          "id": "hl-besiktas-rizespor-r16",
+          "date": "2026-12-20",
+          "homeClubId": "besiktas",
+          "homeClubName": "Beşiktaş",
+          "awayClubId": "rizespor",
+          "awayClubName": "Çaykur Rizespor",
+          "homeScore": 3,
+          "awayScore": 0,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "apiLineupMissing": false,
+          "hasHighlight": true,
+          "statsCount": 40,
+          "shotsCount": 32,
+          "eventsCount": 18
+        },
         {
           "id": "hl-samsunspor-gaziantep-fk-r16",
           "date": "2026-12-20",
@@ -2976,6 +2993,14 @@
       "detailedMatches": 16
     },
     {
+      "clubId": "besiktas",
+      "clubName": "Beşiktaş",
+      "squadCount": 25,
+      "hasRealSquad": true,
+      "playedMatches": 16,
+      "detailedMatches": 16
+    },
+    {
       "clubId": "trabzonspor",
       "clubName": "Trabzonspor",
       "squadCount": 30,
@@ -2990,14 +3015,6 @@
       "hasRealSquad": true,
       "playedMatches": 16,
       "detailedMatches": 16
-    },
-    {
-      "clubId": "besiktas",
-      "clubName": "Beşiktaş",
-      "squadCount": 25,
-      "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
     },
     {
       "clubId": "fenerbahce",
@@ -3034,10 +3051,10 @@
     {
       "clubId": "rizespor",
       "clubName": "Çaykur Rizespor",
-      "squadCount": 30,
+      "squadCount": 31,
       "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
+      "playedMatches": 16,
+      "detailedMatches": 16
     },
     {
       "clubId": "goztepe",
@@ -3080,17 +3097,17 @@
       "detailedMatches": 16
     },
     {
-      "clubId": "samsunspor",
-      "clubName": "Samsunspor",
-      "squadCount": 32,
+      "clubId": "alanyaspor",
+      "clubName": "Alanyaspor",
+      "squadCount": 28,
       "hasRealSquad": true,
       "playedMatches": 16,
       "detailedMatches": 16
     },
     {
-      "clubId": "alanyaspor",
-      "clubName": "Alanyaspor",
-      "squadCount": 28,
+      "clubId": "samsunspor",
+      "clubName": "Samsunspor",
+      "squadCount": 32,
       "hasRealSquad": true,
       "playedMatches": 16,
       "detailedMatches": 16
