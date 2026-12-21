@@ -1,34 +1,17 @@
 {
-  "lastSyncedAt": "21.12.2026 14:31 TSİ",
-  "lastSyncedIso": "2026-12-21T14:31:41.192427+03:00",
+  "lastSyncedAt": "21.12.2026 22:41 TSİ",
+  "lastSyncedIso": "2026-12-21T22:41:21.201175+03:00",
   "season": "2026/27",
   "currentRound": 16,
-  "totalFinishedMatches": 143,
-  "detailedMatchesCount": 143,
+  "totalFinishedMatches": 144,
+  "detailedMatchesCount": 144,
   "pendingMatchesCount": 0,
   "completionPercent": 100.0,
-  "highlightsCount": 143,
+  "highlightsCount": 144,
   "clubsWithRealSquads": 18,
-  "totalPlayersCount": 527,
-  "bronzeFilesCount": 2769,
+  "totalPlayersCount": 528,
+  "bronzeFilesCount": 2771,
   "upcomingKickoffs": [
-    {
-      "id": 1348418794,
-      "round": 16,
-      "dateUtc": "2026-12-21T17:00:00.000Z",
-      "date": "2026-12-21",
-      "kickoffTime": "20:00",
-      "homeClubId": "trabzonspor",
-      "homeClubName": "Trabzonspor",
-      "home": "Trabzonspor",
-      "awayClubId": "kocaelispor",
-      "awayClubName": "Kocaelispor FK",
-      "away": "Kocaelispor FK",
-      "homeScore": 0,
-      "awayScore": 0,
-      "state": "Not started",
-      "clock": null
-    },
     {
       "id": 1348426453,
       "round": 17,
@@ -436,14 +419,48 @@
       "awayScore": 0,
       "state": "Not started",
       "clock": null
+    },
+    {
+      "id": 1348436665,
+      "round": 19,
+      "dateUtc": "2027-01-31T12:00:00.000Z",
+      "date": "2027-01-31",
+      "kickoffTime": "15:00",
+      "homeClubId": "besiktas",
+      "homeClubName": "Beşiktaş",
+      "home": "Besiktas",
+      "awayClubId": "alanyaspor",
+      "awayClubName": "Alanyaspor",
+      "away": "Alanyaspor",
+      "homeScore": 0,
+      "awayScore": 0,
+      "state": "Not started",
+      "clock": null
     }
   ],
   "rounds": [
     {
       "round": 16,
-      "totalMatches": 8,
-      "detailedMatches": 8,
+      "totalMatches": 9,
+      "detailedMatches": 9,
       "matches": [
+        {
+          "id": "hl-trabzonspor-kocaelispor-r16",
+          "date": "2026-12-21",
+          "homeClubId": "trabzonspor",
+          "homeClubName": "Trabzonspor",
+          "awayClubId": "kocaelispor",
+          "awayClubName": "Kocaelispor FK",
+          "homeScore": 0,
+          "awayScore": 1,
+          "hasFullDetails": true,
+          "hasLineup": true,
+          "apiLineupMissing": false,
+          "hasHighlight": true,
+          "statsCount": 40,
+          "shotsCount": 19,
+          "eventsCount": 14
+        },
         {
           "id": "hl-besiktas-rizespor-r16",
           "date": "2026-12-20",
@@ -3003,10 +3020,10 @@
     {
       "clubId": "trabzonspor",
       "clubName": "Trabzonspor",
-      "squadCount": 30,
+      "squadCount": 31,
       "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
+      "playedMatches": 16,
+      "detailedMatches": 16
     },
     {
       "clubId": "amed",
@@ -3037,8 +3054,8 @@
       "clubName": "Kocaelispor FK",
       "squadCount": 29,
       "hasRealSquad": true,
-      "playedMatches": 15,
-      "detailedMatches": 15
+      "playedMatches": 16,
+      "detailedMatches": 16
     },
     {
       "clubId": "basaksehir",

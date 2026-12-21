@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
   "currentRound": 16,
-  "updatedAt": "2026-12-21T14:31:41.192427+03:00",
+  "updatedAt": "2026-12-21T22:41:21.201175+03:00",
   "standings": [
     {
       "rank": 1,
@@ -289,12 +289,20 @@
       },
       "form": [
         "L",
-        "W",
+        "L",
         "W",
         "W",
         "W"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-trabzonspor-kocaelispor-r16",
+          "result": "L",
+          "opponentClubId": "kocaelispor",
+          "opponentName": "Kocaelispor FK",
+          "score": "0-1",
+          "isHome": true
+        },
         {
           "matchId": "hl-fenerbahce-trabzonspor-r15",
           "result": "L",
@@ -326,14 +334,6 @@
           "opponentName": "Eyüpspor",
           "score": "1-0",
           "isHome": true
-        },
-        {
-          "matchId": "hl-alanyaspor-trabzonspor-r11",
-          "result": "W",
-          "opponentClubId": "alanyaspor",
-          "opponentName": "Alanyaspor",
-          "score": "0-2",
-          "isHome": false
         }
       ],
       "seasonTrends": [
@@ -785,12 +785,20 @@
       },
       "form": [
         "W",
-        "D",
         "W",
         "D",
-        "W"
+        "W",
+        "D"
       ],
       "recentMatches": [
+        {
+          "matchId": "hl-trabzonspor-kocaelispor-r16",
+          "result": "W",
+          "opponentClubId": "trabzonspor",
+          "opponentName": "Trabzonspor",
+          "score": "0-1",
+          "isHome": false
+        },
         {
           "matchId": "hl-kocaelispor-genclerbirligi-r15",
           "result": "W",
@@ -822,14 +830,6 @@
           "opponentName": "Fenerbahçe",
           "score": "2-2",
           "isHome": true
-        },
-        {
-          "matchId": "hl-eyupspor-kocaelispor-r11",
-          "result": "W",
-          "opponentClubId": "eyupspor",
-          "opponentName": "Eyüpspor",
-          "score": "0-2",
-          "isHome": false
         }
       ],
       "seasonTrends": [
