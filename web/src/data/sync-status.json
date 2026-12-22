@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "21.12.2026 22:41 TSİ",
-  "lastSyncedIso": "2026-12-21T22:41:21.201175+03:00",
+  "lastSyncedAt": "22.12.2026 14:04 TSİ",
+  "lastSyncedIso": "2026-12-22T14:04:48.143898+03:00",
   "season": "2026/27",
   "currentRound": 16,
   "totalFinishedMatches": 144,
@@ -10,7 +10,7 @@
   "highlightsCount": 144,
   "clubsWithRealSquads": 18,
   "totalPlayersCount": 528,
-  "bronzeFilesCount": 2771,
+  "bronzeFilesCount": 2986,
   "upcomingKickoffs": [
     {
       "id": 1348426453,
@@ -3034,6 +3034,14 @@
       "detailedMatches": 16
     },
     {
+      "clubId": "kocaelispor",
+      "clubName": "Kocaelispor FK",
+      "squadCount": 29,
+      "hasRealSquad": true,
+      "playedMatches": 16,
+      "detailedMatches": 16
+    },
+    {
       "clubId": "fenerbahce",
       "clubName": "Fenerbahçe",
       "squadCount": 27,
@@ -3045,14 +3053,6 @@
       "clubId": "kasimpasa",
       "clubName": "Kasımpaşa",
       "squadCount": 31,
-      "hasRealSquad": true,
-      "playedMatches": 16,
-      "detailedMatches": 16
-    },
-    {
-      "clubId": "kocaelispor",
-      "clubName": "Kocaelispor FK",
-      "squadCount": 29,
       "hasRealSquad": true,
       "playedMatches": 16,
       "detailedMatches": 16

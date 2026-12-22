@@ -270665,7 +270665,7 @@
     "foot": "Sağ",
     "height": 187,
     "birthDate": "2001-12-22",
-    "age": 24,
+    "age": 25,
     "citizenship": "Kamerun, İspanya",
     "contractExpiry": "2030-06-30",
     "currentMarketValueEur": 1500000,
@@ -350860,23 +350860,26 @@
   },
   {
     "id": "hl-10244101",
-    "name": "A. Batagov",
-    "fullName": "A. Batagov",
+    "name": "Б. Арсеній Павлович",
+    "fullName": "Батагов Арсеній Павлович",
     "shirtNumber": 44,
     "clubId": "trabzonspor",
     "clubName": "Trabzonspor",
-    "positionMain": "Defans",
+    "positionMain": "Stoper",
     "positionGroup": "DF",
-    "positionSecondary": [],
-    "foot": "—",
-    "height": 0,
-    "birthDate": "—",
-    "age": 0,
-    "citizenship": "—",
-    "contractExpiry": "—",
-    "currentMarketValueEur": 0,
-    "peakMarketValueEur": 0,
-    "injuryRisk": "Düşük",
+    "positionSecondary": [
+      "Ön Libero",
+      "Sol Bek"
+    ],
+    "foot": "Sol",
+    "height": 185,
+    "birthDate": "2002-03-05",
+    "age": 24,
+    "citizenship": "Ukrayna",
+    "contractExpiry": "2028-06-30",
+    "currentMarketValueEur": 10000000,
+    "peakMarketValueEur": 11000000,
+    "injuryRisk": "Kritik",
     "gamesPlayed": 0,
     "minutesPlayed": 0,
     "goals": 0,
@@ -350891,21 +350894,509 @@
     "passAccuracy": 80.5,
     "keyPassesPer90": 0.7,
     "progressiveActionsPer90": 3.6,
-    "marketValueHistory": [],
-    "transfers": [],
-    "rumours": [],
+    "marketValueHistory": [
+      {
+        "recordedDate": "2019-06-16",
+        "value": 150000,
+        "clubId": "",
+        "club": "SC Dnipro-1",
+        "age": 17
+      },
+      {
+        "recordedDate": "2020-01-08",
+        "value": 300000,
+        "clubId": "",
+        "club": "SC Dnipro-1",
+        "age": 17
+      },
+      {
+        "recordedDate": "2020-09-04",
+        "value": 400000,
+        "clubId": "",
+        "club": "SC Dnipro-1",
+        "age": 18
+      },
+      {
+        "recordedDate": "2021-01-14",
+        "value": 300000,
+        "clubId": "",
+        "club": "SC Dnipro-1",
+        "age": 18
+      },
+      {
+        "recordedDate": "2021-06-07",
+        "value": 400000,
+        "clubId": "",
+        "club": "SC Dnipro-1",
+        "age": 19
+      },
+      {
+        "recordedDate": "2021-12-20",
+        "value": 400000,
+        "clubId": "",
+        "club": "SC Dnipro-1",
+        "age": 19
+      },
+      {
+        "recordedDate": "2022-05-18",
+        "value": 400000,
+        "clubId": "",
+        "club": "Polissya Zhytomyr",
+        "age": 20
+      },
+      {
+        "recordedDate": "2022-12-06",
+        "value": 1000000,
+        "clubId": "",
+        "club": "Zorya Lugansk",
+        "age": 20
+      },
+      {
+        "recordedDate": "2023-03-28",
+        "value": 1200000,
+        "clubId": "",
+        "club": "Zorya Lugansk",
+        "age": 21
+      },
+      {
+        "recordedDate": "2023-06-21",
+        "value": 2000000,
+        "clubId": "",
+        "club": "Zorya Lugansk",
+        "age": 21
+      },
+      {
+        "recordedDate": "2023-12-11",
+        "value": 1800000,
+        "clubId": "",
+        "club": "Zorya Lugansk",
+        "age": 21
+      },
+      {
+        "recordedDate": "2024-03-18",
+        "value": 2000000,
+        "clubId": "",
+        "club": "Zorya Lugansk",
+        "age": 22
+      },
+      {
+        "recordedDate": "2024-06-06",
+        "value": 2000000,
+        "clubId": "",
+        "club": "Zorya Lugansk",
+        "age": 22
+      },
+      {
+        "recordedDate": "2024-10-04",
+        "value": 2800000,
+        "clubId": "trabzonspor",
+        "club": "Trabzonspor",
+        "age": 22
+      },
+      {
+        "recordedDate": "2024-12-23",
+        "value": 2800000,
+        "clubId": "trabzonspor",
+        "club": "Trabzonspor",
+        "age": 22
+      },
+      {
+        "recordedDate": "2025-03-20",
+        "value": 3500000,
+        "clubId": "trabzonspor",
+        "club": "Trabzonspor",
+        "age": 23
+      },
+      {
+        "recordedDate": "2025-06-18",
+        "value": 4500000,
+        "clubId": "trabzonspor",
+        "club": "Trabzonspor",
+        "age": 23
+      },
+      {
+        "recordedDate": "2025-10-01",
+        "value": 7000000,
+        "clubId": "trabzonspor",
+        "club": "Trabzonspor",
+        "age": 23
+      },
+      {
+        "recordedDate": "2025-12-17",
+        "value": 9000000,
+        "clubId": "trabzonspor",
+        "club": "Trabzonspor",
+        "age": 23
+      },
+      {
+        "recordedDate": "2026-03-05",
+        "value": 11000000,
+        "clubId": "trabzonspor",
+        "club": "Trabzonspor",
+        "age": 24
+      },
+      {
+        "recordedDate": "2026-05-21",
+        "value": 11000000,
+        "clubId": "trabzonspor",
+        "club": "Trabzonspor",
+        "age": 24
+      },
+      {
+        "recordedDate": "2026-09-30",
+        "value": 10000000,
+        "clubId": "trabzonspor",
+        "club": "Trabzonspor",
+        "age": 24
+      }
+    ],
+    "transfers": [
+      {
+        "season": "24/25",
+        "transferDate": "2024-08-06",
+        "fromClubId": "",
+        "from": "Zorya Lugansk",
+        "toClubId": "trabzonspor",
+        "to": "Trabzonspor",
+        "fee": "€1.83M",
+        "feeEur": 1830000,
+        "marketValue": 2000000,
+        "type": "Bonservis"
+      },
+      {
+        "season": "22/23",
+        "transferDate": "2022-07-01",
+        "fromClubId": "",
+        "from": "SC Dnipro-1",
+        "toClubId": "",
+        "to": "Zorya Lugansk",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 400000,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "21/22",
+        "transferDate": "2022-06-30",
+        "fromClubId": "",
+        "from": "Polissya",
+        "toClubId": "",
+        "to": "SC Dnipro-1",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 400000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "21/22",
+        "transferDate": "2022-01-01",
+        "fromClubId": "",
+        "from": "SC Dnipro-1",
+        "toClubId": "",
+        "to": "Polissya",
+        "fee": "Kiralık",
+        "feeEur": 0,
+        "marketValue": 400000,
+        "type": "Kiralık"
+      },
+      {
+        "season": "18/19",
+        "transferDate": "2019-01-01",
+        "fromClubId": "",
+        "from": "SC Dnipro-1 U19",
+        "toClubId": "",
+        "to": "SC Dnipro-1",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "18/19",
+        "transferDate": "2018-07-01",
+        "fromClubId": "",
+        "from": "Dnipro",
+        "toClubId": "",
+        "to": "SC Dnipro-1 U19",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      },
+      {
+        "season": "17/18",
+        "transferDate": "2018-01-01",
+        "fromClubId": "",
+        "from": "Dnipro U17",
+        "toClubId": "",
+        "to": "Dnipro",
+        "fee": "Bedelsiz",
+        "feeEur": 0,
+        "marketValue": 0,
+        "type": "Bedelsiz"
+      }
+    ],
+    "rumours": [
+      {
+        "clubId": "napoli",
+        "club": "SSC Napoli",
+        "rumourDate": "2025-12-08",
+        "transferProbability": 0,
+        "source": "Transfermarkt"
+      }
+    ],
     "perClub": [
       {
         "clubId": "trabzonspor",
         "clubName": "Trabzonspor",
         "competition": "Süper Lig",
         "competitionType": "national league",
-        "seasonRange": "2026/27",
-        "games": 0,
-        "minutes": 0,
+        "seasonRange": "25/26",
+        "games": 24,
+        "minutes": 2115,
+        "goals": 0,
+        "assists": 2,
+        "avgRating": 0
+      },
+      {
+        "clubId": "trabzonspor",
+        "clubName": "Trabzonspor",
+        "competition": "Süper Lig",
+        "competitionType": "national league",
+        "seasonRange": "24/25",
+        "games": 18,
+        "minutes": 1620,
+        "goals": 1,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Zorya Lugansk",
+        "competition": "Premier Liga",
+        "competitionType": "national league",
+        "seasonRange": "23/24",
+        "games": 24,
+        "minutes": 2125,
+        "goals": 2,
+        "assists": 2,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Zorya Lugansk",
+        "competition": "Premier Liga",
+        "competitionType": "national league",
+        "seasonRange": "22/23",
+        "games": 30,
+        "minutes": 2655,
+        "goals": 1,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SC Dnipro-1 ( - 2024)",
+        "competition": "Premier Liga",
+        "competitionType": "national league",
+        "seasonRange": "21/22",
+        "games": 3,
+        "minutes": 90,
         "goals": 0,
         "assists": 0,
-        "avgRating": 6.5
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SC Dnipro-1 ( - 2024)",
+        "competition": "Premier Liga",
+        "competitionType": "national league",
+        "seasonRange": "20/21",
+        "games": 15,
+        "minutes": 509,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SC Dnipro-1 ( - 2024)",
+        "competition": "Premier Liga - Abstiegsrunde",
+        "competitionType": "national league",
+        "seasonRange": "19/20",
+        "games": 3,
+        "minutes": 190,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SC Dnipro-1 ( - 2024)",
+        "competition": "Premier Liga",
+        "competitionType": "national league",
+        "seasonRange": "19/20",
+        "games": 11,
+        "minutes": 683,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SC Dnipro-1 ( - 2024)",
+        "competition": "Persha Liga",
+        "competitionType": "national league",
+        "seasonRange": "18/19",
+        "games": 8,
+        "minutes": 589,
+        "goals": 0,
+        "assists": 2,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Dnipro Dnipropetrovsk (- 2020)",
+        "competition": "Druga Liga",
+        "competitionType": "national league",
+        "seasonRange": "17/18",
+        "games": 4,
+        "minutes": 140,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "trabzonspor",
+        "clubName": "Trabzonspor",
+        "competition": "Türkiye Kupasi",
+        "competitionType": "national cup",
+        "seasonRange": "25/26",
+        "games": 5,
+        "minutes": 369,
+        "goals": 1,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "trabzonspor",
+        "clubName": "Trabzonspor",
+        "competition": "TFF Süper Kupa",
+        "competitionType": "national cup",
+        "seasonRange": "25/26",
+        "games": 1,
+        "minutes": 90,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "trabzonspor",
+        "clubName": "Trabzonspor",
+        "competition": "Türkiye Kupasi",
+        "competitionType": "national cup",
+        "seasonRange": "24/25",
+        "games": 5,
+        "minutes": 405,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Zorya Lugansk",
+        "competition": "Ukrainian Cup",
+        "competitionType": "national cup",
+        "seasonRange": "23/24",
+        "games": 1,
+        "minutes": 90,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SC Dnipro-1 ( - 2024)",
+        "competition": "Ukrainian Cup",
+        "competitionType": "national cup",
+        "seasonRange": "21/22",
+        "games": 2,
+        "minutes": 148,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SC Dnipro-1 ( - 2024)",
+        "competition": "Ukrainian Cup",
+        "competitionType": "national cup",
+        "seasonRange": "20/21",
+        "games": 1,
+        "minutes": 120,
+        "goals": 1,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SC Dnipro-1 ( - 2024)",
+        "competition": "Ukrainian Cup",
+        "competitionType": "national cup",
+        "seasonRange": "19/20",
+        "games": 1,
+        "minutes": 90,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "SC Dnipro-1 ( - 2024)",
+        "competition": "Ukrainian Cup",
+        "competitionType": "national cup",
+        "seasonRange": "18/19",
+        "games": 2,
+        "minutes": 148,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Zorya Lugansk",
+        "competition": "UEFA Conference League",
+        "competitionType": "international competition",
+        "seasonRange": "23/24",
+        "games": 4,
+        "minutes": 360,
+        "goals": 0,
+        "assists": 1,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Zorya Lugansk",
+        "competition": "UEFA Europa League Qualifying",
+        "competitionType": "international competition",
+        "seasonRange": "23/24",
+        "games": 2,
+        "minutes": 180,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
+      },
+      {
+        "clubId": "",
+        "clubName": "Zorya Lugansk",
+        "competition": "UEFA Conference League Qualifying",
+        "competitionType": "international competition",
+        "seasonRange": "22/23",
+        "games": 2,
+        "minutes": 180,
+        "goals": 0,
+        "assists": 0,
+        "avgRating": 0
       }
     ],
     "injuries": {
@@ -350939,11 +351430,30 @@
           "records": []
         },
         "groin": {
-          "count": 0,
-          "totalDays": 0,
-          "missedGames": 0,
-          "heatLevel": 0,
-          "records": []
+          "count": 2,
+          "totalDays": 26,
+          "missedGames": 4,
+          "heatLevel": 2,
+          "records": [
+            {
+              "reason": "Kasık sakatlığı",
+              "fromDate": "2024-12-14",
+              "toDate": "2024-12-23",
+              "days": 10,
+              "missedGames": 2,
+              "clubId": "trabzonspor",
+              "clubName": "Trabzonspor"
+            },
+            {
+              "reason": "İç uyluk (addüktör) sakatlığı",
+              "fromDate": "2024-09-24",
+              "toDate": "2024-10-09",
+              "days": 16,
+              "missedGames": 2,
+              "clubId": "trabzonspor",
+              "clubName": "Trabzonspor"
+            }
+          ]
         },
         "thigh_front": {
           "count": 0,
@@ -350960,11 +351470,30 @@
           "records": []
         },
         "knee": {
-          "count": 0,
-          "totalDays": 0,
-          "missedGames": 0,
-          "heatLevel": 0,
-          "records": []
+          "count": 2,
+          "totalDays": 192,
+          "missedGames": 19,
+          "heatLevel": 2,
+          "records": [
+            {
+              "reason": "Diz ameliyatı",
+              "fromDate": "2026-05-07",
+              "toDate": "2026-09-15",
+              "days": 132,
+              "missedGames": 11,
+              "clubId": "trabzonspor",
+              "clubName": "Trabzonspor"
+            },
+            {
+              "reason": "Diz yırtığı",
+              "fromDate": "2026-03-09",
+              "toDate": "2026-05-07",
+              "days": 60,
+              "missedGames": 8,
+              "clubId": "trabzonspor",
+              "clubName": "Trabzonspor"
+            }
+          ]
         },
         "calf": {
           "count": 0,
@@ -350988,14 +351517,109 @@
           "records": []
         },
         "other": {
-          "count": 0,
-          "totalDays": 0,
-          "missedGames": 0,
-          "heatLevel": 0,
-          "records": []
+          "count": 7,
+          "totalDays": 156,
+          "missedGames": 28,
+          "heatLevel": 3,
+          "records": [
+            {
+              "reason": "Kas sakatlığı",
+              "fromDate": "2026-10-16",
+              "toDate": "2026-12-01",
+              "days": 47,
+              "missedGames": 9,
+              "clubId": "trabzonspor",
+              "clubName": "Trabzonspor"
+            },
+            {
+              "reason": "Kas sakatlığı",
+              "fromDate": "2025-11-05",
+              "toDate": "2025-11-21",
+              "days": 17,
+              "missedGames": 1,
+              "clubId": "trabzonspor",
+              "clubName": "Trabzonspor"
+            },
+            {
+              "reason": "Kısmi kas yırtığı",
+              "fromDate": "2025-05-14",
+              "toDate": "2025-05-31",
+              "days": 18,
+              "missedGames": 3,
+              "clubId": "trabzonspor",
+              "clubName": "Trabzonspor"
+            },
+            {
+              "reason": "Kas sakatlığı",
+              "fromDate": "2025-03-20",
+              "toDate": "2025-04-07",
+              "days": 19,
+              "missedGames": 5,
+              "clubId": "trabzonspor",
+              "clubName": "Trabzonspor"
+            },
+            {
+              "reason": "Belirtilmemiş sakatlık",
+              "fromDate": "2024-05-11",
+              "toDate": "2024-05-20",
+              "days": 10,
+              "missedGames": 2,
+              "clubId": "",
+              "clubName": "Zorya Lugansk"
+            },
+            {
+              "reason": "Kas sakatlığı",
+              "fromDate": "2023-09-15",
+              "toDate": "2023-10-09",
+              "days": 25,
+              "missedGames": 4,
+              "clubId": "",
+              "clubName": "Zorya Lugansk"
+            },
+            {
+              "reason": "Belirtilmemiş sakatlık",
+              "fromDate": "2022-05-31",
+              "toDate": "2022-06-19",
+              "days": 20,
+              "missedGames": 4,
+              "clubId": "",
+              "clubName": "Polissya"
+            }
+          ]
         }
       },
-      "systemicRecords": []
+      "systemicRecords": [
+        {
+          "reason": "Kondisyon eksikliği",
+          "category": "Kondisyon",
+          "fromDate": "2026-12-01",
+          "toDate": "2026-12-14",
+          "days": 14,
+          "missedGames": 3,
+          "clubId": "trabzonspor",
+          "clubName": "Trabzonspor"
+        },
+        {
+          "reason": "Kondisyon eksikliği",
+          "category": "Kondisyon",
+          "fromDate": "2026-09-15",
+          "toDate": "2026-10-16",
+          "days": 32,
+          "missedGames": 3,
+          "clubId": "trabzonspor",
+          "clubName": "Trabzonspor"
+        },
+        {
+          "reason": "Kondisyon eksikliği",
+          "category": "Kondisyon",
+          "fromDate": "2024-10-09",
+          "toDate": "2024-10-27",
+          "days": 19,
+          "missedGames": 4,
+          "clubId": "trabzonspor",
+          "clubName": "Trabzonspor"
+        }
+      ]
     }
   },
   {
