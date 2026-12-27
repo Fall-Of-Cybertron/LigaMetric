@@ -139,6 +139,7 @@ export interface MultiLeagueTotwSlot {
   playerId: string;
   name: string;
   shirtNumber: number;
+  photoUrl?: string;
   teamId: string;
   teamName: string;
   teamLogo: string;

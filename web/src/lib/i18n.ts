@@ -918,6 +918,40 @@ const EXACT_TRANSLATIONS: Record<string, { en: string; de: string }> = {
   'İç uyluk (addüktör) kas lifi yırtığı': { en: 'Torn adductor muscle fiber', de: 'Muskelfaserriss Adduktoren' },
   'İç uyluk (addüktör) sakatlığı': { en: 'Adductor injury', de: 'Adduktorenverletzung' },
   'İç yan bağ sakatlığı': { en: 'Inner ligament injury', de: 'Innenbandverletzung' },
+
+  // Multi-League Hub, Club & Player Pages
+  'En Yüksek Reyting': { en: 'Highest Rating', de: 'Höchste Bewertung' },
+  'Detay için maça tıklayın': { en: 'Click a match for details', de: 'Für Details auf ein Spiel klicken' },
+  "Haftanın Altın 11'i Hazırlanıyor": { en: 'Team of the Week Loading', de: 'Elf des Spieltags wird erstellt' },
+  'Öne Çıkan Kulüpler': { en: 'Featured Clubs', de: 'Top-Vereine' },
+  'İlk 6 Sıra': { en: 'Top 6', de: 'Top 6' },
+  'Sezon Kadrosu & İstatistikler': { en: 'Season Squad & Statistics', de: 'Saisonkader & Statistiken' },
+  'Oynanan Maçlar': { en: 'Matches Played', de: 'Gespielte Spiele' },
+  'Maç Bazlı Performans Günlüğü': { en: 'Match-by-Match Performance Log', de: 'Spiel-für-Spiel Leistungsprotokoll' },
+  'Transfer Geçmişi': { en: 'Transfer History', de: 'Transferhistorie' },
+  'Eski Kulüp': { en: 'From Club', de: 'Abgebender Verein' },
+  'Yeni Kulüp': { en: 'To Club', de: 'Aufnehmender Verein' },
+  'Tür': { en: 'Type', de: 'Art' },
+  'Toplam xG': { en: 'Total xG', de: 'xG gesamt' },
+  'Toplam xA': { en: 'Total xA', de: 'xA gesamt' },
+  'Gerçek piyasa değerleri günlük profil kotasıyla otomatik eklenir': {
+    en: 'Real market values populate automatically via daily profile quota',
+    de: 'Echte Marktwerte werden automatisch über das tägliche Profilkontingent ergänzt',
+  },
+  'Turso & ISR Canlı Veri Katmanı': {
+    en: 'Turso & ISR Live Data Layer',
+    de: 'Turso & ISR Live-Datenschicht',
+  },
+  'Sezon Performans Özeti': { en: 'Season Performance Summary', de: 'Saison-Leistungsübersicht' },
+  "Sezonun 11'i": { en: 'Team of the Season', de: 'Elf der Saison' },
+  'Detaylı maç verileri geldikçe sıralama oluşacaktır.': {
+    en: 'Rankings will populate as detailed match data arrives.',
+    de: 'Ranglisten werden gefüllt, sobald detaillierte Spieldaten vorliegen.',
+  },
+  'Günlük otomatik veri toplayıcı maç detaylarını ve kadroları indirdikçe haftalık Altın 11 burada oluşacaktır.': {
+    en: 'Team of the Week will appear here as the daily harvester downloads match details and lineups.',
+    de: 'Die Elf des Spieltags erscheint hier, sobald der tägliche Sammler Spieldetails und Aufstellungen lädt.',
+  },
 };
 
 const TR_MONTHS: Record<string, { en: string; de: string }> = {
@@ -1103,6 +1137,69 @@ function translateSegment(seg: string, lang: Exclude<Locale, 'tr'>): string {
   }
   if ((m = seg.match(/^Zirve\s+(.+)$/))) {
     return lang === 'en' ? `Peak ${m[1]}` : `Höchstwert ${m[1]}`;
+  }
+  if ((m = seg.match(/^(.+?) Puan Durumu$/))) {
+    return lang === 'en' ? `${m[1]} Standings` : `${m[1]} Tabelle`;
+  }
+  if ((m = seg.match(/^(.+?) En Değerli (\d+) Futbolcusu$/))) {
+    return lang === 'en'
+      ? `${m[1]} Top ${m[2]} Most Valuable Players`
+      : `${m[1]} Die ${m[2]} wertvollsten Spieler`;
+  }
+  if ((m = seg.match(/^(.+?) Sezonun En İyi (\d+) Performansı$/))) {
+    return lang === 'en'
+      ? `${m[1]} Top ${m[2]} Season Performers`
+      : `${m[1]} Top ${m[2]} Saisonleistungen`;
+  }
+  if ((m = seg.match(/^(.+?) Öne Çıkan Kulüpler$/))) {
+    return lang === 'en' ? `${m[1]} Featured Clubs` : `${m[1]} Top-Vereine`;
+  }
+  if ((m = seg.match(/^(.+?) Genel Bakış$/))) {
+    return lang === 'en' ? `${m[1]} Overview` : `${m[1]} Übersicht`;
+  }
+  if ((m = seg.match(/^(\d+) oyuncu profili senkronize edildi$/))) {
+    return lang === 'en'
+      ? `${m[1]} player profiles synced`
+      : `${m[1]} Spielerprofile synchronisiert`;
+  }
+  if ((m = seg.match(/^(\d+) Takım$/))) {
+    return lang === 'en' ? `${m[1]} Teams` : `${m[1]} Teams`;
+  }
+  if ((m = seg.match(/^(\d+) Futbolcu$/))) {
+    return lang === 'en' ? `${m[1]} Players` : `${m[1]} Spieler`;
+  }
+  if ((m = seg.match(/^(\d+) Kayıt$/))) {
+    return lang === 'en' ? `${m[1]} Records` : `${m[1]} Einträge`;
+  }
+  if ((m = seg.match(/^Risk:\s*(.+)$/))) {
+    const val = m[1].trim();
+    const tr = EXACT_TRANSLATIONS[val]?.[lang] ?? val;
+    return lang === 'en' ? `Risk: ${tr}` : `Risiko: ${tr}`;
+  }
+  if ((m = seg.match(/^Sözleşme:\s*(.+)$/))) {
+    return lang === 'en' ? `Contract: ${m[1]}` : `Vertrag: ${m[1]}`;
+  }
+  if ((m = seg.match(/^(\d+)\s*yaş$/))) {
+    return lang === 'en' ? `Age ${m[1]}` : `${m[1]} Jahre`;
+  }
+  if ((m = seg.match(/^Av:\s*(.+)$/))) {
+    return lang === 'en' ? `GD: ${m[1]}` : `TD: ${m[1]}`;
+  }
+  if ((m = seg.match(/^Sezonun Altın 11'i \((.+)\)$/))) {
+    return lang === 'en' ? `Team of the Season (${m[1]})` : `Elf der Saison (${m[1]})`;
+  }
+  if ((m = seg.match(/^(\d+)\. Haftanın Altın 11'i \((.+)\)$/))) {
+    return lang === 'en'
+      ? `Round ${m[1]} Team of the Week (${m[2]})`
+      : `Elf des ${m[1]}. Spieltags (${m[2]})`;
+  }
+  if ((m = seg.match(/^(\d+)\/(\d+) Sezonu$/))) {
+    return lang === 'en' ? `${m[1]}/${m[2]} Season` : `Saison ${m[1]}/${m[2]}`;
+  }
+  if ((m = seg.match(/^(\d+)\/(\d+) Sezon Performans Özeti$/))) {
+    return lang === 'en'
+      ? `${m[1]}/${m[2]} Season Performance Summary`
+      : `Saison ${m[1]}/${m[2]} Leistungsübersicht`;
   }
   if (seg.includes(', ')) {
     const parts = seg.split(',').map((item) => item.trim()).filter(Boolean);

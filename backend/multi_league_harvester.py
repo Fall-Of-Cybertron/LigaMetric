@@ -10,6 +10,7 @@ from typing import Any
 
 from highlightly_client import BRONZE_DIR, HighlightlyClient
 from leagues_config import get_enabled_leagues, get_league_by_slug
+from media_enrichment import load_media_cache
 from sync_highlightly import (
     STAT_META_BY_NAME,
     _apply_real_player_profile,
@@ -1180,7 +1181,8 @@ def harvest_single_league(
                 "awayScore": as_,
             })
 
-    # Finalize players dict + enrich from cached Bronze /players/{id} profiles
+    # Finalize players dict + enrich from cached Bronze /players/{id} profiles & media_cache photos
+    player_photos_cache: dict[str, Any] = (load_media_cache().get("player_photos") or {})
     players_out: dict[str, dict[str, Any]] = {}
     squads_by_tid: dict[str, list[dict[str, Any]]] = {}
     profiled_players_count = 0
@@ -1246,6 +1248,11 @@ def harvest_single_league(
                 rec["transfers"] = sorted_tr
             if rec.get("photoUrl") or int(rec.get("currentMarketValueEur") or 0) > 0:
                 profiled_players_count += 1
+
+        if not rec.get("photoUrl"):
+            cached_photo = player_photos_cache.get(pid)
+            if isinstance(cached_photo, str) and cached_photo.startswith("http"):
+                rec["photoUrl"] = cached_photo
 
         players_out[pid] = rec
         squad_entry: dict[str, Any] = {
@@ -1399,6 +1406,10 @@ def harvest_single_league(
     totw_by_round: dict[str, Any] = {}
     for rnd_key in sorted(round_contribs.keys(), reverse=True)[:12]:
         cands = sorted(round_contribs[rnd_key], key=lambda x: (-x["weekRating"], -x["weekGoals"], -x["weekAssists"]))
+        for c in cands:
+            p_photo = (players_out.get(c["playerId"]) or {}).get("photoUrl")
+            if p_photo:
+                c["photoUrl"] = p_photo
         picked = _pick_dynamic_totw(cands, max_per_club=4)
         if picked:
             totw_by_round[str(rnd_key)] = picked
@@ -1408,6 +1419,7 @@ def harvest_single_league(
                 "playerId": p["playerId"],
                 "name": p["name"],
                 "shirtNumber": p["shirtNumber"],
+                **({"photoUrl": p["photoUrl"]} if p.get("photoUrl") else {}),
                 "teamId": p["teamId"],
                 "teamName": p["teamName"],
                 "teamLogo": p["teamLogo"],

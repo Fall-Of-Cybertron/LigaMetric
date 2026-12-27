@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Award } from 'lucide-react';
 import type { MultiLeagueTotwData } from '@/lib/turso-leagues';
 import { formatRating, getRatingBadgeClass } from '@/lib/format';
+import { PlayerAvatar } from '@/components/common/PlayerAvatar';
 import { AssistBootIcon, GoalBallIcon } from '@/components/match/TacticalLineupPitch';
 
 interface MultiLeagueTotwPitchProps {
@@ -89,9 +90,18 @@ export function MultiLeagueTotwPitch({ slug, totwByRound }: MultiLeagueTotwPitch
                   <Link
                     href={`/leagues/${slug}/players/${encodeURIComponent(slot.playerId)}`}
                     title={`${slot.name} · ${slot.positionMain}`}
-                    className="relative flex items-center justify-center w-11 h-11 rounded-full bg-[#111827] border-2 border-cyan-500/50 group-hover:border-cyan-300 shadow-lg transition-all p-1.5"
+                    className={`relative flex items-center justify-center w-11 h-11 rounded-full bg-[#111827] border-2 border-cyan-500/50 group-hover:border-cyan-300 shadow-lg transition-all ${
+                      slot.photoUrl ? '' : 'p-1.5'
+                    }`}
                   >
-                    {slot.teamLogo ? (
+                    {slot.photoUrl ? (
+                      <PlayerAvatar
+                        photoUrl={slot.photoUrl}
+                        name={slot.name}
+                        shirtNumber={slot.shirtNumber}
+                        rounded="full"
+                      />
+                    ) : slot.teamLogo ? (
                       <img
                         src={slot.teamLogo}
                         alt={slot.teamName}

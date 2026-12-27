@@ -806,6 +806,104 @@ def resolve_player_photos(
     return stats
 
 
+def resolve_secondary_league_photos(
+    cache: dict[str, Any],
+    max_players: int = 300,
+    retry_missing: bool = False,
+    max_workers: int = 4,
+) -> dict[str, int]:
+    """İkincil liglerdeki (önce liderler, Top 10, Altın 11, sonra diğerleri) oyuncu fotoğraflarını Wikipedia'dan çözer."""
+    from leagues_config import get_enabled_leagues
+
+    turso = TursoClient()
+    if not turso.enabled:
+        return {"checked": 0, "found": 0, "skipped_abbreviated": 0, "cached": 0, "transient_errors": 0}
+
+    priority_order = ("premier-league", "la-liga", "bundesliga", "serie-a", "ligue-1")
+    all_sec = get_enabled_leagues(include_primary=False)
+    all_sec.sort(key=lambda lg: (priority_order.index(lg["slug"]) if lg["slug"] in priority_order else 99))
+
+    candidates_by_id: dict[str, dict[str, Any]] = {}
+
+    def _bump(pid: Any, full_name: Any, priority: int) -> None:
+        pid_s = str(pid or "").strip()
+        name_s = str(full_name or "").strip()
+        if not pid_s or not name_s or _is_abbreviated_name(name_s):
+            return
+        cur = candidates_by_id.get(pid_s)
+        if cur is None:
+            candidates_by_id[pid_s] = {
+                "id": pid_s,
+                "fullName": name_s,
+                "name": name_s,
+                "gamesPlayed": priority,
+                "currentMarketValueEur": 0,
+            }
+        else:
+            if priority > int(cur["gamesPlayed"]):
+                cur["gamesPlayed"] = priority
+            if len(name_s) > len(cur["fullName"]):
+                cur["fullName"] = name_s
+
+    for lg in all_sec:
+        slug = str(lg["slug"])
+        s_rows = turso.execute("SELECT payload_json FROM gold_datasets WHERE dataset_key = ?", [f"league:{slug}:summary"])
+        summary_data: dict[str, Any] = {}
+        if s_rows and s_rows[0].get("payload_json"):
+            try:
+                summary_data = json.loads(str(s_rows[0]["payload_json"]))
+            except (TypeError, json.JSONDecodeError):
+                summary_data = {}
+
+        p_rows = turso.execute("SELECT payload_json FROM gold_datasets WHERE dataset_key = ?", [f"league:{slug}:players"])
+        players_data: dict[str, Any] = {}
+        if p_rows and p_rows[0].get("payload_json"):
+            try:
+                players_data = json.loads(str(p_rows[0]["payload_json"]))
+            except (TypeError, json.JSONDecodeError):
+                players_data = {}
+
+        for bucket_key in ("topScorers", "topAssisters", "topRated", "topPerformers", "topValued"):
+            for item in summary_data.get(bucket_key) or []:
+                if not isinstance(item, dict):
+                    continue
+                pid_s = str(item.get("playerId") or "")
+                ga = int(item.get("goals") or 0) + int(item.get("assists") or 0)
+                base_name = item.get("playerName")
+                if pid_s and pid_s in players_data and isinstance(players_data[pid_s], dict):
+                    base_name = players_data[pid_s].get("fullName") or base_name
+                _bump(pid_s, base_name, 1000 + ga)
+
+        for totw_obj in (summary_data.get("totwByRound") or {}).values():
+            if not isinstance(totw_obj, dict):
+                continue
+            for line_key in ("gk", "df", "mf", "fw"):
+                for slot in totw_obj.get(line_key) or []:
+                    if not isinstance(slot, dict):
+                        continue
+                    pid_s = str(slot.get("playerId") or "")
+                    ga = int(slot.get("weekGoals") or 0) + int(slot.get("weekAssists") or 0)
+                    full_nm = slot.get("name")
+                    if pid_s and pid_s in players_data and isinstance(players_data[pid_s], dict):
+                        full_nm = players_data[pid_s].get("fullName") or full_nm
+                    _bump(pid_s, full_nm, 950 + ga)
+
+        for pid_s, prec in players_data.items():
+            if not isinstance(prec, dict):
+                continue
+            games = int(prec.get("gamesPlayed") or 0)
+            avg_r = float(prec.get("avgRating") or 0.0)
+            _bump(pid_s, prec.get("fullName") or prec.get("name"), games * 10 + int(round(avg_r)))
+
+    return resolve_player_photos(
+        cache,
+        list(candidates_by_id.values()),
+        retry_missing=retry_missing,
+        max_players=max_players,
+        max_workers=max_workers,
+    )
+
+
 def run_enrichment(
     skip_highlights: bool = False,
     skip_photos: bool = False,
@@ -814,6 +912,8 @@ def run_enrichment(
     clear_false_yt_checks: bool = False,
     max_matches: int | None = None,
     max_players: int | None = None,
+    secondary_leagues: bool = False,
+    max_secondary_players: int = 300,
 ) -> dict[str, Any]:
     """Highlightly dışı tüm medya zenginleştirme adımlarını çalıştırır ve cache'i kaydeder."""
     cache = load_media_cache()
@@ -847,6 +947,15 @@ def run_enrichment(
         result["photos"] = photo_stats
         print(f"[MediaEnrich] Oyuncu Fotoğrafları (Wikipedia): {photo_stats}")
 
+    if secondary_leagues:
+        sec_stats = resolve_secondary_league_photos(
+            cache,
+            max_players=max_secondary_players,
+            retry_missing=retry_missing_photos,
+        )
+        result["secondary_photos"] = sec_stats
+        print(f"[MediaEnrich] İkincil Lig Oyuncu Fotoğrafları (Wikipedia): {sec_stats}")
+
     save_media_cache(cache)
     total_hl = len(cache["match_highlights"])
     total_photos = sum(1 for v in cache["player_photos"].values() if v)
@@ -863,6 +972,8 @@ def main() -> None:
     parser.add_argument("--clear-false-yt-checks", action="store_true", help="Eski False YouTube TR kontrol önbelleğini temizle")
     parser.add_argument("--max-matches", type=int, default=None, help="En fazla kaç maç kontrol edilsin")
     parser.add_argument("--max-players", type=int, default=None, help="En fazla kaç oyuncu kontrol edilsin")
+    parser.add_argument("--secondary-leagues", action="store_true", help="Tüm 8 ikincil ligin öne çıkan oyuncuları için Wikipedia fotoğrafı çek")
+    parser.add_argument("--max-secondary-players", type=int, default=300, help="İkincil liglerde en fazla kaç oyuncu kontrol edilsin")
     args = parser.parse_args()
 
     t0 = time.time()
@@ -874,6 +985,8 @@ def main() -> None:
         clear_false_yt_checks=args.clear_false_yt_checks,
         max_matches=args.max_matches,
         max_players=args.max_players,
+        secondary_leagues=args.secondary_leagues,
+        max_secondary_players=args.max_secondary_players,
     )
     print(f"[MediaEnrich] Tamamlandı ({time.time() - t0:.1f}s).")
 
