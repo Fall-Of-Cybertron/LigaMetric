@@ -33,7 +33,7 @@ export function MultiLeagueTotwPitch({ slug, totwByRound }: MultiLeagueTotwPitch
   const isSeason = selectedKey === 'SEASON';
 
   return (
-    <section className="rounded-2xl border border-[#1F2937] bg-[#111827] overflow-hidden flex flex-col">
+    <section className="lg:col-span-6 rounded-2xl border border-[#1F2937] bg-[#111827] overflow-hidden flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#1F2937]">
         <div className="flex items-center gap-2">
           <Award className="w-4 h-4 text-cyan-400" />
