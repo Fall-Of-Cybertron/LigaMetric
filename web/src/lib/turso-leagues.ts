@@ -79,14 +79,60 @@ export interface MultiLeagueUpcomingMatch {
 export interface MultiLeagueLeader {
   playerId?: string;
   playerName: string;
+  shirtNumber?: number;
+  photoUrl?: string;
   teamId?: string;
   teamName: string;
   teamLogo: string;
+  positionMain?: string;
   positionGroup?: string;
   games?: number;
   goals: number;
   assists: number;
+  xG?: number;
+  xA?: number;
   avgRating?: number;
+  currentMarketValueEur?: number;
+}
+
+export interface MultiLeagueValuedPlayer {
+  playerId: string;
+  playerName: string;
+  shirtNumber?: number;
+  photoUrl?: string;
+  teamId: string;
+  teamName: string;
+  teamLogo: string;
+  positionMain: string;
+  positionGroup: string;
+  age: number;
+  injuryRisk: 'Düşük' | 'Orta' | 'Yüksek' | 'Kritik';
+  avgRating: number;
+  peakMarketValueEur: number;
+  currentMarketValueEur: number;
+  goals: number;
+  assists: number;
+  games: number;
+  xG?: number;
+}
+
+export interface MultiLeaguePerformer {
+  playerId: string;
+  playerName: string;
+  shirtNumber?: number;
+  photoUrl?: string;
+  teamId: string;
+  teamName: string;
+  teamLogo: string;
+  positionMain: string;
+  positionGroup: string;
+  games: number;
+  minutesPlayed: number;
+  goals: number;
+  assists: number;
+  xG: number;
+  xA: number;
+  avgRating: number;
 }
 
 export interface MultiLeagueTotwSlot {
@@ -131,12 +177,16 @@ export interface MultiLeagueSummary {
   detailedMatches: number;
   syncPercent: number;
   playersCount?: number;
+  profiledPlayersCount?: number;
+  totalLeagueValueEur?: number;
   standings: MultiLeagueStandingRow[];
   recentMatches: MultiLeagueRecentMatch[];
   upcomingMatches: MultiLeagueUpcomingMatch[];
   topScorers: MultiLeagueLeader[];
   topAssisters?: MultiLeagueLeader[];
   topRated?: MultiLeagueLeader[];
+  topValued?: MultiLeagueValuedPlayer[];
+  topPerformers?: MultiLeaguePerformer[];
   totwByRound?: Record<string, MultiLeagueTotwData>;
   highlights: MultiLeagueHighlight[];
 }
@@ -175,6 +225,9 @@ export interface MultiLeagueClubSquadMember {
   name: string;
   fullName: string;
   shirtNumber: number;
+  photoUrl?: string;
+  age?: number;
+  currentMarketValueEur?: number;
   positionMain: string;
   positionGroup: 'GK' | 'DF' | 'MF' | 'FW';
   gamesPlayed: number;
@@ -215,6 +268,7 @@ export interface MultiLeagueClubDetail {
   goalsAgainst: number;
   goalDifference: number;
   form: string[];
+  totalMarketValueEur?: number;
   squad: MultiLeagueClubSquadMember[];
   matches: MultiLeagueClubMatch[];
 }
@@ -236,11 +290,42 @@ export interface MultiLeaguePlayerMatchLog {
   matchRating: number;
 }
 
+export interface MultiLeaguePlayerTransfer {
+  season: string;
+  transferDate: string;
+  fromClubId?: string;
+  from: string;
+  toClubId?: string;
+  to: string;
+  fee: string;
+  feeEur?: number;
+  marketValue?: number;
+  type: string;
+}
+
+export interface MultiLeagueMarketValuePoint {
+  recordedDate: string;
+  value: number;
+  clubId?: string;
+  club: string;
+  age?: number;
+}
+
 export interface MultiLeaguePlayerDetail {
   playerId: string;
   name: string;
   fullName: string;
   shirtNumber: number;
+  photoUrl?: string;
+  age?: number;
+  birthDate?: string;
+  citizenship?: string;
+  height?: number;
+  foot?: string;
+  contractExpiry?: string;
+  currentMarketValueEur?: number;
+  peakMarketValueEur?: number;
+  injuryRisk?: 'Düşük' | 'Orta' | 'Yüksek' | 'Kritik';
   teamId: string;
   teamName: string;
   teamLogo: string;
@@ -250,9 +335,14 @@ export interface MultiLeaguePlayerDetail {
   minutesPlayed: number;
   goals: number;
   assists: number;
+  xG?: number;
+  xA?: number;
+  shots?: number;
   yellowCards: number;
   redCards: number;
   avgRating: number;
+  marketValueHistory?: MultiLeagueMarketValuePoint[];
+  transfers?: MultiLeaguePlayerTransfer[];
   matchLog: MultiLeaguePlayerMatchLog[];
 }
 

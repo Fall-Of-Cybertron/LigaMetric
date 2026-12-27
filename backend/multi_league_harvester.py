@@ -12,6 +12,7 @@ from highlightly_client import BRONZE_DIR, HighlightlyClient
 from leagues_config import get_enabled_leagues, get_league_by_slug
 from sync_highlightly import (
     STAT_META_BY_NAME,
+    _apply_real_player_profile,
     _compute_sofascore_match_rating,
     _fix_mojibake,
     _format_forecast_tr,
@@ -222,6 +223,21 @@ def _read_cached_lineup(mid: int) -> dict[str, Any] | None:
         return raw
     items = unwrap_data(raw)
     return items[0] if items and isinstance(items[0], dict) else None
+
+
+def _read_cached_player_profile(pid: str) -> dict[str, Any] | None:
+    if not pid.startswith("hl-"):
+        return None
+    raw_id = pid[3:]
+    if not raw_id.isdigit():
+        return None
+    raw = _read_cached_json(BRONZE_DIR / "players" / f"player_{raw_id}.json")
+    if raw is None:
+        return None
+    items = unwrap_data(raw)
+    if items and isinstance(items[0], dict):
+        return items[0]
+    return raw if isinstance(raw, dict) else None
 
 
 def _pick_dynamic_totw(candidates: list[dict[str, Any]], max_per_club: int = 4) -> dict[str, Any] | None:
@@ -633,6 +649,9 @@ def _process_match_detail_phase2(
             )
             goals_tot = int(acc["open_goals"]) + int(acc["pen_goals"])
             assists_tot = int(acc["assists"])
+            p_xg = round(float((sh_i or {}).get("xg") or 0.0), 2)
+            p_xa = round(assists_tot * 0.25 + (0.08 if pi["positionGroup"] in ("MF", "FW") else 0.0), 2)
+            p_shots = int((sh_i or {}).get("total") or 0)
             box_score.append({
                 "playerId": pid,
                 "playerName": pi["name"],
@@ -642,9 +661,9 @@ def _process_match_detail_phase2(
                 "minutesPlayed": mins,
                 "goals": goals_tot,
                 "assists": assists_tot,
-                "shots": int((sh_i or {}).get("total") or 0),
-                "xG": round(float((sh_i or {}).get("xg") or 0.0), 2),
-                "xA": round(assists_tot * 0.25 + (0.08 if pi["positionGroup"] in ("MF", "FW") else 0.0), 2),
+                "shots": p_shots,
+                "xG": p_xg,
+                "xA": p_xa,
                 "keyPasses": int(assists_tot + (1 if pi["positionGroup"] == "MF" and mins >= 60 else 0)),
                 "passAccuracy": team_pass_pct,
                 "matchRating": rating,
@@ -662,6 +681,9 @@ def _process_match_detail_phase2(
                 "minutesPlayed": mins,
                 "goals": goals_tot,
                 "assists": assists_tot,
+                "xG": p_xg,
+                "xA": p_xa,
+                "shots": p_shots,
                 "yellowCards": int(acc["yc"]),
                 "redCards": int(acc["rc"]),
                 "matchRating": rating,
@@ -1017,6 +1039,9 @@ def harvest_single_league(
                         "minutesPlayed": 0,
                         "goals": 0,
                         "assists": 0,
+                        "xG": 0.0,
+                        "xA": 0.0,
+                        "shots": 0,
                         "yellowCards": 0,
                         "redCards": 0,
                         "_r_sum": 0.0,
@@ -1029,6 +1054,9 @@ def harvest_single_league(
                 rec["minutesPlayed"] += int(ct["minutesPlayed"])
                 rec["goals"] += int(ct["goals"])
                 rec["assists"] += int(ct["assists"])
+                rec["xG"] += float(ct.get("xG") or 0.0)
+                rec["xA"] += float(ct.get("xA") or 0.0)
+                rec["shots"] += int(ct.get("shots") or 0)
                 rec["yellowCards"] += int(ct["yellowCards"])
                 rec["redCards"] += int(ct["redCards"])
                 w = max(0.25, float(ct["minutesPlayed"]) / 90.0)
@@ -1152,16 +1180,75 @@ def harvest_single_league(
                 "awayScore": as_,
             })
 
-    # Finalize players dict
+    # Finalize players dict + enrich from cached Bronze /players/{id} profiles
     players_out: dict[str, dict[str, Any]] = {}
     squads_by_tid: dict[str, list[dict[str, Any]]] = {}
+    profiled_players_count = 0
     for pid, rec in players_acc.items():
         rw = float(rec.pop("_r_w", 0.0))
         rsum = float(rec.pop("_r_sum", 0.0))
         avg_r = round(rsum / rw, 2) if rw > 0 else 6.5
         rec["avgRating"] = avg_r
+        rec["xG"] = round(float(rec.get("xG") or 0.0), 2)
+        rec["xA"] = round(float(rec.get("xA") or 0.0), 2)
+        rec["shots"] = int(rec.get("shots") or 0)
+
+        raw_prof = _read_cached_player_profile(pid)
+        if raw_prof:
+            tmp: dict[str, Any] = {
+                "id": pid,
+                "fullName": rec["fullName"],
+                "name": rec["name"],
+                "clubId": rec["teamId"],
+                "clubName": rec["teamName"],
+                "positionMain": rec["positionMain"],
+                "positionGroup": rec["positionGroup"],
+            }
+            _apply_real_player_profile(tmp, raw_prof, {}, {})
+            if tmp.get("fullName"):
+                rec["fullName"] = _fix_mojibake(str(tmp["fullName"])).strip()
+            if tmp.get("name"):
+                rec["name"] = _fix_mojibake(str(tmp["name"])).strip()
+            if tmp.get("positionMain"):
+                rec["positionMain"] = tmp["positionMain"]
+            if tmp.get("positionGroup"):
+                rec["positionGroup"] = tmp["positionGroup"]
+            photo = raw_prof.get("logo") or raw_prof.get("photo") or raw_prof.get("image")
+            if isinstance(photo, str) and photo.startswith("http"):
+                rec["photoUrl"] = photo.strip()
+            for field_key in ("age", "birthDate", "citizenship", "height", "foot", "contractExpiry", "currentMarketValueEur", "peakMarketValueEur"):
+                val = tmp.get(field_key)
+                if val not in (None, "", "—", 0):
+                    rec[field_key] = _fix_mojibake(val) if isinstance(val, str) else val
+            inj_obj = tmp.get("injuries")
+            if isinstance(inj_obj, dict):
+                anat = inj_obj.get("anatomyRegions") if isinstance(inj_obj.get("anatomyRegions"), dict) else {}
+                syst = inj_obj.get("systemicRecords") if isinstance(inj_obj.get("systemicRecords"), list) else []
+                total_missed = sum(int(r.get("missedGames") or 0) for r in anat.values() if isinstance(r, dict)) + sum(
+                    int(s.get("missedGames") or 0) for s in syst if isinstance(s, dict)
+                )
+                rec["injuryRisk"] = "Yüksek" if total_missed >= 20 else ("Orta" if total_missed >= 6 else "Düşük")
+            mv_hist = tmp.get("marketValueHistory")
+            if isinstance(mv_hist, list) and mv_hist:
+                rec["marketValueHistory"] = mv_hist[-12:]
+            tr_list = tmp.get("transfers")
+            if isinstance(tr_list, list) and tr_list:
+                sorted_tr = sorted(
+                    tr_list,
+                    key=lambda t: str(t.get("transferDate") or ""),
+                    reverse=True,
+                )[:10]
+                for t_row in sorted_tr:
+                    if isinstance(t_row.get("from"), str):
+                        t_row["from"] = _fix_mojibake(t_row["from"])
+                    if isinstance(t_row.get("to"), str):
+                        t_row["to"] = _fix_mojibake(t_row["to"])
+                rec["transfers"] = sorted_tr
+            if rec.get("photoUrl") or int(rec.get("currentMarketValueEur") or 0) > 0:
+                profiled_players_count += 1
+
         players_out[pid] = rec
-        squads_by_tid.setdefault(rec["teamId"], []).append({
+        squad_entry: dict[str, Any] = {
             "playerId": pid,
             "name": rec["name"],
             "fullName": rec["fullName"],
@@ -1175,7 +1262,14 @@ def harvest_single_league(
             "yellowCards": rec["yellowCards"],
             "redCards": rec["redCards"],
             "avgRating": avg_r,
-        })
+        }
+        if rec.get("photoUrl"):
+            squad_entry["photoUrl"] = rec["photoUrl"]
+        if rec.get("age"):
+            squad_entry["age"] = rec["age"]
+        if rec.get("currentMarketValueEur"):
+            squad_entry["currentMarketValueEur"] = rec["currentMarketValueEur"]
+        squads_by_tid.setdefault(rec["teamId"], []).append(squad_entry)
 
     # Finalize clubs dict
     clubs_out: dict[str, dict[str, Any]] = {}
@@ -1184,6 +1278,7 @@ def harvest_single_league(
         st_row = standings_by_tid.get(tid) or {}
         fallback_name, fallback_logo = team_meta_by_tid.get(tid, (tid, ""))
         squad = sorted(squads_by_tid.get(tid, []), key=lambda x: (-x["gamesPlayed"], -x["avgRating"]))
+        total_mv = sum(int(p.get("currentMarketValueEur") or 0) for p in squad)
         clubs_out[tid] = {
             "teamId": tid,
             "teamName": st_row.get("teamName") or fallback_name,
@@ -1198,60 +1293,106 @@ def harvest_single_league(
             "goalsAgainst": st_row.get("goalsAgainst", 0),
             "goalDifference": st_row.get("goalDifference", 0),
             "form": st_row.get("form", []),
+            "totalMarketValueEur": total_mv,
             "squad": squad,
             "matches": clubs_matches.get(tid, []),
         }
 
-    # Leaders (Goals, Assists, Rating)
+    total_league_value_eur = sum(int(c.get("totalMarketValueEur") or 0) for c in clubs_out.values())
+
+    # Leaders (Goals, Assists, Rating, Most Valuable, Top Performers)
     all_p_list = list(players_out.values())
-    top_scorers = [
-        {
+
+    def _leader_row(p: dict[str, Any]) -> dict[str, Any]:
+        row: dict[str, Any] = {
             "playerId": p["playerId"],
             "playerName": p["fullName"],
+            "shirtNumber": p["shirtNumber"],
             "teamId": p["teamId"],
             "teamName": p["teamName"],
             "teamLogo": p["teamLogo"],
+            "positionMain": p["positionMain"],
             "positionGroup": p["positionGroup"],
             "games": p["gamesPlayed"],
             "goals": p["goals"],
             "assists": p["assists"],
+            "xG": p["xG"],
+            "xA": p["xA"],
             "avgRating": p["avgRating"],
         }
+        if p.get("photoUrl"):
+            row["photoUrl"] = p["photoUrl"]
+        if p.get("currentMarketValueEur"):
+            row["currentMarketValueEur"] = int(p["currentMarketValueEur"])
+        return row
+
+    top_scorers = [
+        _leader_row(p)
         for p in sorted(all_p_list, key=lambda x: (-x["goals"], -x["assists"], -x["avgRating"]))[:15]
         if p["goals"] > 0
     ]
     top_assisters = [
-        {
-            "playerId": p["playerId"],
-            "playerName": p["fullName"],
-            "teamId": p["teamId"],
-            "teamName": p["teamName"],
-            "teamLogo": p["teamLogo"],
-            "positionGroup": p["positionGroup"],
-            "games": p["gamesPlayed"],
-            "goals": p["goals"],
-            "assists": p["assists"],
-            "avgRating": p["avgRating"],
-        }
+        _leader_row(p)
         for p in sorted(all_p_list, key=lambda x: (-x["assists"], -x["goals"], -x["avgRating"]))[:15]
         if p["assists"] > 0
     ]
     min_games_rated = max(2, min(4, len(round_contribs) // 2)) if round_contribs else 1
     rated_pool = [p for p in all_p_list if p["gamesPlayed"] >= min_games_rated] or all_p_list
     top_rated = [
+        _leader_row(p)
+        for p in sorted(rated_pool, key=lambda x: (-x["avgRating"], -(x["goals"] + x["assists"])))[:15]
+    ]
+
+    top_valued = [
         {
             "playerId": p["playerId"],
             "playerName": p["fullName"],
+            "shirtNumber": p["shirtNumber"],
+            **({"photoUrl": p["photoUrl"]} if p.get("photoUrl") else {}),
             "teamId": p["teamId"],
             "teamName": p["teamName"],
             "teamLogo": p["teamLogo"],
+            "positionMain": p["positionMain"],
             "positionGroup": p["positionGroup"],
-            "games": p["gamesPlayed"],
+            "age": int(p.get("age") or 0),
+            "injuryRisk": str(p.get("injuryRisk") or "Düşük"),
+            "avgRating": p["avgRating"],
+            "peakMarketValueEur": int(p.get("peakMarketValueEur") or p.get("currentMarketValueEur") or 0),
+            "currentMarketValueEur": int(p["currentMarketValueEur"]),
             "goals": p["goals"],
             "assists": p["assists"],
+            "games": p["gamesPlayed"],
+            "xG": p["xG"],
+        }
+        for p in sorted(
+            (x for x in all_p_list if int(x.get("currentMarketValueEur") or 0) > 0),
+            key=lambda x: (-int(x.get("currentMarketValueEur") or 0), -x["avgRating"]),
+        )[:10]
+    ]
+
+    top_performers = [
+        {
+            "playerId": p["playerId"],
+            "playerName": p["fullName"],
+            "shirtNumber": p["shirtNumber"],
+            **({"photoUrl": p["photoUrl"]} if p.get("photoUrl") else {}),
+            "teamId": p["teamId"],
+            "teamName": p["teamName"],
+            "teamLogo": p["teamLogo"],
+            "positionMain": p["positionMain"],
+            "positionGroup": p["positionGroup"],
+            "games": p["gamesPlayed"],
+            "minutesPlayed": p["minutesPlayed"],
+            "goals": p["goals"],
+            "assists": p["assists"],
+            "xG": p["xG"],
+            "xA": p["xA"],
             "avgRating": p["avgRating"],
         }
-        for p in sorted(rated_pool, key=lambda x: (-x["avgRating"], -(x["goals"] + x["assists"])))[:15]
+        for p in sorted(
+            all_p_list,
+            key=lambda x: (-(x["goals"] + x["assists"]), -x["avgRating"], -x["minutesPlayed"]),
+        )[:10]
     ]
 
     # Dynamic TOTW per round (latest 12 rounds + SEASON)
@@ -1298,12 +1439,16 @@ def harvest_single_league(
         "detailedMatches": detailed_count,
         "syncPercent": sync_pct,
         "playersCount": len(players_out),
+        "profiledPlayersCount": profiled_players_count,
+        "totalLeagueValueEur": total_league_value_eur,
         "standings": standings_rows,
         "recentMatches": recent_finished,
         "upcomingMatches": upcoming_matches,
         "topScorers": top_scorers,
         "topAssisters": top_assisters,
         "topRated": top_rated,
+        "topValued": top_valued,
+        "topPerformers": top_performers,
         "totwByRound": totw_by_round,
         "highlights": featured_highlights,
     }
@@ -1331,6 +1476,81 @@ def harvest_single_league(
         "api_requests": client.requests_made_this_run,
         "remaining_quota": client.total_remaining_safe_quota(),
     }
+
+
+def harvest_secondary_player_profiles(
+    client: HighlightlyClient,
+    reserve_quota: int = 25,
+    max_fetch: int = 120,
+) -> int:
+    """Artan günlük kota ile ikincil liglerdeki (önce Top 5) en etkili oyuncuların /players/{id} profillerini çeker."""
+    turso = TursoClient()
+    if not turso.enabled:
+        return 0
+
+    priority_order = ("premier-league", "la-liga", "bundesliga", "serie-a", "ligue-1")
+    all_sec = get_enabled_leagues(include_primary=False)
+    all_sec.sort(key=lambda lg: (priority_order.index(lg["slug"]) if lg["slug"] in priority_order else 99))
+
+    players_dir = BRONZE_DIR / "players"
+    fetched_total = 0
+    seen_raw_ids: set[str] = set()
+
+    for lg in all_sec:
+        if fetched_total >= max_fetch or client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota:
+            break
+        slug = str(lg["slug"])
+        rows = turso.execute("SELECT payload_json FROM gold_datasets WHERE dataset_key = ?", [f"league:{slug}:players"])
+        if not rows or not rows[0].get("payload_json"):
+            continue
+        try:
+            pdata = json.loads(str(rows[0]["payload_json"]))
+        except (TypeError, json.JSONDecodeError):
+            continue
+        if not isinstance(pdata, dict):
+            continue
+
+        ranked = sorted(
+            pdata.values(),
+            key=lambda p: (
+                -(int(p.get("goals") or 0) + int(p.get("assists") or 0)),
+                -float(p.get("avgRating") or 0.0),
+                -int(p.get("gamesPlayed") or 0),
+            ),
+        )
+        fetched_this_league = 0
+        for p in ranked:
+            if fetched_total >= max_fetch or client.budget_stopped or client.total_remaining_safe_quota() <= reserve_quota:
+                break
+            pid = str(p.get("playerId") or "")
+            if not pid.startswith("hl-"):
+                continue
+            raw_id = pid[3:]
+            if not raw_id.isdigit() or raw_id in seen_raw_ids:
+                continue
+            if (players_dir / f"player_{raw_id}.json").exists():
+                continue
+            seen_raw_ids.add(raw_id)
+            client.get(
+                f"/players/{raw_id}",
+                cache_group="players",
+                cache_name=f"player_{raw_id}",
+                force_refresh=False,
+            )
+            fetched_total += 1
+            fetched_this_league += 1
+
+        if fetched_this_league > 0:
+            harvest_single_league(
+                lg,
+                client,
+                reserve_quota=reserve_quota,
+                refresh_feeds=False,
+                harvest_details=False,
+                push_all_matches=False,
+            )
+
+    return fetched_total
 
 
 def harvest_enabled_secondary_leagues(

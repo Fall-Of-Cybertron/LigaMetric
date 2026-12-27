@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
+  Award,
   Calendar,
   CheckCircle2,
   Clock,
@@ -10,11 +11,20 @@ import {
   PlayCircle,
   Star,
   Target,
+  TrendingUp,
   Trophy,
 } from 'lucide-react';
 import { getLeagueBySlug } from '@/lib/leagues';
 import { getLeagueSummaryFromTurso } from '@/lib/turso-leagues';
-import { formatDateTr, formatRating, getRatingBadgeClass } from '@/lib/format';
+import {
+  formatDateTr,
+  formatMarketValue,
+  formatRating,
+  getInjuryRiskBadgeClass,
+  getRatingBadgeClass,
+} from '@/lib/format';
+import { ClubBadge } from '@/components/common/ClubBadge';
+import { PlayerAvatar } from '@/components/common/PlayerAvatar';
 import { SuperLigHomeView } from '@/components/home/SuperLigHomeView';
 import { MultiLeagueTotwPitch } from '@/components/league/MultiLeagueTotwPitch';
 
@@ -80,7 +90,21 @@ export default async function LeagueHubPage({ params }: { params: { slug: string
           </div>
 
           {summary && (
-            <div className="grid grid-cols-3 gap-2.5 text-xs shrink-0">
+            <div
+              className={`grid gap-2.5 text-xs shrink-0 ${
+                summary.totalLeagueValueEur && summary.totalLeagueValueEur > 0
+                  ? 'grid-cols-2 sm:grid-cols-4'
+                  : 'grid-cols-3'
+              }`}
+            >
+              {summary.totalLeagueValueEur && summary.totalLeagueValueEur > 0 ? (
+                <div className="rounded-xl border border-[#1F2937] bg-[#090D16] px-3.5 py-2.5">
+                  <div className="text-[10px] text-slate-400">Toplam Lig Değeri</div>
+                  <div className="tabular-nums text-sm font-black text-emerald-400 mt-0.5">
+                    {formatMarketValue(summary.totalLeagueValueEur)}
+                  </div>
+                </div>
+              ) : null}
               <div className="rounded-xl border border-[#1F2937] bg-[#090D16] px-3.5 py-2.5">
                 <div className="text-[10px] text-slate-400">Oynanan Maç</div>
                 <div className="tabular-nums text-sm font-black text-slate-100 mt-0.5">
@@ -286,27 +310,35 @@ export default async function LeagueHubPage({ params }: { params: { slug: string
                 icon: Flame,
                 accent: 'text-rose-400',
                 label: 'Gol',
-                items: summary.topScorers.slice(0, 6),
+                items: summary.topScorers.slice(0, 5),
                 renderVal: (x: (typeof summary.topScorers)[number]) => String(x.goals),
                 renderSub: (x: (typeof summary.topScorers)[number]) =>
-                  x.avgRating ? `Reyting: ${formatRating(x.avgRating)}` : x.teamName,
+                  typeof x.xG === 'number'
+                    ? `xG: ${x.xG.toFixed(1)}`
+                    : x.avgRating
+                      ? `Reyting: ${formatRating(x.avgRating)}`
+                      : x.teamName,
               },
               {
                 title: 'Asist Liderleri',
                 icon: Target,
                 accent: 'text-cyan-400',
                 label: 'Asist',
-                items: (summary.topAssisters ?? []).slice(0, 6),
+                items: (summary.topAssisters ?? []).slice(0, 5),
                 renderVal: (x: (typeof summary.topScorers)[number]) => String(x.assists),
                 renderSub: (x: (typeof summary.topScorers)[number]) =>
-                  x.avgRating ? `Reyting: ${formatRating(x.avgRating)}` : x.teamName,
+                  typeof x.xA === 'number'
+                    ? `xA: ${x.xA.toFixed(1)}`
+                    : x.avgRating
+                      ? `Reyting: ${formatRating(x.avgRating)}`
+                      : x.teamName,
               },
               {
                 title: 'En Yüksek Reyting',
                 icon: Star,
                 accent: 'text-emerald-400',
                 label: 'Ort.',
-                items: (summary.topRated ?? []).slice(0, 6),
+                items: (summary.topRated ?? []).slice(0, 5),
                 renderVal: (x: (typeof summary.topScorers)[number]) =>
                   formatRating(x.avgRating ?? 0),
                 renderSub: (x: (typeof summary.topScorers)[number]) =>
@@ -338,13 +370,12 @@ export default async function LeagueHubPage({ params }: { params: { slug: string
                             <span className="tabular-nums text-xs font-bold text-slate-500 w-4">
                               {idx + 1}.
                             </span>
-                            {p.teamLogo && (
-                              <img
-                                src={p.teamLogo}
-                                alt={p.teamName}
-                                className="w-5 h-5 object-contain shrink-0"
-                              />
-                            )}
+                            <PlayerAvatar
+                              photoUrl={p.photoUrl}
+                              name={p.playerName}
+                              shirtNumber={p.shirtNumber}
+                              size="sm"
+                            />
                             <div className="min-w-0">
                               {p.playerId ? (
                                 <Link
@@ -358,18 +389,25 @@ export default async function LeagueHubPage({ params }: { params: { slug: string
                                   {p.playerName}
                                 </div>
                               )}
-                              <div className="text-[10.5px] text-slate-400 truncate">
+                              <div className="inline-flex items-center gap-1 text-[10.5px] text-slate-400 truncate max-w-full">
                                 {p.teamId ? (
                                   <Link
                                     href={`/leagues/${slug}/clubs/${p.teamId}`}
-                                    className="hover:text-emerald-300"
+                                    className="inline-flex items-center gap-1 hover:text-emerald-300 truncate"
                                   >
-                                    {p.teamName}
+                                    <ClubBadge
+                                      clubId={p.teamId}
+                                      size="xs"
+                                      logoUrl={p.teamLogo}
+                                      clubName={p.teamName}
+                                    />
+                                    <span className="truncate">{p.teamName}</span>
                                   </Link>
                                 ) : (
-                                  p.teamName
-                                )}{' '}
-                                · <span className="tabular-nums">{board.renderSub(p)}</span>
+                                  <span className="truncate">{p.teamName}</span>
+                                )}
+                                <span className="shrink-0">·</span>
+                                <span className="tabular-nums shrink-0">{board.renderSub(p)}</span>
                               </div>
                             </div>
                           </div>
@@ -398,6 +436,203 @@ export default async function LeagueHubPage({ params }: { params: { slug: string
               );
             })}
           </section>
+
+          {/* Top 10 Showcase: Most Valuable Players OR Top 10 Season Performers */}
+          {(summary.topValued?.length ?? 0) >= 3 ? (
+            <section className="rounded-2xl border border-[#1F2937] bg-[#111827] overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 border-b border-[#1F2937]">
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-emerald-400" />
+                  <h2 className="text-sm font-bold text-slate-100">
+                    {league.name} En Değerli {summary.topValued!.length} Futbolcusu
+                  </h2>
+                </div>
+                <span className="text-[11px] text-slate-400 tabular-nums">
+                  {summary.profiledPlayersCount ?? summary.topValued!.length} oyuncu profili senkronize edildi
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-[#090D16]/80 text-[11px] uppercase text-slate-400 border-b border-[#1F2937]">
+                    <tr>
+                      <th className="sticky left-0 z-10 bg-[#090D16] px-4 py-2.5 font-semibold">Oyuncu</th>
+                      <th className="px-3 py-2.5">Kulüp</th>
+                      <th className="px-3 py-2.5">Pozisyon</th>
+                      <th className="px-3 py-2.5 text-center">Yaş</th>
+                      <th className="px-3 py-2.5 text-center">Sakatlık Riski</th>
+                      <th className="px-3 py-2.5 text-center">Reyting</th>
+                      <th className="px-3 py-2.5 text-right">Zirve Değer</th>
+                      <th className="px-4 py-2.5 text-right text-emerald-400">Güncel Değer</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#1F2937]/70">
+                    {summary.topValued!.map((p, idx) => (
+                      <tr key={p.playerId} className="hover:bg-[#1E293B]/60 transition-colors">
+                        <td className="sticky left-0 z-10 bg-[#111827] px-4 py-2.5">
+                          <Link
+                            href={`/leagues/${slug}/players/${encodeURIComponent(p.playerId)}`}
+                            className="flex items-center gap-2.5 group min-w-[160px]"
+                          >
+                            <span className="tabular-nums text-[11px] font-bold text-slate-500 w-4">
+                              {idx + 1}
+                            </span>
+                            <PlayerAvatar
+                              photoUrl={p.photoUrl}
+                              name={p.playerName}
+                              shirtNumber={p.shirtNumber}
+                              size="xs"
+                            />
+                            <span className="font-semibold text-slate-100 group-hover:text-cyan-300 truncate">
+                              {p.playerName}
+                            </span>
+                          </Link>
+                        </td>
+                        <td className="px-3 py-2.5">
+                          <Link
+                            href={`/leagues/${slug}/clubs/${p.teamId}`}
+                            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300"
+                          >
+                            <ClubBadge
+                              clubId={p.teamId}
+                              size="xs"
+                              logoUrl={p.teamLogo}
+                              clubName={p.teamName}
+                            />
+                            <span>{p.teamName}</span>
+                          </Link>
+                        </td>
+                        <td className="px-3 py-2.5 text-slate-300">{p.positionMain}</td>
+                        <td className="px-3 py-2.5 text-center tabular-nums text-slate-300">
+                          {p.age > 0 ? p.age : '—'}
+                        </td>
+                        <td className="px-3 py-2.5 text-center">
+                          <span
+                            className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${getInjuryRiskBadgeClass(
+                              p.injuryRisk
+                            )}`}
+                          >
+                            {p.injuryRisk}
+                          </span>
+                        </td>
+                        <td className="px-3 py-2.5 text-center">
+                          <span
+                            className={`tabular-nums inline-block rounded border px-1.5 py-0.5 text-[11px] font-bold ${getRatingBadgeClass(
+                              p.avgRating
+                            )}`}
+                          >
+                            {formatRating(p.avgRating)}
+                          </span>
+                        </td>
+                        <td className="px-3 py-2.5 text-right tabular-nums text-slate-400">
+                          {formatMarketValue(p.peakMarketValueEur)}
+                        </td>
+                        <td className="px-4 py-2.5 text-right tabular-nums font-bold text-emerald-400">
+                          {formatMarketValue(p.currentMarketValueEur)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : (summary.topPerformers?.length ?? 0) > 0 ? (
+            <section className="rounded-2xl border border-[#1F2937] bg-[#111827] overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 border-b border-[#1F2937]">
+                <div className="flex items-center gap-2">
+                  <Award className="w-4 h-4 text-cyan-400" />
+                  <h2 className="text-sm font-bold text-slate-100">
+                    {league.name} Sezonun En İyi 10 Performansı
+                  </h2>
+                </div>
+                <span className="text-[11px] text-slate-400">
+                  Gerçek piyasa değerleri günlük profil kotasıyla otomatik eklenir
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-[#090D16]/80 text-[11px] uppercase text-slate-400 border-b border-[#1F2937]">
+                    <tr>
+                      <th className="sticky left-0 z-10 bg-[#090D16] px-4 py-2.5 font-semibold">Oyuncu</th>
+                      <th className="px-3 py-2.5">Kulüp</th>
+                      <th className="px-3 py-2.5">Pozisyon</th>
+                      <th className="px-3 py-2.5 text-center">Maç</th>
+                      <th className="px-3 py-2.5 text-center">Dakika</th>
+                      <th className="px-3 py-2.5 text-center">Gol</th>
+                      <th className="px-3 py-2.5 text-center">Asist</th>
+                      <th className="px-3 py-2.5 text-center">xG</th>
+                      <th className="px-4 py-2.5 text-right text-emerald-400">Reyting</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#1F2937]/70">
+                    {summary.topPerformers!.map((p, idx) => (
+                      <tr key={p.playerId} className="hover:bg-[#1E293B]/60 transition-colors">
+                        <td className="sticky left-0 z-10 bg-[#111827] px-4 py-2.5">
+                          <Link
+                            href={`/leagues/${slug}/players/${encodeURIComponent(p.playerId)}`}
+                            className="flex items-center gap-2.5 group min-w-[160px]"
+                          >
+                            <span className="tabular-nums text-[11px] font-bold text-slate-500 w-4">
+                              {idx + 1}
+                            </span>
+                            <PlayerAvatar
+                              photoUrl={p.photoUrl}
+                              name={p.playerName}
+                              shirtNumber={p.shirtNumber}
+                              size="xs"
+                            />
+                            <span className="font-semibold text-slate-100 group-hover:text-cyan-300 truncate">
+                              {p.playerName}
+                            </span>
+                          </Link>
+                        </td>
+                        <td className="px-3 py-2.5">
+                          <Link
+                            href={`/leagues/${slug}/clubs/${p.teamId}`}
+                            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300"
+                          >
+                            <ClubBadge
+                              clubId={p.teamId}
+                              size="xs"
+                              logoUrl={p.teamLogo}
+                              clubName={p.teamName}
+                            />
+                            <span>{p.teamName}</span>
+                          </Link>
+                        </td>
+                        <td className="px-3 py-2.5 text-slate-300">{p.positionMain}</td>
+                        <td className="px-3 py-2.5 text-center tabular-nums text-slate-300">
+                          {p.games}
+                        </td>
+                        <td className="px-3 py-2.5 text-center tabular-nums text-slate-400">
+                          {p.minutesPlayed}&apos;
+                        </td>
+                        <td className="px-3 py-2.5 text-center tabular-nums font-bold text-emerald-400">
+                          {p.goals}
+                        </td>
+                        <td className="px-3 py-2.5 text-center tabular-nums font-bold text-cyan-300">
+                          {p.assists}
+                        </td>
+                        <td className="px-3 py-2.5 text-center tabular-nums text-slate-300">
+                          {p.xG.toFixed(1)}
+                        </td>
+                        <td className="px-4 py-2.5 text-right">
+                          <span
+                            className={`tabular-nums inline-block rounded border px-1.5 py-0.5 text-[11px] font-bold ${getRatingBadgeClass(
+                              p.avgRating
+                            )}`}
+                          >
+                            {formatRating(p.avgRating)}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : null}
 
           {/* Recent Results & Upcoming */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -542,6 +777,65 @@ export default async function LeagueHubPage({ params }: { params: { slug: string
               </div>
             </section>
           </div>
+
+          {/* Top 6 Clubs Quick Strip */}
+          {summary.standings.length > 0 && (
+            <section className="rounded-2xl border border-[#1F2937] bg-[#111827] p-4">
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-sm font-bold text-slate-100">
+                  {league.name} Öne Çıkan Kulüpler
+                </h2>
+                <span className="text-xs text-slate-400 tabular-nums">İlk 6 Sıra</span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                {summary.standings.slice(0, 6).map((row) => (
+                  <Link
+                    key={row.teamId || row.teamName}
+                    href={`/leagues/${slug}/clubs/${row.teamId}`}
+                    className="rounded-xl border border-[#1F2937] bg-[#090D16]/70 p-3 hover:border-cyan-500/40 hover:bg-[#1E293B]/60 transition-all group"
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <ClubBadge
+                        clubId={row.teamId}
+                        size="sm"
+                        logoUrl={row.teamLogo}
+                        clubName={row.teamName}
+                      />
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-slate-100 group-hover:text-cyan-300 truncate">
+                          {row.teamName}
+                        </div>
+                        <div className="tabular-nums text-[11px] font-semibold text-emerald-400">
+                          #{row.rank} · {row.points} P
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="tabular-nums text-[10px] text-slate-400">
+                        Av: {row.goalDifference > 0 ? `+${row.goalDifference}` : row.goalDifference}
+                      </span>
+                      <div className="flex items-center gap-0.5">
+                        {row.form.slice(-5).map((f, idx) => (
+                          <span
+                            key={`${row.teamName}-sf-${idx}`}
+                            className={`w-3.5 h-3.5 rounded text-[8.5px] font-bold flex items-center justify-center ${
+                              f === 'W'
+                                ? 'bg-emerald-500/20 text-emerald-300'
+                                : f === 'D'
+                                  ? 'bg-amber-500/20 text-amber-300'
+                                  : 'bg-rose-500/20 text-rose-300'
+                            }`}
+                          >
+                            {f}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
         </>
       )}
     </div>

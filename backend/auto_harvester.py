@@ -296,6 +296,13 @@ def run_batch(
             pf_count = harvest_player_profiles_if_spare_quota(client, reserve_quota=25)
             if pf_count > 0:
                 print(f"[AutoHarvester] Artan kota ile {pf_count} oyuncu profili (/players) çekildi/yenilendi.")
+
+        if harvest_profiles and not pending and not client.budget_stopped and client.total_remaining_safe_quota() > 25:
+            from multi_league_harvester import harvest_secondary_player_profiles
+
+            sec_pf_count = harvest_secondary_player_profiles(client, reserve_quota=25, max_fetch=120)
+            if sec_pf_count > 0:
+                print(f"[AutoHarvester] Artan kota ile ikincil liglerden {sec_pf_count} oyuncu profili (/players) çekildi.")
     except RuntimeError as err:
         print(f"[AutoHarvester] Kota sınırı uyarısı: {err}")
 
