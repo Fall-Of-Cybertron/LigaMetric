@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timedelta, timezone
 import hashlib
+import html
 import json
 import os
 import re
@@ -171,12 +172,16 @@ STAT_META_BY_NAME: dict[str, tuple[str, str, str, str]] = {
 
 
 def _fix_mojibake(text: str) -> str:
-    """Latin-1 olarak yanlış okunmuş UTF-8 dizgilerini (ör. 'R. LuÃ\\xads') düzeltir."""
+    """Latin-1 olarak yanlış okunmuş UTF-8 dizgilerini (ör. 'R. LuÃ\\xads') ve HTML entity ifadelerini (ör. '&apos;') düzeltir."""
+    if not text:
+        return text
     if any(ch in text for ch in ("Ã", "Ä", "Å")):
         try:
-            return text.encode("latin1").decode("utf-8")
+            text = text.encode("latin1").decode("utf-8")
         except (UnicodeEncodeError, UnicodeDecodeError):
-            return text
+            pass
+    if "&" in text:
+        text = html.unescape(text)
     return text
 
 
