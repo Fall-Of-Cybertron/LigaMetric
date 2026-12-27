@@ -14,6 +14,10 @@ interface TacticalLineupPitchProps {
   homeClubName: string;
   awayClubId: string;
   awayClubName: string;
+  homeLogo?: string;
+  awayLogo?: string;
+  clubHrefPrefix?: string;
+  playerHrefPrefix?: string;
 }
 
 export function GoalBallIcon() {
@@ -44,12 +48,18 @@ function PitchTeamColumn({
   clubId,
   clubName,
   formation,
+  clubLogo,
+  clubHrefPrefix = '/clubs',
+  playerHrefPrefix = '/players',
   invertAttackDirection = false,
 }: {
   rows: LineupPlayerNode[][];
   clubId: string;
   clubName: string;
   formation: string;
+  clubLogo?: string;
+  clubHrefPrefix?: string;
+  playerHrefPrefix?: string;
   invertAttackDirection?: boolean;
 }) {
   const orderedRows = invertAttackDirection ? [...rows].reverse() : rows;
@@ -58,10 +68,10 @@ function PitchTeamColumn({
     <div className="space-y-3">
       <div className="flex items-center justify-between px-1">
         <Link
-          href={`/clubs/${clubId}`}
+          href={`${clubHrefPrefix}/${clubId}`}
           className="inline-flex items-center gap-2 text-xs font-bold text-slate-100 hover:text-cyan-300"
         >
-          <ClubBadge clubId={clubId} size="xs" />
+          <ClubBadge clubId={clubId} size="xs" logoUrl={clubLogo} clubName={clubName} />
           <span>{clubName}</span>
         </Link>
         <span className="tabular-nums rounded-md bg-[#090D16] border border-[#1F2937] px-2 py-0.5 text-[11px] font-semibold text-cyan-300">
@@ -92,7 +102,7 @@ function PitchTeamColumn({
             {row.map((node) => (
               <Link
                 key={node.playerId}
-                href={`/players/${node.playerId}`}
+                href={`${playerHrefPrefix}/${node.playerId}`}
                 className="flex flex-col items-center text-center group max-w-[78px]"
               >
                 <div className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#111827] border-2 border-cyan-500/45 group-hover:border-cyan-300 shadow-md transition-all">
@@ -188,6 +198,10 @@ export function TacticalLineupPitch({
   homeClubName,
   awayClubId,
   awayClubName,
+  homeLogo,
+  awayLogo,
+  clubHrefPrefix = '/clubs',
+  playerHrefPrefix = '/players',
 }: TacticalLineupPitchProps) {
   const [mobileSide, setMobileSide] = useState<'home' | 'away'>('home');
 
@@ -232,6 +246,9 @@ export function TacticalLineupPitch({
             clubId={homeClubId}
             clubName={homeClubName}
             formation={lineup.homeFormation}
+            clubLogo={homeLogo}
+            clubHrefPrefix={clubHrefPrefix}
+            playerHrefPrefix={playerHrefPrefix}
             invertAttackDirection
           />
         ) : (
@@ -240,6 +257,9 @@ export function TacticalLineupPitch({
             clubId={awayClubId}
             clubName={awayClubName}
             formation={lineup.awayFormation}
+            clubLogo={awayLogo}
+            clubHrefPrefix={clubHrefPrefix}
+            playerHrefPrefix={playerHrefPrefix}
             invertAttackDirection
           />
         )}
@@ -252,6 +272,9 @@ export function TacticalLineupPitch({
           clubId={homeClubId}
           clubName={homeClubName}
           formation={lineup.homeFormation}
+          clubLogo={homeLogo}
+          clubHrefPrefix={clubHrefPrefix}
+          playerHrefPrefix={playerHrefPrefix}
           invertAttackDirection
         />
         <PitchTeamColumn
@@ -259,6 +282,9 @@ export function TacticalLineupPitch({
           clubId={awayClubId}
           clubName={awayClubName}
           formation={lineup.awayFormation}
+          clubLogo={awayLogo}
+          clubHrefPrefix={clubHrefPrefix}
+          playerHrefPrefix={playerHrefPrefix}
           invertAttackDirection
         />
       </div>

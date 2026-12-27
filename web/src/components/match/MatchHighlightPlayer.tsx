@@ -13,6 +13,7 @@ interface MatchHighlightPlayerProps {
   awayClubId: string;
   awayClubName: string;
   round: number;
+  clubHrefPrefix?: string;
 }
 
 function toYoutubeWatchUrl(embedUrl: string): string {
@@ -31,6 +32,7 @@ export function MatchHighlightPlayer({
   awayClubId,
   awayClubName,
   round,
+  clubHrefPrefix = '/clubs',
 }: MatchHighlightPlayerProps) {
   const clips = useMemo<HighlightClip[]>(() => {
     const validClips = (highlightClips ?? []).filter(
@@ -153,11 +155,11 @@ export function MatchHighlightPlayer({
 
       <div className="flex items-center justify-between text-[11px] text-slate-400">
         <span>
-          <Link href={`/clubs/${homeClubId}`} className="hover:text-cyan-300">
+          <Link href={`${clubHrefPrefix}/${homeClubId}`} className="hover:text-cyan-300">
             {homeClubName}
           </Link>{' '}
           vs{' '}
-          <Link href={`/clubs/${awayClubId}`} className="hover:text-cyan-300">
+          <Link href={`${clubHrefPrefix}/${awayClubId}`} className="hover:text-cyan-300">
             {awayClubName}
           </Link>
         </span>

@@ -11,6 +11,7 @@ interface GoalTargetMatrixProps {
   homeClubName: string;
   awayClubId: string;
   awayClubName: string;
+  playerHrefPrefix?: string;
 }
 
 const INSIDE_ZONES: { id: GoalTargetZone; label: string }[] = [
@@ -38,6 +39,7 @@ export function GoalTargetMatrix({
   homeClubName,
   awayClubId,
   awayClubName,
+  playerHrefPrefix = '/players',
 }: GoalTargetMatrixProps) {
   const [teamFilter, setTeamFilter] = useState<'ALL' | string>('ALL');
   const [selectedZone, setSelectedZone] = useState<GoalTargetZone | 'ALL'>('ALL');
@@ -262,7 +264,7 @@ export function GoalTargetMatrix({
                           : 'AUT'}
                   </span>
                   <Link
-                    href={`/players/${s.playerId}`}
+                    href={`${playerHrefPrefix}/${s.playerId}`}
                     className="font-semibold text-slate-100 hover:text-cyan-300 truncate"
                   >
                     {s.playerName}

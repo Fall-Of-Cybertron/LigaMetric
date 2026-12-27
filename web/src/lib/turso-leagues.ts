@@ -1,4 +1,24 @@
 import type { LeagueConfig } from '@/lib/leagues';
+import type {
+  BoxScoreEntry,
+  HighlightClip,
+  MatchInitialLineup,
+  MatchStatItem,
+  ShotEvent,
+} from '@/types/football';
+
+export interface MultiLeagueMatchEvent {
+  id: string;
+  minute: number;
+  addedTime?: number;
+  type: 'goal' | 'yellow_card' | 'red_card' | 'substitution' | 'var';
+  clubId: string;
+  playerId: string;
+  playerName: string;
+  secondaryPlayerId?: string;
+  secondaryPlayerName?: string;
+  description?: string;
+}
 
 export interface MultiLeagueStandingRow {
   rank: number;
@@ -27,8 +47,10 @@ export interface MultiLeagueRecentMatch {
   round: number;
   date: string;
   kickoffTime: string;
+  homeTeamId?: string;
   homeName: string;
   homeLogo: string;
+  awayTeamId?: string;
   awayName: string;
   awayLogo: string;
   homeScore: number;
@@ -43,8 +65,10 @@ export interface MultiLeagueUpcomingMatch {
   round: number;
   date: string;
   kickoffTime: string;
+  homeTeamId?: string;
   homeName: string;
   homeLogo: string;
+  awayTeamId?: string;
   awayName: string;
   awayLogo: string;
   state: string;
@@ -52,12 +76,41 @@ export interface MultiLeagueUpcomingMatch {
   awayScore: number | null;
 }
 
-export interface MultiLeagueTopScorer {
+export interface MultiLeagueLeader {
+  playerId?: string;
   playerName: string;
+  teamId?: string;
   teamName: string;
   teamLogo: string;
+  positionGroup?: string;
+  games?: number;
   goals: number;
   assists: number;
+  avgRating?: number;
+}
+
+export interface MultiLeagueTotwSlot {
+  playerId: string;
+  name: string;
+  shirtNumber: number;
+  teamId: string;
+  teamName: string;
+  teamLogo: string;
+  positionMain: string;
+  positionGroup: 'GK' | 'DF' | 'MF' | 'FW';
+  weekRating: number;
+  weekGoals: number;
+  weekAssists: number;
+  matchId: string;
+  scoreLabel: string;
+}
+
+export interface MultiLeagueTotwData {
+  formation: string;
+  gk: MultiLeagueTotwSlot[];
+  df: MultiLeagueTotwSlot[];
+  mf: MultiLeagueTotwSlot[];
+  fw: MultiLeagueTotwSlot[];
 }
 
 export interface MultiLeagueHighlight {
@@ -77,11 +130,130 @@ export interface MultiLeagueSummary {
   finishedMatches: number;
   detailedMatches: number;
   syncPercent: number;
+  playersCount?: number;
   standings: MultiLeagueStandingRow[];
   recentMatches: MultiLeagueRecentMatch[];
   upcomingMatches: MultiLeagueUpcomingMatch[];
-  topScorers: MultiLeagueTopScorer[];
+  topScorers: MultiLeagueLeader[];
+  topAssisters?: MultiLeagueLeader[];
+  topRated?: MultiLeagueLeader[];
+  totwByRound?: Record<string, MultiLeagueTotwData>;
   highlights: MultiLeagueHighlight[];
+}
+
+export interface MultiLeagueMatchDetail {
+  id: string;
+  round: number;
+  season: string;
+  date: string;
+  kickoffTime: string;
+  venue: string;
+  attendance: number;
+  referee: string;
+  forecast: string;
+  homeClubId: string;
+  homeClubName: string;
+  homeLogo: string;
+  awayClubId: string;
+  awayClubName: string;
+  awayLogo: string;
+  homeScore: number;
+  awayScore: number;
+  halfTimeScore: string;
+  stats: MatchStatItem[];
+  initialLineup: MatchInitialLineup;
+  boxScore: BoxScoreEntry[];
+  events: MultiLeagueMatchEvent[];
+  shots: ShotEvent[];
+  highlightEmbedUrl: string;
+  highlightImgUrl?: string;
+  highlightClips?: HighlightClip[];
+}
+
+export interface MultiLeagueClubSquadMember {
+  playerId: string;
+  name: string;
+  fullName: string;
+  shirtNumber: number;
+  positionMain: string;
+  positionGroup: 'GK' | 'DF' | 'MF' | 'FW';
+  gamesPlayed: number;
+  minutesPlayed: number;
+  goals: number;
+  assists: number;
+  yellowCards: number;
+  redCards: number;
+  avgRating: number;
+}
+
+export interface MultiLeagueClubMatch {
+  id: string;
+  round: number;
+  date: string;
+  kickoffTime: string;
+  isHome: boolean;
+  opponentId: string;
+  opponentName: string;
+  opponentLogo: string;
+  homeScore: number;
+  awayScore: number;
+  result: 'W' | 'D' | 'L';
+  hasDetails: boolean;
+}
+
+export interface MultiLeagueClubDetail {
+  teamId: string;
+  teamName: string;
+  teamLogo: string;
+  rank: number;
+  points: number;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+  form: string[];
+  squad: MultiLeagueClubSquadMember[];
+  matches: MultiLeagueClubMatch[];
+}
+
+export interface MultiLeaguePlayerMatchLog {
+  matchId: string;
+  round: number;
+  date: string;
+  opponentId: string;
+  opponentName: string;
+  opponentLogo: string;
+  isHome: boolean;
+  score: string;
+  minutesPlayed: number;
+  goals: number;
+  assists: number;
+  yellowCards: number;
+  redCards: number;
+  matchRating: number;
+}
+
+export interface MultiLeaguePlayerDetail {
+  playerId: string;
+  name: string;
+  fullName: string;
+  shirtNumber: number;
+  teamId: string;
+  teamName: string;
+  teamLogo: string;
+  positionMain: string;
+  positionGroup: 'GK' | 'DF' | 'MF' | 'FW';
+  gamesPlayed: number;
+  minutesPlayed: number;
+  goals: number;
+  assists: number;
+  yellowCards: number;
+  redCards: number;
+  avgRating: number;
+  matchLog: MultiLeaguePlayerMatchLog[];
 }
 
 function getTursoCreds(): { url: string; token: string } | null {
@@ -94,7 +266,7 @@ function getTursoCreds(): { url: string; token: string } | null {
   return { url: `${httpUrl.replace(/\/+$/, '')}/v2/pipeline`, token };
 }
 
-export async function getLeagueSummaryFromTurso(slug: string): Promise<MultiLeagueSummary | null> {
+async function fetchGoldDataset<T>(datasetKey: string): Promise<T | null> {
   const creds = getTursoCreds();
   if (!creds) return null;
 
@@ -111,7 +283,7 @@ export async function getLeagueSummaryFromTurso(slug: string): Promise<MultiLeag
             type: 'execute',
             stmt: {
               sql: 'SELECT payload_json FROM gold_datasets WHERE dataset_key = ?',
-              args: [{ type: 'text', value: `league:${slug}:summary` }],
+              args: [{ type: 'text', value: datasetKey }],
             },
           },
           { type: 'close' },
@@ -129,8 +301,31 @@ export async function getLeagueSummaryFromTurso(slug: string): Promise<MultiLeag
     };
     const rawJson = data?.results?.[0]?.response?.result?.rows?.[0]?.[0]?.value;
     if (!rawJson) return null;
-    return JSON.parse(rawJson) as MultiLeagueSummary;
+    return JSON.parse(rawJson) as T;
   } catch {
     return null;
   }
+}
+
+export async function getLeagueSummaryFromTurso(slug: string): Promise<MultiLeagueSummary | null> {
+  return fetchGoldDataset<MultiLeagueSummary>(`league:${slug}:summary`);
+}
+
+export async function getLeagueMatchFromTurso(
+  slug: string,
+  matchId: string
+): Promise<MultiLeagueMatchDetail | null> {
+  return fetchGoldDataset<MultiLeagueMatchDetail>(`league:${slug}:match:${matchId}`);
+}
+
+export async function getLeagueClubsFromTurso(
+  slug: string
+): Promise<Record<string, MultiLeagueClubDetail> | null> {
+  return fetchGoldDataset<Record<string, MultiLeagueClubDetail>>(`league:${slug}:clubs`);
+}
+
+export async function getLeaguePlayersFromTurso(
+  slug: string
+): Promise<Record<string, MultiLeaguePlayerDetail> | null> {
+  return fetchGoldDataset<Record<string, MultiLeaguePlayerDetail>>(`league:${slug}:players`);
 }

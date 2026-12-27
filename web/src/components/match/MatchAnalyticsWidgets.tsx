@@ -242,12 +242,20 @@ export function MatchBoxScoreTable({
   homeClubName,
   awayClubId,
   awayClubName,
+  homeLogo,
+  awayLogo,
+  clubHrefPrefix = '/clubs',
+  playerHrefPrefix = '/players',
 }: {
   boxScore: BoxScoreEntry[];
   homeClubId: string;
   homeClubName: string;
   awayClubId: string;
   awayClubName: string;
+  homeLogo?: string;
+  awayLogo?: string;
+  clubHrefPrefix?: string;
+  playerHrefPrefix?: string;
 }) {
   const [teamTab, setTeamTab] = useState<'ALL' | string>('ALL');
 
@@ -311,7 +319,7 @@ export function MatchBoxScoreTable({
               <tr key={r.playerId} className="hover:bg-[#1E293B]/60">
                 <td className="sticky left-0 z-10 bg-[#111827] px-4 py-2.5">
                   <Link
-                    href={`/players/${r.playerId}`}
+                    href={`${playerHrefPrefix}/${r.playerId}`}
                     className="font-semibold text-slate-100 hover:text-cyan-300 whitespace-nowrap"
                   >
                     {r.playerName}
@@ -319,10 +327,15 @@ export function MatchBoxScoreTable({
                 </td>
                 <td className="px-3 py-2.5 whitespace-nowrap">
                   <Link
-                    href={`/clubs/${r.clubId}`}
+                    href={`${clubHrefPrefix}/${r.clubId}`}
                     className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300"
                   >
-                    <ClubBadge clubId={r.clubId} size="xs" />
+                    <ClubBadge
+                      clubId={r.clubId}
+                      size="xs"
+                      logoUrl={r.clubId === homeClubId ? homeLogo : r.clubId === awayClubId ? awayLogo : undefined}
+                      clubName={r.clubName}
+                    />
                     <span>{r.clubName}</span>
                   </Link>
                 </td>

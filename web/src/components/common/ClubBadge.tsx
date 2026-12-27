@@ -6,6 +6,8 @@ import { getClubById } from '@/lib/data';
 interface ClubBadgeProps {
   clubId: string;
   size?: 'xs' | 'sm' | 'md' | 'lg';
+  logoUrl?: string;
+  clubName?: string;
 }
 
 const SIZE_CLASSES = {
@@ -15,9 +17,10 @@ const SIZE_CLASSES = {
   lg: 'w-14 h-14 text-base',
 };
 
-export function ClubBadge({ clubId, size = 'sm' }: ClubBadgeProps) {
+export function ClubBadge({ clubId, size = 'sm', logoUrl: logoUrlProp, clubName }: ClubBadgeProps) {
   const club = getClubById(clubId);
-  const logoUrl = club?.isSuperLig ? `/logos/${club.id}.png` : club?.logo;
+  const logoUrl = logoUrlProp || (club?.isSuperLig ? `/logos/${club.id}.png` : club?.logo);
+  const displayName = clubName ?? club?.name ?? clubId;
   const [imgError, setImgError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
 
@@ -46,7 +49,7 @@ export function ClubBadge({ clubId, size = 'sm' }: ClubBadgeProps) {
         <img
           key={retryCount}
           src={logoUrl}
-          alt={`${club?.name ?? clubId} arması`}
+          alt={`${displayName} arması`}
           referrerPolicy="no-referrer"
           onError={handleImgError}
           className="h-full w-full object-contain drop-shadow-[0_0_2px_rgba(255,255,255,0.28)]"
@@ -57,7 +60,7 @@ export function ClubBadge({ clubId, size = 'sm' }: ClubBadgeProps) {
 
   const bg = club?.primaryColor ?? '#1E293B';
   const accent = club?.accentColor ?? '#06B6D4';
-  const label = club?.shortName ?? clubId.slice(0, 3).toUpperCase();
+  const label = (club?.shortName ?? displayName).slice(0, 3).toUpperCase();
 
   return (
     <span
